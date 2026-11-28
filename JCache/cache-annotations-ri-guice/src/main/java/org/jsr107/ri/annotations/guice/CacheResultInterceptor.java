@@ -64,6 +64,7 @@ public class CacheResultInterceptor extends AbstractCacheResultInterceptor<Metho
 	{
 		try
 		{
+			if (CacheResultBypass.matches(invocation.getArguments())) return invocation.proceed();
 			return this.cacheResult(cacheContextSource.get(), invocation);
 		}
 		catch (Throwable T)

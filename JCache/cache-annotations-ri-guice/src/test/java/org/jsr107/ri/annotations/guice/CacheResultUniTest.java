@@ -99,6 +99,19 @@ class CacheResultUniTest {
     assertEquals("sync-b-2", service.cachedSync("b"));
   }
 
+  @Test
+  void scopedArgumentBypassesReadsAndWritesAndRestoresCachingOnClose() {
+    String restricted = new String("restricted");
+    assertEquals("sync-restricted-1", service.cachedSync(restricted));
+    try (var scope = CacheResultBypass.forArgument(arg -> arg == restricted)) {
+      assertEquals("sync-restricted-2", service.cachedSync(restricted));
+      assertEquals("sync-restricted-3", service.cachedSync(restricted));
+      assertEquals("sync-isolated-4", service.cachedSync("isolated"));
+      assertEquals("sync-isolated-4", service.cachedSync("isolated"));
+    }
+    assertEquals("sync-restricted-1", service.cachedSync(restricted));
+  }
+
   static class TestService {
     int uniCalls;
     int nullCalls;
