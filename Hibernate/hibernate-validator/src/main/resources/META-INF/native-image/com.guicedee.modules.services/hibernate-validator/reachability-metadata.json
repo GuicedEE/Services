@@ -10,6 +10,14 @@
           ]
         }
       ]
+    },
+    {
+      "type": "org.hibernate.validator.internal.util.logging.Messages_$bundle",
+      "fields": [
+        {
+          "name": "INSTANCE"
+        }
+      ]
     }
   ]
 }
