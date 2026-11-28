@@ -21,6 +21,8 @@ import com.google.inject.*;
 import org.aopalliance.intercept.*;
 import org.jsr107.ri.annotations.*;
 
+import java.util.Objects;
+import java.util.function.Supplier;
 import java.util.logging.*;
 
 /**
@@ -30,7 +32,16 @@ import java.util.logging.*;
 public class CacheResultInterceptor extends AbstractCacheResultInterceptor<MethodInvocation> implements CacheMethodInterceptor
 {
 	private static final Logger log = Logger.getLogger(CacheResultInterceptor.class.getCanonicalName());
-	private CacheContextSource<MethodInvocation> cacheContextSource;
+	private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
+		throw new IllegalStateException("Cache context source must be configured");
+	};
+
+	public CacheResultInterceptor() {
+	}
+
+	public CacheResultInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
+		this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
+	}
 	
 	/**
 	 * @param cacheContextSource the CacheContextSource to use
@@ -38,7 +49,8 @@ public class CacheResultInterceptor extends AbstractCacheResultInterceptor<Metho
 	@Inject
 	public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource)
 	{
-		this.cacheContextSource = cacheContextSource;
+		Objects.requireNonNull(cacheContextSource);
+		this.cacheContextSource = () -> cacheContextSource;
 	}
 	
 	@Override
@@ -52,7 +64,7 @@ public class CacheResultInterceptor extends AbstractCacheResultInterceptor<Metho
 	{
 		try
 		{
-			return this.cacheResult(cacheContextSource, invocation);
+			return this.cacheResult(cacheContextSource.get(), invocation);
 		}
 		catch (Throwable T)
 		{

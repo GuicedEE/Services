@@ -1,0 +1,22 @@
+{
+  "reflection": [
+    {
+      "type": "org.jsr107.ri.annotations.DefaultCacheKeyGenerator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.jsr107.ri.annotations.DefaultCacheResolverFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}

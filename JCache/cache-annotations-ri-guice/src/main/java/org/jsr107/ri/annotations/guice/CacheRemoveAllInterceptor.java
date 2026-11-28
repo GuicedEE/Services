@@ -24,6 +24,9 @@ import org.jsr107.ri.annotations.InterceptorType;
 
 import com.google.inject.Inject;
 
+import java.util.Objects;
+import java.util.function.Supplier;
+
 /**
  * @author Michael Stachel
  * @version $Revision$
@@ -31,14 +34,24 @@ import com.google.inject.Inject;
 public class CacheRemoveAllInterceptor extends AbstractCacheRemoveAllInterceptor<MethodInvocation>
     implements CacheMethodInterceptor {
 
-  private CacheContextSource<MethodInvocation> cacheContextSource;
+  private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
+    throw new IllegalStateException("Cache context source must be configured");
+  };
+
+  public CacheRemoveAllInterceptor() {
+  }
+
+  public CacheRemoveAllInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
+    this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
+  }
 
   /**
    * @param cacheContextSource the CacheContextSource to use
    */
   @Inject
   public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource) {
-    this.cacheContextSource = cacheContextSource;
+    Objects.requireNonNull(cacheContextSource);
+    this.cacheContextSource = () -> cacheContextSource;
   }
 
   @Override
@@ -48,7 +61,7 @@ public class CacheRemoveAllInterceptor extends AbstractCacheRemoveAllInterceptor
 
   @Override
   public Object invoke(MethodInvocation invocation) throws Throwable {
-    return this.cacheRemoveAll(cacheContextSource, invocation);
+    return this.cacheRemoveAll(cacheContextSource.get(), invocation);
   }
 
   @Override

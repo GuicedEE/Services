@@ -13,6 +13,11 @@ import javax.cache.annotation.CacheMethodDetails;
 import javax.cache.annotation.CacheResolver;
 import javax.cache.annotation.CacheResolverFactory;
 import javax.cache.annotation.CacheResult;
+import javax.cache.annotation.CacheKey;
+import javax.cache.annotation.CachePut;
+import javax.cache.annotation.CacheRemove;
+import javax.cache.annotation.CacheRemoveAll;
+import javax.cache.annotation.CacheValue;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Proxy;
 import java.time.Duration;
@@ -80,6 +85,20 @@ class CacheResultUniTest {
     assertEquals(1, MapCacheResolverFactory.cache("sync-values").size());
   }
 
+  @Test
+  void earlyBoundInterceptorsShareTheLazyContextWithoutSetterInjection() {
+    service.put("a", "replacement");
+    assertEquals("replacement", service.cachedSync("a"));
+    assertEquals(0, service.syncCalls);
+
+    service.remove("a");
+    assertEquals("sync-a-1", service.cachedSync("a"));
+    service.put("b", "second");
+    service.removeAll();
+    assertTrue(MapCacheResolverFactory.cache("sync-values").isEmpty());
+    assertEquals("sync-b-2", service.cachedSync("b"));
+  }
+
   static class TestService {
     int uniCalls;
     int nullCalls;
@@ -104,6 +123,15 @@ class CacheResultUniTest {
       failureCalls++;
       return Uni.createFrom().failure(new IllegalStateException("failure-" + id + "-" + failureCalls));
     }
+
+    @CachePut(cacheName = "sync-values", cacheResolverFactory = MapCacheResolverFactory.class)
+    public void put(@CacheKey String key, @CacheValue String value) {}
+
+    @CacheRemove(cacheName = "sync-values", cacheResolverFactory = MapCacheResolverFactory.class)
+    public void remove(String key) {}
+
+    @CacheRemoveAll(cacheName = "sync-values", cacheResolverFactory = MapCacheResolverFactory.class)
+    public void removeAll() {}
 
     @CacheResult(cacheName = "sync-values", cacheResolverFactory = MapCacheResolverFactory.class)
     public String cachedSync(String id) {

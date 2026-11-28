@@ -1,0 +1,17 @@
+{
+  "reflection": [
+    {
+      "type": "org.jsr107.ri.annotations.guice.CacheLookupUtil",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "com.google.inject.Injector",
+            "javax.cache.annotation.CacheKeyGenerator",
+            "javax.cache.annotation.CacheResolverFactory"
+          ]
+        }
+      ]
+    }
+  ]
+}
