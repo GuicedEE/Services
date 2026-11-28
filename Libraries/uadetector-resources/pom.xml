@@ -17,6 +17,13 @@
         having to release a new implementation.
     </description>
     <packaging>jar</packaging>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services</project.scm.nameUrl>
     </properties>

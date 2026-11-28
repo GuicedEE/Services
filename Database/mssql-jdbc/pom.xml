@@ -16,6 +16,21 @@
         Microsoft JDBC Driver for SQL Server.
     </description>
     <url>https://guicedee.com</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <dependencies>
         <dependency>
             <groupId>com.microsoft.sqlserver</groupId>

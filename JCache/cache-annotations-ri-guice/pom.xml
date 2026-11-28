@@ -11,6 +11,13 @@
     <packaging>jar</packaging>
     <version>2.6.0</version>
     <name>javax.cache.guice</name>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services</project.scm.nameUrl>
         <ignore.moditect>true</ignore.moditect>

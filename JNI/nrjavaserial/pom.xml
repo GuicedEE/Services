@@ -13,6 +13,13 @@
     <packaging>jar</packaging>
     <name>nrjavaserial</name>
     <url>https://guicedee.com</url>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <dependencies>
         <dependency>
             <groupId>com.neuronrobotics</groupId>

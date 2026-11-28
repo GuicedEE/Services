@@ -15,6 +15,13 @@
         A modularized MicroProfile JWT Auth API for JPMS.
         Wraps org.eclipse.microprofile.jwt:microprofile-jwt-auth-api with a proper module-info.
     </description>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services</project.scm.nameUrl>
     </properties>

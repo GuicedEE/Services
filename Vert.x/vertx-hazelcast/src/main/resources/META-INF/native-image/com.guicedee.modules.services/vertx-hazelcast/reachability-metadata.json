@@ -1,0 +1,8 @@
+{
+  "resources": [
+    {
+      "module": "io.vertx.clustermanager.hazelcast",
+      "glob": "default-cluster.xml"
+    }
+  ]
+}

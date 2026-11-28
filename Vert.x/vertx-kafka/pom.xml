@@ -10,6 +10,13 @@
     <artifactId>vertx-kafka</artifactId>
     <name>Vert.x Kafka</name>
     <packaging>jar</packaging>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services/Vert.x/vertx-kafka</project.scm.nameUrl>
     </properties>
