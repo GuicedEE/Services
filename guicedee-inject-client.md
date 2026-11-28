@@ -333,7 +333,7 @@ To use GuicedEE Inject Client in your project, add the following dependency to y
 
 ```xml
 <dependency>
-    <groupId>com.guicedee</groupId>
+    <groupId>guiced.net</groupId>
     <artifactId>client</artifactId>
     <version>${guicedee.version}</version>
 </dependency>
@@ -345,8 +345,8 @@ For dependency management, you can import the GuicedEE BOM:
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>com.guicedee</groupId>
-            <artifactId>guicedee-bom</artifactId>
+            <groupId>guiced.net</groupId>
+            <artifactId>bom</artifactId>
             <version>${guicedee.version}</version>
             <scope>import</scope>
             <type>pom</type>

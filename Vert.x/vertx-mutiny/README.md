@@ -33,7 +33,7 @@ wrapper classes. `package` and `install` retain the same modular artifact.
 
 ```xml
 <dependency>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId>vertx-mutiny</artifactId>
 </dependency>
 ```

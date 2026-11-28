@@ -2,7 +2,7 @@
 
 Prepared for the upcoming **2.6.0** release. See the [release notes](../../../RELEASE-2.6.0.md) for validation and publication status.
 
-`com.guicedee.modules.services:firebase-admin` exposes the named module
+`guiced.net.services:firebase-admin` exposes the named module
 `firebase.admin`. Upstream Firebase Admin is managed in StandaloneBOM through
 Versioner's `firebase.version`; consumers use the GuicedEE BOM.
 
@@ -12,7 +12,7 @@ packages share one module. Supporting libraries are relocated beneath
 Service descriptors are merged and their providers registered in module-info.
 Inherited test libraries and annotation processors are excluded.
 
-Build Versioner, StandaloneBOM and guicedee-bom before installing this module.
+Build Versioner, StandaloneBOM and bom before installing this module.
 Use `-Dmaven.jar.forceCreation=true` for rebuilds. The benchmark common module
 requires only `firebase.admin` for its Google APIs. A separate repository and
 publication workflow have not been provisioned.

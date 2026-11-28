@@ -18,12 +18,12 @@ The project transforms original libraries into JPMS-compatible versions with the
 | Original Coordinates | GuicedEE Coordinates | Module Name | Notes |
 |----------------------|----------------------|-------------| ------ |
 | ~~com.fazecast:jSerialComm~~ | ~~com.guicedee.modules.services:jserialcomm~~ | ~~io.jserialcomm~~ | Removed as of 2.11.2 - now properly modularized |
-| org.javassist:javassist | com.guicedee.modules.services:javassist | javassist |
-| com.nimbusds:oauth2-oidc-sdk | com.guicedee.modules.services:oauth2-oidc-sdk | oauth2.oidc.sdk | Bundles content-type, lang-tag, json-smart and accessors-smart; uses native nimbus-jose-jwt and ASM modules |
-| org.keycloak:keycloak-services | com.guicedee.modules.services:keycloak-api | org.keycloak.api | Compile-only Keycloak provider API bundle, relocated to Jackson 3; never deploy this JAR into Keycloak |
-| io.cloudevents:cloudevents-core | com.guicedee.modules.services:cloudevents | io.cloudevents |
-| org.testcontainers:testcontainers | com.guicedee.modules.services:testcontainers | org.testcontainers |
-| org.hibernate:hibernate-core | com.guicedee.modules.services:hibernate-core | org.hibernate.core |
+| org.javassist:javassist | guiced.net.services:javassist | javassist |
+| com.nimbusds:oauth2-oidc-sdk | guiced.net.services:oauth2-oidc-sdk | oauth2.oidc.sdk | Bundles content-type, lang-tag, json-smart and accessors-smart; uses native nimbus-jose-jwt and ASM modules |
+| org.keycloak:keycloak-services | guiced.net.services:keycloak-api | org.keycloak.api | Compile-only Keycloak provider API bundle, relocated to Jackson 3; never deploy this JAR into Keycloak |
+| io.cloudevents:cloudevents-core | guiced.net.services:cloudevents | io.cloudevents |
+| org.testcontainers:testcontainers | guiced.net.services:testcontainers | org.testcontainers |
+| org.hibernate:hibernate-core | guiced.net.services:hibernate-core | org.hibernate.core |
 
 ### Usage Examples
 
@@ -42,7 +42,7 @@ Original library (not recommended for most libraries):
 GuicedEE modular version (recommended for most libraries):
 ```xml
 <dependency>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId>library-name</artifactId>
     <version>2.4.1</version>
 </dependency>
@@ -86,62 +86,62 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.apache.cxf:cxf-core | com.guicedee.modules.services:apache-cxf | org.apache.cxf |
-| org.apache.cxf:cxf-rt-rs-client | com.guicedee.modules.services:apache-cxf-rest | org.apache.cxf.rest |
-| org.apache.cxf:cxf-rt-security | com.guicedee.modules.services:apache-cxf-rt-security | org.apache.cxf.rt.security |
-| org.apache.cxf:cxf-rt-transports-http | com.guicedee.modules.services:apache-cxf-rt-transports-http | org.apache.cxf.rt.transports.http |
-| org.apache.cxf:cxf-rt-rs-service-description-openapi-v3 | com.guicedee.modules.services:apache-cxf-rest-openapi | org.apache.cxf.rest.openapi |
+| org.apache.cxf:cxf-core | guiced.net.services:org.apache.cxf | org.apache.cxf |
+| org.apache.cxf:cxf-rt-rs-client | guiced.net.services:cxf-rt-frontend-jaxrs | org.apache.cxf.rest |
+| org.apache.cxf:cxf-rt-security | guiced.net.services:apache-cxf-rt-security | org.apache.cxf.rt.security |
+| org.apache.cxf:cxf-rt-transports-http | guiced.net.services:apache-cxf-rt-transports-http | org.apache.cxf.rt.transports.http |
+| org.apache.cxf:cxf-rt-rs-service-description-openapi-v3 | guiced.net.services:cxf-rt-rs-service-description-openapi-v3 | org.apache.cxf.rest.openapi |
 
 - **Commons**: commons-beanutils, commons-collections, commons-csv, commons-fileupload, commons-math
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| commons-beanutils:commons-beanutils | com.guicedee.modules.services:commons-beanutils | org.apache.commons.beanutils |
-| org.apache.commons:commons-collections4 | com.guicedee.modules.services:commons-collections | org.apache.commons.collections |
-| org.apache.commons:commons-csv | com.guicedee.modules.services:commons-csv | org.apache.commons.csv |
-| commons-fileupload:commons-fileupload | com.guicedee.modules.services:commons-fileupload | org.apache.commons.fileupload |
-| org.apache.commons:commons-math3 | com.guicedee.modules.services:commons-math | org.apache.commons.math |
+| commons-beanutils:commons-beanutils | guiced.net.services:commons-beanutils | org.apache.commons.beanutils |
+| org.apache.commons:commons-collections4 | guiced.net.services:commons-collections4 | org.apache.commons.collections4 |
+| org.apache.commons:commons-csv | guiced.net.services:commons-csv | org.apache.commons.csv |
+| commons-fileupload:commons-fileupload | guiced.net.services:commons-fileupload | org.apache.commons.fileupload |
+| org.apache.commons:commons-math3 | guiced.net.services:commons-math3 | org.apache.commons.math3 |
 
 - **POI**: apache-poi, apache-poi-ooxml
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.apache.poi:poi | com.guicedee.modules.services:apache-poi | org.apache.poi |
-| org.apache.poi:poi-ooxml | com.guicedee.modules.services:apache-poi-ooxml | org.apache.poi.ooxml |
+| org.apache.poi:poi | guiced.net.services:apache-poi | org.apache.poi |
+| org.apache.poi:poi-ooxml | guiced.net.services:apache-poi-ooxml | org.apache.poi.ooxml |
 
 #### Database
 - **Database Drivers**: postgresql, mssql-jdbc, msal4j
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.postgresql:postgresql | com.guicedee.modules.services:postgresql | org.postgresql |
-| com.microsoft.sqlserver:mssql-jdbc | com.guicedee.modules.services:mssql-jdbc | com.microsoft.sqlserver.jdbc |
-| com.microsoft.azure:msal4j | com.guicedee.modules.services:msal4j | com.microsoft.azure.msal4j |
+| org.postgresql:postgresql | guiced.net.services:postgresql | org.postgresql |
+| com.microsoft.sqlserver:mssql-jdbc | guiced.net.services:mssql-jdbc | com.microsoft.sqlserver.jdbc |
+| com.azure:azure-identity | guiced.net.services:azure-identity | com.azure.identity |
 
 #### Google
 - **Core**: aop, guava, guice-assistedinject, guice-core, guice-grapher, guice-jmx, guice-jndi, guice-persist, guice-servlet
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| com.google.inject.extensions:guice-assistedinject | com.guicedee.modules.services:guice-assistedinject | com.google.inject.assistedinject |
-| com.google.inject:guice | com.guicedee.modules.services:guice-core | com.google.inject |
-| com.google.inject.extensions:guice-grapher | com.guicedee.modules.services:guice-grapher | com.google.inject.grapher |
-| com.google.inject.extensions:guice-jmx | com.guicedee.modules.services:guice-jmx | com.google.inject.jmx |
-| com.google.inject.extensions:guice-jndi | com.guicedee.modules.services:guice-jndi | com.google.inject.jndi |
+| com.google.inject.extensions:guice-assistedinject | guiced.net.services:guice-assistedinject | com.google.inject.assistedinject |
+| com.google.inject:guice | guiced.net.services:guice | com.google.inject |
+| com.google.inject.extensions:guice-grapher | guiced.net.services:guice-grapher | com.google.inject.grapher |
+| com.google.inject.extensions:guice-jmx | guiced.net.services:guice-jmx | com.google.inject.jmx |
+| com.google.inject.extensions:guice-jndi | guiced.net.services:guice-jndi | com.google.inject.jndi |
 | com.google.inject.extensions:guice-persist | com.guicedee.modules.services:guice-persist | com.google.inject.persist |
 | com.google.inject.extensions:guice-servlet | com.guicedee.modules.services:guice-servlet | com.google.inject.servlet |
-| com.google.guava:guava | com.guicedee.modules.services:guava | com.google.common |
-| org.aopalliance:aopalliance | com.guicedee.modules.services:aop | org.aopalliance |
+| com.google.guava:guava | com.google.guava:guava | com.google.common |
+| org.aopalliance:aopalliance | guiced.net.services:aopalliance-core | aopalliance |
 
 #### Hibernate
 - **ORM**: hibernate-core, hibernate-jcache, hibernate-reactive, hibernate-validator
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.hibernate:hibernate-core | com.guicedee.modules.services:hibernate-core | org.hibernate.core |
-| org.hibernate:hibernate-jcache | com.guicedee.modules.services:hibernate-jcache | org.hibernate.jcache |
-| org.hibernate.reactive:hibernate-reactive-core | com.guicedee.modules.services:hibernate-reactive | org.hibernate.reactive |
-| org.hibernate.validator:hibernate-validator | com.guicedee.modules.services:hibernate-validator | org.hibernate.validator |
+| org.hibernate:hibernate-core | guiced.net.services:hibernate-core | org.hibernate.core |
+| org.hibernate:hibernate-jcache | guiced.net.services:hibernate-jcache | org.hibernate.jcache |
+| org.hibernate.reactive:hibernate-reactive-core | guiced.net.services:hibernate-reactive | org.hibernate.reactive |
+| org.hibernate.validator:hibernate-validator | guiced.net.services:hibernate-validator | org.hibernate.validator |
 
 #### JBoss
 - **Logging**: jboss-logmanager
@@ -155,26 +155,26 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.jsr107.ri:cache-annotations-ri-common | com.guicedee.modules.services:cache-annotations-ri-common | org.jsr107.ri.annotations.common |
-| org.jsr107.ri:cache-annotations-ri-guice | com.guicedee.modules.services:cache-annotations-ri-guice | org.jsr107.ri.annotations.guice |
-| javax.cache:cache-api | com.guicedee.modules.services:cache-api | javax.cache |
-| com.hazelcast:hazelcast | com.guicedee.modules.services:hazelcast | com.hazelcast |
-| com.hazelcast:hazelcast-hibernate53 | com.guicedee.modules.services:hazelcast-hibernate | com.hazelcast.hibernate |
+| org.jsr107.ri:cache-annotations-ri-common | guiced.net.services:cache-annotations-ri-common | org.jsr107.ri.annotations.common |
+| org.jsr107.ri:cache-annotations-ri-guice | guiced.net.services:cache-annotations-ri-guice | org.jsr107.ri.annotations.guice |
+| javax.cache:cache-api | guiced.net.services:cache-api | javax.cache |
+| com.hazelcast:hazelcast | guiced.net.services:hazelcast-all | com.hazelcast.all |
+| com.hazelcast:hazelcast-hibernate53 | guiced.net.services:hazelcast-hibernate | com.hazelcast.hibernate |
 
 #### JNI
 - **Native Interface**: jna-platform, nrjavaserial
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| net.java.dev.jna:jna-platform | com.guicedee.modules.services:jna-platform | com.sun.jna.platform |
-| com.neuronrobotics:nrjavaserial | com.guicedee.modules.services:nrjavaserial | com.neuronrobotics.nrjavaserial |
+| net.java.dev.jna:jna-platform | guiced.net.services:jna-platform | com.sun.jna.platform |
+| com.neuronrobotics:nrjavaserial | guiced.net.services:nrjavaserial | com.neuronrobotics.nrjavaserial |
 
 #### Jakarta
 - **Security**: jakarta-security-jacc
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| jakarta.security.jacc:jakarta.security.jacc-api | com.guicedee.modules.services:jakarta-security-jacc | jakarta.security.jacc |
+| jakarta.security.jacc:jakarta.security.jacc-api | guiced.net.services:javax.security.jacc | jakarta.security.jacc.api |
 
 #### Libraries
 - **Transaction Management**: BitronixTransactionManager
@@ -188,73 +188,73 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 | Original Coordinates | GuicedEE Coordinates | Module Name | Notes |
 |----------------------|----------------------|-------------| ------ |
-| at.favre.lib:bcrypt | com.guicedee.modules.services:bcrypt | at.favre.lib.bcrypt | |
+| at.favre.lib:bcrypt | guiced.net.services:bcrypt | at.favre.lib.bcrypt | |
 | ~~com.fazecast:jSerialComm~~ | ~~com.guicedee.modules.services:jserialcomm~~ | ~~io.jserialcomm~~ | Removed as of 2.11.2 - now properly modularized as `com.fazecast.jSerialComm` |
-| org.jboss:jandex | com.guicedee.modules.services:jandex | org.jboss.jandex |
-| org.javassist:javassist | com.guicedee.modules.services:javassist | javassist |
-| org.json:json | com.guicedee.modules.services:json | org.json |
-| org.mapstruct:mapstruct | com.guicedee.modules.services:mapstruct | org.mapstruct |
-| com.ongres.scram:client | com.guicedee.modules.services:scram | com.ongres.scram.client |
-| org.keycloak:keycloak-services | com.guicedee.modules.services:keycloak-api | org.keycloak.api |
-| com.nimbusds:oauth2-oidc-sdk | com.guicedee.modules.services:oauth2-oidc-sdk | oauth2.oidc.sdk |
-| net.sf.uadetector:uadetector-core | com.guicedee.modules.services:uadetector-core | net.sf.uadetector.core |
-| net.sf.uadetector:uadetector-resources | com.guicedee.modules.services:uadetector-resources | net.sf.uadetector.resources |
+| org.jboss:jandex | guiced.net.services:jandex | org.jboss.jandex |
+| org.javassist:javassist | guiced.net.services:javassist | javassist |
+| org.json:json | guiced.net.services:json | org.json |
+| org.mapstruct:mapstruct | guiced.net.services:mapstruct | org.mapstruct |
+| com.ongres.scram:client | guiced.net.services:scram | com.ongres.scram.client |
+| org.keycloak:keycloak-services | guiced.net.services:keycloak-api | org.keycloak.api |
+| com.nimbusds:oauth2-oidc-sdk | guiced.net.services:oauth2-oidc-sdk | oauth2.oidc.sdk |
+| net.sf.uadetector:uadetector-core | guiced.net.services:uadetector-core | net.sf.uadetector.core |
+| net.sf.uadetector:uadetector-resources | guiced.net.services:uadetector-resources | net.sf.uadetector.resources |
 
 - **Integration Libraries**: cloudevents, ibm-mq, rabbitmq-client
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| io.cloudevents:cloudevents-core | com.guicedee.modules.services:cloudevents | io.cloudevents |
-| com.ibm.mq:com.ibm.mq.allclient | com.guicedee.modules.services:ibm-mq | com.ibm.mq |
-| com.rabbitmq:amqp-client | com.guicedee.modules.services:rabbitmq-client | com.rabbitmq.client |
-| org.apache.kafka:kafka-client | com.guicedee.modules.services:kafka-client | org.apache.kafka.clients |
+| io.cloudevents:cloudevents-core | guiced.net.services:cloudevents | io.cloudevents |
+| com.ibm.mq:com.ibm.mq.jakarta.client | guiced.net.services:com.ibm.mq.jakarta.client | com.ibm.mq.jakarta |
+| com.rabbitmq:amqp-client | guiced.net.services:amqp-client | com.rabbitmq.client |
+| org.apache.kafka:kafka-client | guiced.net.services:kafka-client | org.apache.kafka.clients |
 
 - **Testing Libraries**: testcontainers
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.testcontainers:testcontainers | com.guicedee.modules.services:testcontainers | org.testcontainers |
+| org.testcontainers:testcontainers | guiced.net.services:testcontainers | org.testcontainers |
 
 - **Document Processing**: openpdf, swagger
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| com.github.librepdf:openpdf | com.guicedee.modules.services:openpdf | com.lowagie.text |
-| io.swagger:swagger-core | com.guicedee.modules.services:swagger | io.swagger |
+| com.github.librepdf:openpdf | guiced.net.services:openpdf | com.lowagie.text |
+| io.swagger:swagger-core | guiced.net.services:swagger | io.swagger |
 
 - **GraphQL**: graphql-java, java-dataloader
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| com.graphql-java:graphql-java | com.guicedee.modules.services:graphql-java | com.graphqljava |
-| com.graphql-java:java-dataloader | com.guicedee.modules.services:java-dataloader | org.dataloader |
+| com.graphql-java:graphql-java | guiced.net.services:graphql-java | com.graphqljava |
+| com.graphql-java:java-dataloader | guiced.net.services:java-dataloader | org.dataloader |
 
 #### MicroProfile
 - **Configuration**: config-core, metrics-core
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| org.eclipse.microprofile.config:microprofile-config-api | com.guicedee.modules.services:config-core | org.eclipse.microprofile.config |
-| org.eclipse.microprofile.metrics:microprofile-metrics-api | com.guicedee.modules.services:metrics-core | org.eclipse.microprofile.metrics |
+| org.eclipse.microprofile.config:microprofile-config-api | guiced.net.services:config-core | org.eclipse.microprofile.config |
+| org.eclipse.microprofile.metrics:microprofile-metrics-api | guiced.net.services:metrics-core | org.eclipse.microprofile.metrics |
 
 #### Representations
 - **Data Formats**: ExcelRepresentation, JsonRepresentation, XmlRepresentation
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
-|----------------------|----------------------|-------------|
-| com.guicedee.modules.services:excel-representation | com.guicedee.modules.services:ExcelRepresentation | com.guicedee.modules.services.excelrepresentation |
-| com.guicedee.modules.services:json-representation | com.guicedee.modules.services:JsonRepresentation | com.guicedee.modules.services.jsonrepresentation |
-| com.guicedee.modules.services:xml-representation | com.guicedee.modules.services:XmlRepresentation | com.guicedee.modules.services.xmlrepresentation |
+| Maven Coordinate | Module Name |
+|------------------|-------------|
+| guiced.net.representations:excel-representation | com.guicedee.excelrepresentation |
+| guiced.net.representations:json-representation | com.guicedee.jsonrepresentation |
+| guiced.net.representations:xml-representation | com.guicedee.xmlrepresentation |
 
 #### Vert.x
 - **Reactive**: vertx-mutiny, vertx-pg-client, vertx-rabbitmq, vertx-cassandra
 
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
-| io.smallrye.reactive:smallrye-mutiny-vertx-core | com.guicedee.modules.services:vertx-mutiny | io.smallrye.mutiny.vertx.core |
-| io.vertx:vertx-pg-client | com.guicedee.modules.services:vertx-pg-client | io.vertx.pgclient |
-| io.vertx:vertx-rabbitmq-client | com.guicedee.modules.services:vertx-rabbitmq | io.vertx.rabbitmq |
-| io.vertx:vertx-cassandra-client | com.guicedee.modules.services:vertx-cassandra | io.vertx.cassandra.client |
+| io.smallrye.reactive:smallrye-mutiny-vertx-core | guiced.net.services:vertx-mutiny | io.smallrye.mutiny.vertx.core |
+| io.vertx:vertx-pg-client | io.vertx:vertx-pg-client | io.vertx.pgclient |
+| io.vertx:vertx-rabbitmq-client | guiced.net.services:vertx-rabbitmq | io.vertx.rabbitmq |
+| io.vertx:vertx-cassandra-client | guiced.net.services:vertx-cassandra | io.vertx.cassandra.client |
 
 
 ## Module Information
@@ -275,7 +275,7 @@ The project provides proper JPMS modules through:
 - **Core Components**: `src/main/java/module-info.java`
 
 ## Exclusions
-- **Excluded Components**: `com.guicedee:guice-inject-client` should not be used with Junie.
+- **Excluded Components**: `guiced.net:client` should not be used with Junie.
   - Note: guice-inject-client provides the interfaces and SPIs for GuicedEE to develop libraries that are loosely coupled.
   - It contains core interfaces like IGuiceModule, IGuiceProvider, IGuicePreStartup, IGuicePostStartup, etc.
   - These interfaces enable the plugin architecture and dependency injection framework of GuicedEE.
@@ -283,7 +283,7 @@ The project provides proper JPMS modules through:
 ## Implementation Notes
 1. All libraries maintain the same package structure as their original counterparts
 2. The shaded artifacts include all transitive dependencies
-3. Version alignment is managed through the guicedee-bom
+3. Version alignment is managed through the bom
 4. Module names typically match the main package of the original library
 
 ## Troubleshooting
@@ -291,4 +291,4 @@ When using these modular libraries, you might encounter the following issues:
 
 1. **Module not found**: Ensure you're using the correct module name in your `requires` statement
 2. **Package not accessible**: Check that the package is properly exported in the module-info.java
-3. **Version conflicts**: Use the guicedee-bom to manage version alignment
+3. **Version conflicts**: Use the bom to manage version alignment

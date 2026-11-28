@@ -25,7 +25,7 @@
     <defaultGoal>verify</defaultGoal>
     <plugins>
       <plugin>
-        <groupId>com.guicedee.maven</groupId>
+        <groupId>guiced.net.maven</groupId>
         <artifactId>flatten-maven-plugin</artifactId>
         <configuration>
           <omitExclusions>true</omitExclusions>

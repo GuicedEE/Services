@@ -2,11 +2,11 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>com.guicedee</groupId>
+        <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
         <version>2.6.0</version>
     </parent>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId>cache-annotations-ri-common</artifactId>
     <packaging>jar</packaging>
     <version>2.6.0</version>
@@ -25,7 +25,7 @@
     <url>https://guicedee.com</url>
     <dependencies>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>cache-api</artifactId>
         </dependency>
         <dependency>
@@ -36,7 +36,7 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>com.guicedee.maven</groupId>
+                <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
             </plugin>
             <plugin>

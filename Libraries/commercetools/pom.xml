@@ -2,11 +2,11 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.1.0" xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>com.guicedee</groupId>
+        <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
         <version>2.6.0</version>
     </parent>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId>commercetools</artifactId>
     <name>commercetools.sdk.java.api</name>
     <version>2.6.0</version>
@@ -168,16 +168,16 @@
                                     <exclude>io.netty:netty-resolver</exclude>
                                     <exclude>io.netty:netty-transport-native-unix-common</exclude>
                                     <exclude>org.reactivestreams:reactive-streams</exclude>
-                                    <exclude>com.guicedee.modules.services:reactive-streams</exclude>
+                                    <exclude>guiced.net.services:reactive-streams</exclude>
                                     <exclude>com.squareup.okhttp3:*</exclude>
                                     <exclude>com.squareup.okio:*</exclude>
-                                    <exclude>com.guicedee.modules.services:okio</exclude>
+                                    <exclude>guiced.net.services:okio</exclude>
                                     <exclude>org.jetbrains.kotlin:*</exclude>
                                     <exclude>org.bouncycastle:*</exclude>
                                     <exclude>com.github.luben:zstd-jni</exclude>
-                                    <exclude>com.guicedee.modules.services:zstd-jni</exclude>
+                                    <exclude>guiced.net.services:zstd-jni</exclude>
                                     <exclude>org.javassist:javassist</exclude>
-                                    <exclude>com.guicedee.modules.services:javassist</exclude>
+                                    <exclude>guiced.net.services:javassist</exclude>
                                     <exclude>org.projectlombok:*</exclude>
                                     <exclude>org.junit*:*</exclude>
                                     <exclude>org.apiguardian:*</exclude>
@@ -244,7 +244,7 @@
                 <artifactId>moditect-maven-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>com.guicedee.maven</groupId>
+                <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
             </plugin>
             <plugin>
@@ -321,7 +321,7 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>javassist</artifactId>
             <version>${guicedee.version}</version>
         </dependency>
@@ -338,7 +338,7 @@
             <artifactId>bctls-jdk18on</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>zstd-jni</artifactId>
             <version>${guicedee.version}</version>
         </dependency>
@@ -449,7 +449,7 @@
             <artifactId>netty-transport-native-unix-common</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>reactive-streams</artifactId>
         </dependency>
         <dependency>
@@ -467,43 +467,43 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>okio</artifactId>
         </dependency>
     </dependencies>
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>apache-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>jakarta-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>fasterxml-bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.version}</version>
                 <scope>import</scope>
                 <type>pom</type>

@@ -44,7 +44,7 @@ Add the specific service module you need as a dependency — each one is publish
 
 ```xml
 <dependency>
-    <groupId>com.guicedee.modules.services</groupId>
+    <groupId>guiced.net.services</groupId>
     <artifactId>hibernate-core</artifactId>
 </dependency>
 ```

@@ -2,7 +2,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
-    <groupId>com.guicedee.modules.services.test</groupId>
+    <groupId>guiced.net.services.test</groupId>
     <artifactId>nimbus-jlink-smoke</artifactId>
     <version>1.0.0</version>
     <properties>
@@ -12,8 +12,8 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>2.6.0</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -22,7 +22,7 @@
     </dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>oauth2-oidc-sdk</artifactId>
         </dependency>
     </dependencies>
