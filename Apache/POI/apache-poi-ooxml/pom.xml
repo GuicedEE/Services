@@ -33,6 +33,12 @@ limitations under the License.
     <version>2.6.0</version>
     <name>Apache POI OOXML</name>
 
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services</project.scm.nameUrl>
     </properties>

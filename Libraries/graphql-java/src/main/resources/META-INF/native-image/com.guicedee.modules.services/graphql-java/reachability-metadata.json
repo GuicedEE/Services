@@ -1,0 +1,19 @@
+{
+  "resources": [
+    {
+      "bundle": "com.graphqljava:i18n.Execution"
+    },
+    {
+      "bundle": "com.graphqljava:i18n.General"
+    },
+    {
+      "bundle": "com.graphqljava:i18n.Parsing"
+    },
+    {
+      "bundle": "com.graphqljava:i18n.Scalars"
+    },
+    {
+      "bundle": "com.graphqljava:i18n.Validation"
+    }
+  ]
+}

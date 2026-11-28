@@ -13,6 +13,12 @@
     <name>Vert.x Mutiny</name>
     <packaging>jar</packaging>
 
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services/Vert.x/vertx-mutiny</project.scm.nameUrl>
     </properties>

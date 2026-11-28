@@ -1,0 +1,41 @@
+{
+  "resources": [
+    {
+      "module": "com.hazelcast.all",
+      "glob": "hazelcast-config-5.7.xsd"
+    }
+  ],
+  "reflection": [
+    {
+      "type": "com.hazelcast.instance.GeneratedBuildProperties",
+      "fields": [
+        {"name": "VERSION"},
+        {"name": "BUILD"},
+        {"name": "REVISION"},
+        {"name": "COMMIT_ID"},
+        {"name": "LAST_LTS_VERSION"},
+        {"name": "PREVIOUS_MINOR_VERSION"},
+        {"name": "SERIALIZATION_VERSION"}
+      ]
+    },
+    {
+      "type": "com.sun.org.apache.xpath.internal.functions.FuncNot",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.hazelcast.config.MultiMapConfig",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []}
+      ]
+    },
+    {
+      "type": "com.hazelcast.config.MapConfig",
+      "methods": [
+        {"name": "<init>", "parameterTypes": []},
+        {"name": "<init>", "parameterTypes": ["com.hazelcast.config.MapConfig"]}
+      ]
+    }
+  ]
+}

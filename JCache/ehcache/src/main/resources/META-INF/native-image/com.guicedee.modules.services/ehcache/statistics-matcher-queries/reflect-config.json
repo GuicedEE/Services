@@ -1,0 +1,123 @@
+[
+  {
+    "name": "org.ehcache.core.internal.statistics.StatsUtils$1",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "java.util.Set"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.core.internal.statistics.StatsUtils$2",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "java.util.Map"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.core.internal.statistics.StatsUtils$3",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "org.ehcache.shadow.org.terracotta.statistics.OperationStatistic"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$1",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "org.ehcache.shadow.org.terracotta.context.TreeNode"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$2",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "org.ehcache.shadow.org.terracotta.context.ContextElement"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$3",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "org.ehcache.shadow.org.terracotta.context.ContextElement"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$4",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "java.lang.Class"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$5",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "java.util.Map"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$6",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "java.util.Map"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.context.query.Matchers$8",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "java.lang.Object"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.ehcache.shadow.org.terracotta.statistics.MappedOperationStatistic$1",
+    "queriedMethods": [
+      {
+        "name": "matchesSafely",
+        "parameterTypes": [
+          "org.ehcache.shadow.org.terracotta.statistics.OperationStatistic"
+        ]
+      }
+    ]
+  }
+]

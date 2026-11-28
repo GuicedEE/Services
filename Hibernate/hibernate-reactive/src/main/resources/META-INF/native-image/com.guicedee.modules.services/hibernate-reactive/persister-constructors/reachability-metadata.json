@@ -1,0 +1,31 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.reactive.persister.collection.impl.ReactiveOneToManyPersister",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.hibernate.mapping.Collection",
+            "org.hibernate.cache.spi.access.CollectionDataAccess",
+            "org.hibernate.metamodel.spi.RuntimeModelCreationContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.reactive.persister.entity.impl.ReactiveSingleTableEntityPersister",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.hibernate.mapping.PersistentClass",
+            "org.hibernate.cache.spi.access.EntityDataAccess",
+            "org.hibernate.cache.spi.access.NaturalIdDataAccess",
+            "org.hibernate.metamodel.spi.RuntimeModelCreationContext"
+          ]
+        }
+      ]
+    }
+  ]
+}

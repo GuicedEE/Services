@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.type.NumericBooleanConverter",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}

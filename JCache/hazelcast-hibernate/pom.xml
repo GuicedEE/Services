@@ -42,6 +42,13 @@
     <description>Kubernetes Service Discovery for Hazelcast Discovery SPI</description>
     <inceptionYear>2015</inceptionYear>
     <packaging>jar</packaging>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Services</url>
+        <connection>scm:git:https://github.com/GuicedEE/Services.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Services.git</developerConnection>
+    </scm>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services</project.scm.nameUrl>
     </properties>

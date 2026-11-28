@@ -1,0 +1,15 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.reactive.logging.impl.Log_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
+    }
+  ]
+}

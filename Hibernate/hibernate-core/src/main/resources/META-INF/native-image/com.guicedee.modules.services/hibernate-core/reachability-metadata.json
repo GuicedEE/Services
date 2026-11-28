@@ -1,0 +1,198 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.jpa.internal.JpaLogger_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.BootLogging_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.JaxbPersistenceImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "persistenceUnit"
+        },
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.JaxbPersistenceImpl$JaxbPersistenceUnitImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "classes"
+        },
+        {
+          "name": "description"
+        },
+        {
+          "name": "excludeUnlistedClasses"
+        },
+        {
+          "name": "jarFiles"
+        },
+        {
+          "name": "jtaDataSource"
+        },
+        {
+          "name": "mappingFiles"
+        },
+        {
+          "name": "name"
+        },
+        {
+          "name": "nonJtaDataSource"
+        },
+        {
+          "name": "propertyContainer"
+        },
+        {
+          "name": "provider"
+        },
+        {
+          "name": "qualifier"
+        },
+        {
+          "name": "scope"
+        },
+        {
+          "name": "sharedCacheMode"
+        },
+        {
+          "name": "transactionType"
+        },
+        {
+          "name": "validationMode"
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.JaxbPersistenceImpl$JaxbPersistenceUnitImpl$JaxbPropertiesImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "properties"
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.JaxbPersistenceImpl$JaxbPersistenceUnitImpl$JaxbPropertiesImpl$JaxbPropertyImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.Adapter1",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.Adapter2",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.jaxb.configuration.spi.Adapter3",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "jakarta.persistence.SharedCacheMode",
+      "methods": [
+        {
+          "name": "values",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "jakarta.persistence.ValidationMode",
+      "methods": [
+        {
+          "name": "values",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "jakarta.persistence.spi.PersistenceUnitTransactionType",
+      "methods": [
+        {
+          "name": "values",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "module": "org.hibernate.orm.core",
+      "glob": "org/hibernate/hibernate-configuration-3.0.dtd"
+    },
+    {
+      "module": "org.hibernate.orm.core",
+      "glob": "org/hibernate/hibernate-mapping-3.0.dtd"
+    },
+    {
+      "module": "org.hibernate.orm.core",
+      "glob": "org/hibernate/xsd/cfg/configuration-3.2.0.xsd"
+    }
+  ]
+}

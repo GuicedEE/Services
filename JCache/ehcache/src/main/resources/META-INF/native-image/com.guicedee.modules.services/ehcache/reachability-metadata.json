@@ -1,0 +1,77 @@
+{
+  "reflection": [
+    {
+      "type": "org.ehcache.impl.serialization.PlainJavaSerializer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.ClassLoader"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.ehcache.impl.internal.resilience.RobustResilienceStrategy",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.ehcache.spi.resilience.RecoveryStore"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.ehcache.shadow.org.terracotta.statistics.AbstractOperationStatistic",
+      "fields": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "properties"
+        },
+        {
+          "name": "tags"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "type": "org.ehcache.shadow.org.terracotta.statistics.PassThroughStatistic",
+      "fields": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "properties"
+        },
+        {
+          "name": "tags"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "type": "org.ehcache.shadow.org.terracotta.statistics.MappedOperationStatistic",
+      "fields": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "outcomeType"
+        },
+        {
+          "name": "properties"
+        },
+        {
+          "name": "tags"
+        }
+      ]
+    }
+  ]
+}
