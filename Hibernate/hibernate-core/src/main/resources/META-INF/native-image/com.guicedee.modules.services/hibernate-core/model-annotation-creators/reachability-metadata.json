@@ -1,0 +1,298 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.AccessJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Access",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.AssociationOverrideJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.AssociationOverride",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.BasicJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Basic",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.CacheAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.hibernate.annotations.Cache",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        },
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.CacheableJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Cacheable",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ColumnJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Column",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ConvertJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Convert",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ConverterJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Converter",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.EmbeddableJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Embeddable",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.EmbeddedIdJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.EmbeddedId",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.EntityJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Entity",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ForeignKeyJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.ForeignKey",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.IdJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Id",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ImmutableAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.hibernate.annotations.Immutable",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.JoinColumnJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.JoinColumn",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.JoinTableJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.JoinTable",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.ManyToOneJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.ManyToOne",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.MappedSuperclassJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.MappedSuperclass",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.OneToManyJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.OneToMany",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.OneToOneJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.OneToOne",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.PrePersistJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.PrePersist",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.TableJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Table",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.TransientJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.Transient",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.boot.models.annotations.internal.UniqueConstraintJpaAnnotation",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "jakarta.persistence.UniqueConstraint",
+            "org.hibernate.models.spi.ModelsContext"
+          ]
+        }
+      ]
+    }
+  ]
+}

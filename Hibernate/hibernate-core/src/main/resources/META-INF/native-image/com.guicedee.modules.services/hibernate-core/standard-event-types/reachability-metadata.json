@@ -1,0 +1,114 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.event.spi.EventType",
+      "fields": [
+        {
+          "name": "AUTO_FLUSH"
+        },
+        {
+          "name": "CLEAR"
+        },
+        {
+          "name": "DELETE"
+        },
+        {
+          "name": "DIRTY_CHECK"
+        },
+        {
+          "name": "EVICT"
+        },
+        {
+          "name": "FLUSH"
+        },
+        {
+          "name": "FLUSH_ENTITY"
+        },
+        {
+          "name": "INIT_COLLECTION"
+        },
+        {
+          "name": "LOAD"
+        },
+        {
+          "name": "LOCK"
+        },
+        {
+          "name": "MERGE"
+        },
+        {
+          "name": "PERSIST"
+        },
+        {
+          "name": "PERSIST_ONFLUSH"
+        },
+        {
+          "name": "POST_COLLECTION_RECREATE"
+        },
+        {
+          "name": "POST_COLLECTION_REMOVE"
+        },
+        {
+          "name": "POST_COLLECTION_UPDATE"
+        },
+        {
+          "name": "POST_COMMIT_DELETE"
+        },
+        {
+          "name": "POST_COMMIT_INSERT"
+        },
+        {
+          "name": "POST_COMMIT_UPDATE"
+        },
+        {
+          "name": "POST_DELETE"
+        },
+        {
+          "name": "POST_INSERT"
+        },
+        {
+          "name": "POST_LOAD"
+        },
+        {
+          "name": "POST_UPDATE"
+        },
+        {
+          "name": "POST_UPSERT"
+        },
+        {
+          "name": "PRE_COLLECTION_RECREATE"
+        },
+        {
+          "name": "PRE_COLLECTION_REMOVE"
+        },
+        {
+          "name": "PRE_COLLECTION_UPDATE"
+        },
+        {
+          "name": "PRE_DELETE"
+        },
+        {
+          "name": "PRE_FLUSH"
+        },
+        {
+          "name": "PRE_INSERT"
+        },
+        {
+          "name": "PRE_LOAD"
+        },
+        {
+          "name": "PRE_UPDATE"
+        },
+        {
+          "name": "PRE_UPSERT"
+        },
+        {
+          "name": "REFRESH"
+        },
+        {
+          "name": "REPLICATE"
+        }
+      ]
+    }
+  ]
+}

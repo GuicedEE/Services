@@ -1,0 +1,15 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.boot.archive.scan.internal.ScannerLogger_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
+    }
+  ]
+}

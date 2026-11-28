@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.cache.jcache.internal.JCacheRegionFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}

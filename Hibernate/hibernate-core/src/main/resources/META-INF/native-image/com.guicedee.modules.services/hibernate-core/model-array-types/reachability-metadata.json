@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "java.lang.Integer[]"
+    },
+    {
+      "type": "java.lang.Short[]"
+    },
+    {
+      "type": "java.util.UUID[]"
+    }
+  ]
+}
