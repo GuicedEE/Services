@@ -21,7 +21,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-
 /**
  * Marks a method argument as part of the cache key.
  * If no arguments are marked all arguments are used. The exception is
@@ -37,6 +36,4 @@ import java.lang.annotation.Target;
  */
 @Target({ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface CacheKey {
-
-}
+public @interface CacheKey {}

@@ -30,14 +30,13 @@ package javax.cache.event;
  */
 public interface CacheEntryEventFilter<K, V> {
 
-  /**
-   * Evaluates specified {@link CacheEntryEvent}.
-   *
-   * @param event the event that occurred
-   * @return true if the evaluation passes, otherwise false.
-   *         The effect of returning true is that listener will be invoked
-   * @throws CacheEntryListenerException if there is problem executing the listener
-   */
-  boolean evaluate(CacheEntryEvent<? extends K, ? extends V> event)
-      throws CacheEntryListenerException;
+    /**
+     * Evaluates specified {@link CacheEntryEvent}.
+     *
+     * @param event the event that occurred
+     * @return true if the evaluation passes, otherwise false.
+     *         The effect of returning true is that listener will be invoked
+     * @throws CacheEntryListenerException if there is problem executing the listener
+     */
+    boolean evaluate(CacheEntryEvent<? extends K, ? extends V> event) throws CacheEntryListenerException;
 }

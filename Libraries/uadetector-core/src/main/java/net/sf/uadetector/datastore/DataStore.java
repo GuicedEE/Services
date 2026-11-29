@@ -26,68 +26,66 @@ import java.nio.charset.Charset;
  *
  * @author André Rouél
  */
-public interface DataStore
-{
+public interface DataStore {
 
-	/**
-	 * Default character set to read UAS data
-	 */
-	Charset DEFAULT_CHARSET = Charset.forName("UTF-8");
+    /**
+     * Default character set to read UAS data
+     */
+    Charset DEFAULT_CHARSET = Charset.forName("UTF-8");
 
-	/**
-	 * URL to retrieve the current UAS data as XML
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	String DEFAULT_DATA_URL = "http://user-agent-string.info/rpc/get_data.php?key=free&format=xml";
+    /**
+     * URL to retrieve the current UAS data as XML
+     *
+     * @deprecated
+     */
+    @Deprecated
+    String DEFAULT_DATA_URL = "http://user-agent-string.info/rpc/get_data.php?key=free&format=xml";
 
-	/**
-	 * URL to retrieve the current version of the UAS data
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	String DEFAULT_VERSION_URL = "http://user-agent-string.info/rpc/get_data.php?key=free&format=ini&ver=y";
+    /**
+     * URL to retrieve the current version of the UAS data
+     *
+     * @deprecated
+     */
+    @Deprecated
+    String DEFAULT_VERSION_URL = "http://user-agent-string.info/rpc/get_data.php?key=free&format=ini&ver=y";
 
-	/**
-	 * Gets the character set in which the <em>UAS data</em> will be read.
-	 *
-	 * @return current UAS data
-	 */
-	@jakarta.validation.constraints.NotNull
-	Charset getCharset();
+    /**
+     * Gets the character set in which the <em>UAS data</em> will be read.
+     *
+     * @return current UAS data
+     */
+    @jakarta.validation.constraints.NotNull
+    Charset getCharset();
 
-	/**
-	 * Gets the UAS data which are currently set.
-	 *
-	 * @return current UAS data
-	 */
-	@jakarta.validation.constraints.NotNull
-	Data getData();
+    /**
+     * Gets the UAS data which are currently set.
+     *
+     * @return current UAS data
+     */
+    @jakarta.validation.constraints.NotNull
+    Data getData();
 
-	/**
-	 * Gets the data reader to read in UAS data.
-	 *
-	 * @return the data reader to read in UAS data
-	 */
-	@jakarta.validation.constraints.NotNull
-	DataReader getDataReader();
+    /**
+     * Gets the data reader to read in UAS data.
+     *
+     * @return the data reader to read in UAS data
+     */
+    @jakarta.validation.constraints.NotNull
+    DataReader getDataReader();
 
-	/**
-	 * Gets the URL from which the UAS data can be read.
-	 *
-	 * @return URL to UAS data
-	 */
-	@jakarta.validation.constraints.NotNull
-	URL getDataUrl();
+    /**
+     * Gets the URL from which the UAS data can be read.
+     *
+     * @return URL to UAS data
+     */
+    @jakarta.validation.constraints.NotNull
+    URL getDataUrl();
 
-	/**
-	 * Gets the URL from which version information about the UAS data can be read.
-	 *
-	 * @return URL to version information of UAS data
-	 */
-	@jakarta.validation.constraints.NotNull
-	URL getVersionUrl();
-
+    /**
+     * Gets the URL from which version information about the UAS data can be read.
+     *
+     * @return URL to version information of UAS data
+     */
+    @jakarta.validation.constraints.NotNull
+    URL getVersionUrl();
 }

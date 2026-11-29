@@ -15,7 +15,6 @@
  ******************************************************************************/
 package net.sf.uadetector.parser;
 
-
 import net.sf.uadetector.datastore.DataStore;
 import net.sf.uadetector.internal.Check;
 
@@ -25,39 +24,34 @@ import net.sf.uadetector.internal.Check;
  *
  * @author André Rouél
  */
-public class UserAgentStringParserImpl<T extends DataStore>
-		extends AbstractUserAgentStringParser
-{
+public class UserAgentStringParserImpl<T extends DataStore> extends AbstractUserAgentStringParser {
 
-	/**
-	 * Storage for all detection informations for <i>UASparsers</i> from <a
-	 * href="http://user-agent-string.info/">http://user-agent-string.info</a>.
-	 */
-	@jakarta.validation.constraints.NotNull
-	private final T store;
+    /**
+     * Storage for all detection informations for <i>UASparsers</i> from <a
+     * href="http://user-agent-string.info/">http://user-agent-string.info</a>.
+     */
+    @jakarta.validation.constraints.NotNull
+    private final T store;
 
-	/**
-	 * Constructs an {@code UserAgentStringParser} using the given UAS data as detection source.
-	 *
-	 * @param store
-	 * 		store for UAS data
-	 * 		<p>
-	 * 		<p>
-	 * 		if the given argument is {@code null}
-	 */
-	public UserAgentStringParserImpl(@jakarta.validation.constraints.NotNull T store)
-	{
-		super();
-		Check.notNull(store, "store");
+    /**
+     * Constructs an {@code UserAgentStringParser} using the given UAS data as detection source.
+     *
+     * @param store
+     * 		store for UAS data
+     * 		<p>
+     * 		<p>
+     * 		if the given argument is {@code null}
+     */
+    public UserAgentStringParserImpl(@jakarta.validation.constraints.NotNull T store) {
+        super();
+        Check.notNull(store, "store");
 
-		this.store = store;
-	}
+        this.store = store;
+    }
 
-	@jakarta.validation.constraints.NotNull
-	@Override
-	protected T getDataStore()
-	{
-		return store;
-	}
-
+    @jakarta.validation.constraints.NotNull
+    @Override
+    protected T getDataStore() {
+        return store;
+    }
 }

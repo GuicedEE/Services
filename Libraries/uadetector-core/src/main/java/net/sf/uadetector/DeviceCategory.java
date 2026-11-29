@@ -19,188 +19,173 @@ import net.sf.uadetector.internal.Check;
 
 import java.io.Serializable;
 
-public final class DeviceCategory
-		implements ReadableDeviceCategory, Serializable
-{
+public final class DeviceCategory implements ReadableDeviceCategory, Serializable {
 
-	/**
-	 * Represents a not set device category.
-	 */
-	public static final DeviceCategory EMPTY = new DeviceCategory();
-	private static final long serialVersionUID = 1L;
-	@jakarta.validation.constraints.NotNull
-	private final Category category;
-	@jakarta.validation.constraints.NotNull
-	private final String icon;
-	@jakarta.validation.constraints.NotNull
-	private final String infoUrl;
-	@jakarta.validation.constraints.NotNull
-	private final String name;
-	private final int hash;
+    /**
+     * Represents a not set device category.
+     */
+    public static final DeviceCategory EMPTY = new DeviceCategory();
 
-	/**
-	 * Builds an instance that represents an empty device category.
-	 * <p>
-	 * <b>Attention</b>: This is only intended to build one instance at runtime to represent value behind the constant
-	 * {@link #EMPTY}.
-	 */
-	private DeviceCategory()
-	{
-		this(Category.UNKNOWN, "icon", "infoUrl", "name");
-	}
+    private static final long serialVersionUID = 1L;
 
-	public DeviceCategory(@jakarta.validation.constraints.NotNull Category category, @jakarta.validation.constraints.NotNull String icon, @jakarta.validation.constraints.NotNull String infoUrl,
-	                      @jakarta.validation.constraints.NotNull String name)
-	{
-		this.category = Check.notNull(category, "category");
-		this.icon = Check.notNull(icon, "icon");
-		this.infoUrl = Check.notNull(infoUrl, "infoUrl");
-		this.name = Check.notEmpty(name, "name");
-		hash = buildHashCode(category, icon, infoUrl, name);
-	}
+    @jakarta.validation.constraints.NotNull
+    private final Category category;
 
-	private int buildHashCode(@jakarta.validation.constraints.NotNull Category category, @jakarta.validation.constraints.NotNull String icon, @jakarta.validation.constraints.NotNull String infoUrl,
-	                          @jakarta.validation.constraints.NotNull String name)
-	{
-		int prime = 31;
-		int result = 1;
-		result = prime * result + category.hashCode();
-		result = prime * result + icon.hashCode();
-		result = prime * result + infoUrl.hashCode();
-		result = prime * result + name.hashCode();
-		return result;
-	}
+    @jakarta.validation.constraints.NotNull
+    private final String icon;
 
-	@Override
-	@jakarta.validation.constraints.NotNull
-	public Category getCategory()
-	{
-		return category;
-	}
+    @jakarta.validation.constraints.NotNull
+    private final String infoUrl;
 
-	@Override
-	@jakarta.validation.constraints.NotNull
-	public String getIcon()
-	{
-		return icon;
-	}
+    @jakarta.validation.constraints.NotNull
+    private final String name;
 
-	@Override
-	@jakarta.validation.constraints.NotNull
-	public String getInfoUrl()
-	{
-		return infoUrl;
-	}
+    private final int hash;
 
-	@Override
-	@jakarta.validation.constraints.NotNull
-	public String getName()
-	{
-		return name;
-	}
+    /**
+     * Builds an instance that represents an empty device category.
+     * <p>
+     * <b>Attention</b>: This is only intended to build one instance at runtime to represent value behind the constant
+     * {@link #EMPTY}.
+     */
+    private DeviceCategory() {
+        this(Category.UNKNOWN, "icon", "infoUrl", "name");
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return hash;
-	}
+    public DeviceCategory(
+            @jakarta.validation.constraints.NotNull Category category,
+            @jakarta.validation.constraints.NotNull String icon,
+            @jakarta.validation.constraints.NotNull String infoUrl,
+            @jakarta.validation.constraints.NotNull String name) {
+        this.category = Check.notNull(category, "category");
+        this.icon = Check.notNull(icon, "icon");
+        this.infoUrl = Check.notNull(infoUrl, "infoUrl");
+        this.name = Check.notEmpty(name, "name");
+        hash = buildHashCode(category, icon, infoUrl, name);
+    }
 
-	@Override
-	public boolean equals(Object obj)
-	{
-		if (this == obj)
-		{
-			return true;
-		}
-		if (obj == null)
-		{
-			return false;
-		}
-		if (getClass() != obj.getClass())
-		{
-			return false;
-		}
-		DeviceCategory other = (DeviceCategory) obj;
-		if (!category.equals(other.category))
-		{
-			return false;
-		}
-		if (!icon.equals(other.icon))
-		{
-			return false;
-		}
-		if (!infoUrl.equals(other.infoUrl))
-		{
-			return false;
-		}
-		return name.equals(other.name);
-	}
+    private int buildHashCode(
+            @jakarta.validation.constraints.NotNull Category category,
+            @jakarta.validation.constraints.NotNull String icon,
+            @jakarta.validation.constraints.NotNull String infoUrl,
+            @jakarta.validation.constraints.NotNull String name) {
+        int prime = 31;
+        int result = 1;
+        result = prime * result + category.hashCode();
+        result = prime * result + icon.hashCode();
+        result = prime * result + infoUrl.hashCode();
+        result = prime * result + name.hashCode();
+        return result;
+    }
 
-	@Override
-	public String toString()
-	{
-		return "DeviceCategory [category=" + category + ", icon=" + icon + ", infoUrl=" + infoUrl + ", name=" + name + "]";
-	}
+    @Override
+    @jakarta.validation.constraints.NotNull
+    public Category getCategory() {
+        return category;
+    }
 
-	public static final class Builder
-	{
+    @Override
+    @jakarta.validation.constraints.NotNull
+    public String getIcon() {
+        return icon;
+    }
 
-		private Category category;
+    @Override
+    @jakarta.validation.constraints.NotNull
+    public String getInfoUrl() {
+        return infoUrl;
+    }
 
-		private String icon;
+    @Override
+    @jakarta.validation.constraints.NotNull
+    public String getName() {
+        return name;
+    }
 
-		private String infoUrl;
+    @Override
+    public int hashCode() {
+        return hash;
+    }
 
-		private String name;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        DeviceCategory other = (DeviceCategory) obj;
+        if (!category.equals(other.category)) {
+            return false;
+        }
+        if (!icon.equals(other.icon)) {
+            return false;
+        }
+        if (!infoUrl.equals(other.infoUrl)) {
+            return false;
+        }
+        return name.equals(other.name);
+    }
 
-		public Builder()
-		{
-			// default constructor
-		}
+    @Override
+    public String toString() {
+        return "DeviceCategory [category=" + category + ", icon=" + icon + ", infoUrl=" + infoUrl + ", name=" + name
+                + "]";
+    }
 
-		public Builder(@jakarta.validation.constraints.NotNull DeviceCategory deviceCategory)
-		{
-			Check.notNull(deviceCategory, "deviceCategory");
-			category = Check.notNull(deviceCategory.getCategory(), "deviceCategory.getCategory()");
-			icon = Check.notNull(deviceCategory.getIcon(), "deviceCategory.getIcon()");
-			infoUrl = Check.notNull(deviceCategory.getInfoUrl(), "deviceCategory.getInfoUrl()");
-			name = Check.notNull(deviceCategory.getName(), "deviceCategory.getName()");
-		}
+    public static final class Builder {
 
-		@jakarta.validation.constraints.NotNull
-		public DeviceCategory build()
-		{
-			return new DeviceCategory(category, icon, infoUrl, name);
-		}
+        private Category category;
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setCategory(@jakarta.validation.constraints.NotNull Category category)
-		{
-			this.category = Check.notNull(category, "category");
-			return this;
-		}
+        private String icon;
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setIcon(@jakarta.validation.constraints.NotNull String icon)
-		{
-			this.icon = Check.notNull(icon, "icon");
-			return this;
-		}
+        private String infoUrl;
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setInfoUrl(@jakarta.validation.constraints.NotNull String infoUrl)
-		{
-			this.infoUrl = Check.notNull(infoUrl, "infoUrl");
-			return this;
-		}
+        private String name;
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setName(@jakarta.validation.constraints.NotNull String name)
-		{
-			this.name = Check.notNull(name, "name");
-			return this;
-		}
+        public Builder() {
+            // default constructor
+        }
 
-	}
+        public Builder(@jakarta.validation.constraints.NotNull DeviceCategory deviceCategory) {
+            Check.notNull(deviceCategory, "deviceCategory");
+            category = Check.notNull(deviceCategory.getCategory(), "deviceCategory.getCategory()");
+            icon = Check.notNull(deviceCategory.getIcon(), "deviceCategory.getIcon()");
+            infoUrl = Check.notNull(deviceCategory.getInfoUrl(), "deviceCategory.getInfoUrl()");
+            name = Check.notNull(deviceCategory.getName(), "deviceCategory.getName()");
+        }
 
+        @jakarta.validation.constraints.NotNull
+        public DeviceCategory build() {
+            return new DeviceCategory(category, icon, infoUrl, name);
+        }
+
+        @jakarta.validation.constraints.NotNull
+        public Builder setCategory(@jakarta.validation.constraints.NotNull Category category) {
+            this.category = Check.notNull(category, "category");
+            return this;
+        }
+
+        @jakarta.validation.constraints.NotNull
+        public Builder setIcon(@jakarta.validation.constraints.NotNull String icon) {
+            this.icon = Check.notNull(icon, "icon");
+            return this;
+        }
+
+        @jakarta.validation.constraints.NotNull
+        public Builder setInfoUrl(@jakarta.validation.constraints.NotNull String infoUrl) {
+            this.infoUrl = Check.notNull(infoUrl, "infoUrl");
+            return this;
+        }
+
+        @jakarta.validation.constraints.NotNull
+        public Builder setName(@jakarta.validation.constraints.NotNull String name) {
+            this.name = Check.notNull(name, "name");
+            return this;
+        }
+    }
 }

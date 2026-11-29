@@ -30,28 +30,23 @@ import java.net.URL;
  *
  * @author André Rouél
  */
-public final class SimpleXmlDataStore
-		extends AbstractDataStore
-		implements DataStore
-{
+public final class SimpleXmlDataStore extends AbstractDataStore implements DataStore {
 
-	/**
-	 * The default data reader to read in <em>UAS data</em> in XML format
-	 */
-	private static final DataReader DEFAULT_DATA_READER = new XmlDataReader();
+    /**
+     * The default data reader to read in <em>UAS data</em> in XML format
+     */
+    private static final DataReader DEFAULT_DATA_READER = new XmlDataReader();
 
-	/**
-	 * Constructs an {@code SimpleXmlDataStore} by reading <em>UAS data</em> by the specified default URL
-	 * {@link DataStore#DEFAULT_DATA_URL} (in XML format).
-	 *
-	 * @param dataUrl
-	 * 		URL to <em>UAS data</em>
-	 * @param versionUrl
-	 * 		URL to version information about the given <em>UAS data</em>
-	 */
-	public SimpleXmlDataStore(URL dataUrl, URL versionUrl)
-	{
-		super(DEFAULT_DATA_READER, dataUrl, versionUrl, DEFAULT_CHARSET);
-	}
-
+    /**
+     * Constructs an {@code SimpleXmlDataStore} by reading <em>UAS data</em> by the specified default URL
+     * {@link DataStore#DEFAULT_DATA_URL} (in XML format).
+     *
+     * @param dataUrl
+     * 		URL to <em>UAS data</em>
+     * @param versionUrl
+     * 		URL to version information about the given <em>UAS data</em>
+     */
+    public SimpleXmlDataStore(URL dataUrl, URL versionUrl) {
+        super(DEFAULT_DATA_READER, dataUrl, versionUrl, DEFAULT_CHARSET);
+    }
 }

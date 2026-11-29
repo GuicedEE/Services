@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations.guice;
 
 import org.aopalliance.intercept.MethodInvocation;
@@ -32,41 +31,39 @@ import java.util.function.Supplier;
  * @version $Revision$
  */
 public class CacheRemoveEntryInterceptor extends AbstractCacheRemoveEntryInterceptor<MethodInvocation>
-    implements CacheMethodInterceptor {
+        implements CacheMethodInterceptor {
 
-  private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
-    throw new IllegalStateException("Cache context source must be configured");
-  };
+    private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
+        throw new IllegalStateException("Cache context source must be configured");
+    };
 
-  public CacheRemoveEntryInterceptor() {
-  }
+    public CacheRemoveEntryInterceptor() {}
 
-  public CacheRemoveEntryInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
-    this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
-  }
+    public CacheRemoveEntryInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
+        this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
+    }
 
-  /**
-   * @param cacheContextSource the CacheContextSource to use
-   */
-  @Inject
-  public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource) {
-    Objects.requireNonNull(cacheContextSource);
-    this.cacheContextSource = () -> cacheContextSource;
-  }
+    /**
+     * @param cacheContextSource the CacheContextSource to use
+     */
+    @Inject
+    public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource) {
+        Objects.requireNonNull(cacheContextSource);
+        this.cacheContextSource = () -> cacheContextSource;
+    }
 
-  @Override
-  public InterceptorType getInterceptorType() {
-    return InterceptorType.CACHE_REMOVE_ENTRY;
-  }
+    @Override
+    public InterceptorType getInterceptorType() {
+        return InterceptorType.CACHE_REMOVE_ENTRY;
+    }
 
-  @Override
-  public Object invoke(MethodInvocation invocation) throws Throwable {
-    return this.cacheRemoveEntry(cacheContextSource.get(), invocation);
-  }
+    @Override
+    public Object invoke(MethodInvocation invocation) throws Throwable {
+        return this.cacheRemoveEntry(cacheContextSource.get(), invocation);
+    }
 
-  @Override
-  protected Object proceed(MethodInvocation invocation) throws Throwable {
-    return invocation.proceed();
-  }
-
+    @Override
+    protected Object proceed(MethodInvocation invocation) throws Throwable {
+        return invocation.proceed();
+    }
 }

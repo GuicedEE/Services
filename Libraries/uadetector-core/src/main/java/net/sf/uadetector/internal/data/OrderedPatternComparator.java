@@ -17,16 +17,12 @@ package net.sf.uadetector.internal.data;
 
 import net.sf.uadetector.internal.util.CompareNullSafe;
 
-public final class OrderedPatternComparator<T extends Comparable<T>>
-		extends CompareNullSafe<T>
-{
+public final class OrderedPatternComparator<T extends Comparable<T>> extends CompareNullSafe<T> {
 
-	private static final long serialVersionUID = -3561941361756671092L;
+    private static final long serialVersionUID = -3561941361756671092L;
 
-	@Override
-	public int compareType(T o1, T o2)
-	{
-		return o1.compareTo(o2);
-	}
-
+    @Override
+    public int compareType(T o1, T o2) {
+        return o1.compareTo(o2);
+    }
 }

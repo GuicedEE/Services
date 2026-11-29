@@ -90,18 +90,20 @@ public abstract class AbstractLocationConfigSourceLoader {
     protected abstract ConfigSource loadConfigSource(final URL url, final int ordinal) throws IOException;
 
     protected List<ConfigSource> loadConfigSources(final String location, final int ordinal) {
-        return loadConfigSources(location != null ? new String[] { location } : null, ordinal);
+        return loadConfigSources(location != null ? new String[] {location} : null, ordinal);
     }
 
-    protected List<ConfigSource> loadConfigSources(final String location, final int ordinal, final ClassLoader classLoader) {
-        return loadConfigSources(location != null ? new String[] { location } : null, ordinal, classLoader);
+    protected List<ConfigSource> loadConfigSources(
+            final String location, final int ordinal, final ClassLoader classLoader) {
+        return loadConfigSources(location != null ? new String[] {location} : null, ordinal, classLoader);
     }
 
     protected List<ConfigSource> loadConfigSources(final String[] locations, final int ordinal) {
         return loadConfigSources(locations, ordinal, SecuritySupport.getContextClassLoader());
     }
 
-    protected List<ConfigSource> loadConfigSources(final String[] locations, final int ordinal, final ClassLoader classLoader) {
+    protected List<ConfigSource> loadConfigSources(
+            final String[] locations, final int ordinal, final ClassLoader classLoader) {
         if (locations == null || locations.length == 0) {
             return Collections.emptyList();
         }
@@ -156,7 +158,8 @@ public abstract class AbstractLocationConfigSourceLoader {
                 while (resources.hasMoreElements()) {
                     URL resource = resources.nextElement();
                     if ("file".equals(resource.getProtocol()) || "jar".equals(resource.getProtocol())) {
-                        consumeAsPath(resource, new ConfigSourceClassPathConsumer(resourceLoader, uri, ordinal, sources));
+                        consumeAsPath(
+                                resource, new ConfigSourceClassPathConsumer(resourceLoader, uri, ordinal, sources));
                     } else {
                         // Linked modules (jrt:) and native resources are URL streams, not JAR paths.
                         // Resolve profiles relative to this base URL to preserve source pairing.
@@ -189,8 +192,10 @@ public abstract class AbstractLocationConfigSourceLoader {
                         for (String fileExtension : getFileExtensions()) {
                             URI profileUri = addProfileName(uri, profiles.get(i), fileExtension);
                             for (Resource profileResource : scanResult.getResourcesWithPath(profileUri.getPath())) {
-                                if (Objects.equals(resource.getClasspathElementURI(), profileResource.getClasspathElementURI())) {
-                                    profileSources.addAll(loadProfileConfigSource(profileResource.getURL(), mainOrdinal));
+                                if (Objects.equals(
+                                        resource.getClasspathElementURI(), profileResource.getClasspathElementURI())) {
+                                    profileSources.addAll(
+                                            loadProfileConfigSource(profileResource.getURL(), mainOrdinal));
                                 }
                             }
                         }
@@ -217,7 +222,8 @@ public abstract class AbstractLocationConfigSourceLoader {
         return configSources;
     }
 
-    protected List<ConfigSource> fallbackToUnknownProtocol(final URI uri, final int ordinal, final ClassLoader classLoader) {
+    protected List<ConfigSource> fallbackToUnknownProtocol(
+            final URI uri, final int ordinal, final ClassLoader classLoader) {
         List<ConfigSource> configSources = new ArrayList<>();
         try {
             Enumeration<URL> resources = classLoader.getResources(uri.toString());
@@ -235,11 +241,12 @@ public abstract class AbstractLocationConfigSourceLoader {
                                 try {
                                     Enumeration<URL> profileResources = classLoader.getResources(profileUri.toString());
                                     while (profileResources.hasMoreElements()) {
-                                        profileSources
-                                                .addAll(loadProfileConfigSource(profileResources.nextElement(), mainOrdinal));
+                                        profileSources.addAll(
+                                                loadProfileConfigSource(profileResources.nextElement(), mainOrdinal));
                                     }
                                 } catch (IOException e) {
-                                    // It is ok to not find the resource here, because it is an optional profile resource.
+                                    // It is ok to not find the resource here, because it is an optional profile
+                                    // resource.
                                 }
                             }
                         }
@@ -331,7 +338,8 @@ public abstract class AbstractLocationConfigSourceLoader {
 
     private static URI addProfileName(final URI uri, final String profile, final String fileExtension) {
         if ("jar".equals(uri.getScheme())) {
-            return URI.create("jar:" + addProfileName(URI.create(uri.getRawSchemeSpecificPart()), profile, fileExtension));
+            return URI.create(
+                    "jar:" + addProfileName(URI.create(uri.getRawSchemeSpecificPart()), profile, fileExtension));
         }
 
         final String fileName = uri.getPath();
@@ -346,7 +354,8 @@ public abstract class AbstractLocationConfigSourceLoader {
         }
 
         try {
-            return new URI(uri.getScheme(),
+            return new URI(
+                    uri.getScheme(),
                     uri.getAuthority(),
                     uri.getHost(),
                     uri.getPort(),
@@ -430,7 +439,10 @@ public abstract class AbstractLocationConfigSourceLoader {
         private final int ordinal;
         private final List<ConfigSource> configSources;
 
-        public ConfigSourceClassPathConsumer(final ClassLoader classLoader, final URI resource, final int ordinal,
+        public ConfigSourceClassPathConsumer(
+                final ClassLoader classLoader,
+                final URI resource,
+                final int ordinal,
                 final List<ConfigSource> configSources) {
             this.classLoader = classLoader;
             this.resource = resource;
@@ -453,7 +465,8 @@ public abstract class AbstractLocationConfigSourceLoader {
                             for (String fileExtension : getFileExtensions()) {
                                 URI profileResource = addProfileName(resource, profiles.get(i), fileExtension);
                                 URI profileUri = addProfileName(path.toUri(), profiles.get(i), fileExtension);
-                                if ("jar".equals(profileUri.getScheme()) || isInClassloader(profileResource, profileUri)) {
+                                if ("jar".equals(profileUri.getScheme())
+                                        || isInClassloader(profileResource, profileUri)) {
                                     profileSources.addAll(loader.loadProfileConfigSource(profileUri, ordinal));
                                 }
                             }
@@ -470,7 +483,8 @@ public abstract class AbstractLocationConfigSourceLoader {
         }
 
         private boolean isInClassloader(final URI profileResource, final URI profileUri) {
-            return classLoader.resources(profileResource.getPath())
+            return classLoader
+                    .resources(profileResource.getPath())
                     .anyMatch(url -> url.toString().equals(profileUri.toString()));
         }
     }

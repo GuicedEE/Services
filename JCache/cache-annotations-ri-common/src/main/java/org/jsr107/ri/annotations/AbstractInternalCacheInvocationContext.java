@@ -22,7 +22,6 @@ import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Set;
 
-
 /**
  * Provides caching specific context about an intercepted method invocation.
  * <p>
@@ -37,117 +36,119 @@ import java.util.Set;
  * @author Eric Dalquist
  * @since 1.0
  */
-public abstract class AbstractInternalCacheInvocationContext<I, A extends Annotation> implements InternalCacheInvocationContext<A> {
-  private final StaticCacheInvocationContext<A> abstractStaticCacheInvocationContext;
-  private final I invocation;
-  private final CacheInvocationParameter[] allParameters;
+public abstract class AbstractInternalCacheInvocationContext<I, A extends Annotation>
+        implements InternalCacheInvocationContext<A> {
+    private final StaticCacheInvocationContext<A> abstractStaticCacheInvocationContext;
+    private final I invocation;
+    private final CacheInvocationParameter[] allParameters;
 
-  /**
-   * Create a AbstractInternalCacheInvocationContext
-   *
-   * @param staticCacheInvocationContext The pre-processed method details data
-   * @param invocation                   The current invocation context
-   */
-  public AbstractInternalCacheInvocationContext(StaticCacheInvocationContext<A> staticCacheInvocationContext,
-                                                I invocation) {
+    /**
+     * Create a AbstractInternalCacheInvocationContext
+     *
+     * @param staticCacheInvocationContext The pre-processed method details data
+     * @param invocation                   The current invocation context
+     */
+    public AbstractInternalCacheInvocationContext(
+            StaticCacheInvocationContext<A> staticCacheInvocationContext, I invocation) {
 
-    this.abstractStaticCacheInvocationContext = staticCacheInvocationContext;
-    this.invocation = invocation;
+        this.abstractStaticCacheInvocationContext = staticCacheInvocationContext;
+        this.invocation = invocation;
 
-    final Object[] parameters = getParameters(invocation);
+        final Object[] parameters = getParameters(invocation);
 
-    //Build array of all CacheInvocationParameter from CacheParameterDetails List
-    final List<CacheParameterDetails> allParameterDetails = staticCacheInvocationContext.getAllParameters();
-    this.allParameters = new CacheInvocationParameter[allParameterDetails.size()];
-    for (final CacheParameterDetails parameterDetails : allParameterDetails) {
-      final int parameterPosition = parameterDetails.getParameterPosition();
-      this.allParameters[parameterPosition] = new CacheInvocationParameterImpl(parameterDetails, parameters[parameterPosition]);
-    }
-  }
-
-  /**
-   * @param invocation The intercepted method invocation
-   * @return The parameters to the method invocation
-   */
-  protected abstract Object[] getParameters(I invocation);
-
-  /**
-   * @param invocation The intercepted method invocation
-   * @return The method that was intercepted
-   */
-  protected abstract Method getMethod(I invocation);
-
-  /**
-   * @param invocation The intercepted method invocation
-   * @return The object targeted by the invocation
-   */
-  protected abstract Object getTarget(I invocation);
-
-  /**
-   * @return the abstractStaticCacheInvocationContext
-   */
-  @Override
-  public StaticCacheInvocationContext<A> getStaticCacheInvocationContext() {
-    return this.abstractStaticCacheInvocationContext;
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getAnnotations()
-   */
-  @Override
-  public Set<Annotation> getAnnotations() {
-    return this.abstractStaticCacheInvocationContext.getAnnotations();
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getCacheAnnotation()
-   */
-  @Override
-  public A getCacheAnnotation() {
-    return this.abstractStaticCacheInvocationContext.getCacheAnnotation();
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getCacheName()
-   */
-  @Override
-  public String getCacheName() {
-    return this.abstractStaticCacheInvocationContext.getCacheName();
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getMethod()
-   */
-  @Override
-  public Method getMethod() {
-    return this.getMethod(this.invocation);
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationContext#getTarget()
-   */
-  @Override
-  public Object getTarget() {
-    return this.getTarget(this.invocation);
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationContext#getAllParameters()
-   */
-  @Override
-  public CacheInvocationParameter[] getAllParameters() {
-    return this.allParameters.clone();
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationContext#unwrap(java.lang.Class)
-   */
-  @Override
-  public <T> T unwrap(Class<T> cls) {
-    if (cls.isAssignableFrom(this.invocation.getClass())) {
-      return cls.cast(this.invocation);
+        // Build array of all CacheInvocationParameter from CacheParameterDetails List
+        final List<CacheParameterDetails> allParameterDetails = staticCacheInvocationContext.getAllParameters();
+        this.allParameters = new CacheInvocationParameter[allParameterDetails.size()];
+        for (final CacheParameterDetails parameterDetails : allParameterDetails) {
+            final int parameterPosition = parameterDetails.getParameterPosition();
+            this.allParameters[parameterPosition] =
+                    new CacheInvocationParameterImpl(parameterDetails, parameters[parameterPosition]);
+        }
     }
 
-    throw new IllegalArgumentException("Unwapping to " + cls + " is not a supported by this implementation");
-  }
+    /**
+     * @param invocation The intercepted method invocation
+     * @return The parameters to the method invocation
+     */
+    protected abstract Object[] getParameters(I invocation);
+
+    /**
+     * @param invocation The intercepted method invocation
+     * @return The method that was intercepted
+     */
+    protected abstract Method getMethod(I invocation);
+
+    /**
+     * @param invocation The intercepted method invocation
+     * @return The object targeted by the invocation
+     */
+    protected abstract Object getTarget(I invocation);
+
+    /**
+     * @return the abstractStaticCacheInvocationContext
+     */
+    @Override
+    public StaticCacheInvocationContext<A> getStaticCacheInvocationContext() {
+        return this.abstractStaticCacheInvocationContext;
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getAnnotations()
+     */
+    @Override
+    public Set<Annotation> getAnnotations() {
+        return this.abstractStaticCacheInvocationContext.getAnnotations();
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getCacheAnnotation()
+     */
+    @Override
+    public A getCacheAnnotation() {
+        return this.abstractStaticCacheInvocationContext.getCacheAnnotation();
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getCacheName()
+     */
+    @Override
+    public String getCacheName() {
+        return this.abstractStaticCacheInvocationContext.getCacheName();
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getMethod()
+     */
+    @Override
+    public Method getMethod() {
+        return this.getMethod(this.invocation);
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationContext#getTarget()
+     */
+    @Override
+    public Object getTarget() {
+        return this.getTarget(this.invocation);
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationContext#getAllParameters()
+     */
+    @Override
+    public CacheInvocationParameter[] getAllParameters() {
+        return this.allParameters.clone();
+    }
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationContext#unwrap(java.lang.Class)
+     */
+    @Override
+    public <T> T unwrap(Class<T> cls) {
+        if (cls.isAssignableFrom(this.invocation.getClass())) {
+            return cls.cast(this.invocation);
+        }
+
+        throw new IllegalArgumentException("Unwapping to " + cls + " is not a supported by this implementation");
+    }
 }

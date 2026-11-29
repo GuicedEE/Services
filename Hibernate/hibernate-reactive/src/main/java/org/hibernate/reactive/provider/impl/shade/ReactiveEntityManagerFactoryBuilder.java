@@ -26,17 +26,17 @@ import java.util.Map;
 public final class ReactiveEntityManagerFactoryBuilder extends EntityManagerFactoryBuilderImpl {
 
     public ReactiveEntityManagerFactoryBuilder(PersistenceUnitDescriptor persistenceUnitDescriptor, Map integration) {
-        super( persistenceUnitDescriptor, integration );
+        super(persistenceUnitDescriptor, integration);
     }
 
-    //Overridden so to use a customized service registry: see ReactiveServiceRegistryBuilder
+    // Overridden so to use a customized service registry: see ReactiveServiceRegistryBuilder
     @Override
     protected StandardServiceRegistryBuilder getStandardServiceRegistryBuilder(BootstrapServiceRegistry bsr) {
-        return ReactiveServiceRegistryBuilder.forJpa( bsr );
+        return ReactiveServiceRegistryBuilder.forJpa(bsr);
     }
 
-    //Overridden to so provide a custom SessionFactoryBuilder; also, we want to avoid loading random
-    //SessionFactoryBuilder implementations that might be found on the classpath.
+    // Overridden to so provide a custom SessionFactoryBuilder; also, we want to avoid loading random
+    // SessionFactoryBuilder implementations that might be found on the classpath.
     @Override
     public EntityManagerFactory build() {
         final MetadataImplementor metadata = metadata();
@@ -44,15 +44,12 @@ public final class ReactiveEntityManagerFactoryBuilder extends EntityManagerFact
         // factories. ReactiveSessionFactoryBuilderService already constructs and configures
         // the options used by the factory; a separate options builder here is discarded.
         final SessionFactoryBuilderImplementor reactiveSessionFactoryBuilder = new ReactiveSessionFactoryBuilder(
-                metadata,
-                (SessionFactoryBuilderImplementor) populateSessionFactoryBuilder()
-		);
+                metadata, (SessionFactoryBuilderImplementor) populateSessionFactoryBuilder());
 
         try {
             return reactiveSessionFactoryBuilder.build();
-        }
-        catch (Exception e) {
-            throw new PersistenceException( "Unable to build Hibernate SessionFactory ", e );
+        } catch (Exception e) {
+            throw new PersistenceException("Unable to build Hibernate SessionFactory ", e);
         }
     }
 }

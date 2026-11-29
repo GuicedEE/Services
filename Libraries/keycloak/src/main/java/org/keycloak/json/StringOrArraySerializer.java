@@ -43,4 +43,3 @@ public class StringOrArraySerializer extends ValueSerializer<Object> {
         }
     }
 }
-

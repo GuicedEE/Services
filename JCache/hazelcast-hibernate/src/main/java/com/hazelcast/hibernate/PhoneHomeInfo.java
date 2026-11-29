@@ -40,76 +40,75 @@ import java.util.Properties;
  * @since 2.1.2
  */
 class PhoneHomeInfo {
-	
-	private static final String PROPERTIES_RESOURCE = "/phone.home.properties";
-	
-	private String version;
-	private String queryString;
-	
-	PhoneHomeInfo(boolean isLocalRegion) {
-		this.version = resolveVersion();
-		this.queryString = buildQueryString(isLocalRegion);
-	}
-	
-	String getQueryString() {
-		return queryString;
-	}
-	
-	static String resolveVersion() {
-		// To resolve the version described in the pom file, filtering for
-		// phone.home.properties must be enabled in the resources section
-		// of the pom.xml
-		Properties properties = new Properties();
-		try (InputStream propertiesStream = PhoneHomeInfo.class.getResourceAsStream(PROPERTIES_RESOURCE)) {
-			properties.load(propertiesStream);
-			return properties.getProperty("project.version", "N/A");
-		} catch (IOException ignored) {
-			return "N/A";
-		}
-	}
-	
-	private String buildQueryString(boolean isLocalRegion) {
-		// Any change committed here must correspond to the phone
-		// home server changes. Do not make standalone changes
-		// especially for the parameter keys.
-		return new QueryStringBuilder()
-				.addParam("version", version)
-				.addParam("hibernate-version", org.hibernate.Version.getVersionString())
-				.addParam("region-type", isLocalRegion ? "local" : "distributed")
-				.build();
-	}
-	
-	/**
-	 * Constructs query string using the added parameters.
-	 */
-	private static class QueryStringBuilder {
-		
-		private final ILogger logger = Logger.getLogger(QueryStringBuilder.class);
-		private final StringBuilder builder = new StringBuilder("?");
-		
-		QueryStringBuilder addParam(String key, String value) {
-			if (builder.length() > 1) {
-				builder.append("&");
-			}
-			builder.append(key).append("=").append(tryEncode(value));
-			return this;
-		}
-		
-		private String tryEncode(String value) {
-			try {
-				return URLEncoder.encode(value, StandardCharsets.UTF_8.toString());
-			} catch (UnsupportedEncodingException e) {
-				if (logger.isFineEnabled()) {
-					logger.fine("Using <unknown> for the value which couldn't be encoded: " + value, e);
-				}
-				// return the known encoding of the word `unknown` which is unchanged.
-				return "unknown";
-			}
-		}
-		
-		String build() {
-			return builder.toString();
-		}
-	}
-	
+
+    private static final String PROPERTIES_RESOURCE = "/phone.home.properties";
+
+    private String version;
+    private String queryString;
+
+    PhoneHomeInfo(boolean isLocalRegion) {
+        this.version = resolveVersion();
+        this.queryString = buildQueryString(isLocalRegion);
+    }
+
+    String getQueryString() {
+        return queryString;
+    }
+
+    static String resolveVersion() {
+        // To resolve the version described in the pom file, filtering for
+        // phone.home.properties must be enabled in the resources section
+        // of the pom.xml
+        Properties properties = new Properties();
+        try (InputStream propertiesStream = PhoneHomeInfo.class.getResourceAsStream(PROPERTIES_RESOURCE)) {
+            properties.load(propertiesStream);
+            return properties.getProperty("project.version", "N/A");
+        } catch (IOException ignored) {
+            return "N/A";
+        }
+    }
+
+    private String buildQueryString(boolean isLocalRegion) {
+        // Any change committed here must correspond to the phone
+        // home server changes. Do not make standalone changes
+        // especially for the parameter keys.
+        return new QueryStringBuilder()
+                .addParam("version", version)
+                .addParam("hibernate-version", org.hibernate.Version.getVersionString())
+                .addParam("region-type", isLocalRegion ? "local" : "distributed")
+                .build();
+    }
+
+    /**
+     * Constructs query string using the added parameters.
+     */
+    private static class QueryStringBuilder {
+
+        private final ILogger logger = Logger.getLogger(QueryStringBuilder.class);
+        private final StringBuilder builder = new StringBuilder("?");
+
+        QueryStringBuilder addParam(String key, String value) {
+            if (builder.length() > 1) {
+                builder.append("&");
+            }
+            builder.append(key).append("=").append(tryEncode(value));
+            return this;
+        }
+
+        private String tryEncode(String value) {
+            try {
+                return URLEncoder.encode(value, StandardCharsets.UTF_8.toString());
+            } catch (UnsupportedEncodingException e) {
+                if (logger.isFineEnabled()) {
+                    logger.fine("Using <unknown> for the value which couldn't be encoded: " + value, e);
+                }
+                // return the known encoding of the word `unknown` which is unchanged.
+                return "unknown";
+            }
+        }
+
+        String build() {
+            return builder.toString();
+        }
+    }
 }

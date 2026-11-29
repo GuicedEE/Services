@@ -19,9 +19,7 @@ public final class CacheResultBypass {
 
     static boolean matches(Object[] arguments) {
         if (scopes.isEmpty()) return false;
-        for (Object argument : arguments)
-            for (Scope scope : scopes)
-                if (scope.predicate.test(argument)) return true;
+        for (Object argument : arguments) for (Scope scope : scopes) if (scope.predicate.test(argument)) return true;
         return false;
     }
 
@@ -32,7 +30,8 @@ public final class CacheResultBypass {
             this.predicate = predicate;
         }
 
-        @Override public void close() {
+        @Override
+        public void close() {
             scopes.remove(this);
         }
     }

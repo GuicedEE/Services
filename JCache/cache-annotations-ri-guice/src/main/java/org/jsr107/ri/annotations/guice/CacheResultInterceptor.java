@@ -14,7 +14,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jsr107.ri.annotations.guice;
 
 import com.google.inject.*;
@@ -29,61 +28,51 @@ import java.util.logging.*;
  * @author Michael Stachel
  * @version $Revision$
  */
-public class CacheResultInterceptor extends AbstractCacheResultInterceptor<MethodInvocation> implements CacheMethodInterceptor
-{
-	private static final Logger log = Logger.getLogger(CacheResultInterceptor.class.getCanonicalName());
-	private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
-		throw new IllegalStateException("Cache context source must be configured");
-	};
+public class CacheResultInterceptor extends AbstractCacheResultInterceptor<MethodInvocation>
+        implements CacheMethodInterceptor {
+    private static final Logger log = Logger.getLogger(CacheResultInterceptor.class.getCanonicalName());
+    private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
+        throw new IllegalStateException("Cache context source must be configured");
+    };
 
-	public CacheResultInterceptor() {
-	}
+    public CacheResultInterceptor() {}
 
-	public CacheResultInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
-		this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
-	}
-	
-	/**
-	 * @param cacheContextSource the CacheContextSource to use
-	 */
-	@Inject
-	public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource)
-	{
-		Objects.requireNonNull(cacheContextSource);
-		this.cacheContextSource = () -> cacheContextSource;
-	}
-	
-	@Override
-	public InterceptorType getInterceptorType()
-	{
-		return InterceptorType.CACHE_RESULT;
-	}
-	
-	@Override
-	public Object invoke(MethodInvocation invocation) throws Throwable
-	{
-		try
-		{
-			if (CacheResultBypass.matches(invocation.getArguments())) return invocation.proceed();
-			return this.cacheResult(cacheContextSource.get(), invocation);
-		}
-		catch (Throwable T)
-		{
-			log.log(Level.SEVERE, "Error reported from caching interceptor-ri-guice", T);
+    public CacheResultInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
+        this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
+    }
+
+    /**
+     * @param cacheContextSource the CacheContextSource to use
+     */
+    @Inject
+    public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource) {
+        Objects.requireNonNull(cacheContextSource);
+        this.cacheContextSource = () -> cacheContextSource;
+    }
+
+    @Override
+    public InterceptorType getInterceptorType() {
+        return InterceptorType.CACHE_RESULT;
+    }
+
+    @Override
+    public Object invoke(MethodInvocation invocation) throws Throwable {
+        try {
+            if (CacheResultBypass.matches(invocation.getArguments())) return invocation.proceed();
+            return this.cacheResult(cacheContextSource.get(), invocation);
+        } catch (Throwable T) {
+            log.log(Level.SEVERE, "Error reported from caching interceptor-ri-guice", T);
             throw T;
-		}
-	}
-	
-	@Override
-	protected Object proceed(MethodInvocation invocation) throws Throwable
-	{
-		return invocation.proceed();
-	}
+        }
+    }
 
-	@Override
-	protected Class<?> getReturnType(MethodInvocation invocation)
-	{
-		return invocation.getMethod().getReturnType();
-	}
-	
+    @Override
+    protected Object proceed(MethodInvocation invocation) throws Throwable {
+        return invocation.proceed();
+    }
+
+    @Override
+    protected Class<?> getReturnType(MethodInvocation invocation) {
+        return invocation.getMethod().getReturnType();
+    }
 }

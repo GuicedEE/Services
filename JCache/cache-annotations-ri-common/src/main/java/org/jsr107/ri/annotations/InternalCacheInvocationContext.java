@@ -30,8 +30,8 @@ import java.lang.annotation.Annotation;
  * @since 1.0
  */
 public interface InternalCacheInvocationContext<A extends Annotation> extends CacheInvocationContext<A> {
-  /**
-   * @return The static cache invocation details for the invoked method
-   */
-  StaticCacheInvocationContext<A> getStaticCacheInvocationContext();
+    /**
+     * @return The static cache invocation details for the invoked method
+     */
+    StaticCacheInvocationContext<A> getStaticCacheInvocationContext();
 }

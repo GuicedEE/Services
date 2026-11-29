@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations;
 
 import javax.cache.annotation.CacheMethodDetails;
@@ -32,18 +31,18 @@ import java.util.List;
  */
 public interface StaticCacheInvocationContext<A extends Annotation> extends CacheMethodDetails<A> {
 
-  /**
-   * @return The type of interceptor this {@link CacheMethodDetailsImpl} is for
-   */
-  InterceptorType getInterceptorType();
+    /**
+     * @return The type of interceptor this {@link CacheMethodDetailsImpl} is for
+     */
+    InterceptorType getInterceptorType();
 
-  /**
-   * @return the allParameters in an unmodifiable List
-   */
-  List<CacheParameterDetails> getAllParameters();
+    /**
+     * @return the allParameters in an unmodifiable List
+     */
+    List<CacheParameterDetails> getAllParameters();
 
-  /**
-   * @return The {@link CacheResolver} to use to get the cache for this method
-   */
-  CacheResolver getCacheResolver();
+    /**
+     * @return The {@link CacheResolver} to use to get the cache for this method
+     */
+    CacheResolver getCacheResolver();
 }

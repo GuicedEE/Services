@@ -25,8 +25,8 @@ package javax.cache.configuration;
  */
 public enum OptionalFeature {
 
-  /**
-   * Implementation supports store by reference
-   */
-  STORE_BY_REFERENCE
+    /**
+     * Implementation supports store by reference
+     */
+    STORE_BY_REFERENCE
 }

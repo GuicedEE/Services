@@ -8,9 +8,10 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HbmMetadataSourceProcessorTest {
-    @Test void emptyBindingsNeedNoLegacyServicesAndAllPhasesRemainNoOps() {
-        var context = (MetadataBuildingContext) Proxy.newProxyInstance(getClass().getClassLoader(),
-                new Class<?>[]{MetadataBuildingContext.class}, (proxy, method, args) -> {
+    @Test
+    void emptyBindingsNeedNoLegacyServicesAndAllPhasesRemainNoOps() {
+        var context = (MetadataBuildingContext) Proxy.newProxyInstance(
+                getClass().getClassLoader(), new Class<?>[] {MetadataBuildingContext.class}, (proxy, method, args) -> {
                     throw new AssertionError("No legacy mapping services should be requested: " + method);
                 });
         var processor = new HbmMetadataSourceProcessorImpl(List.of(), context);

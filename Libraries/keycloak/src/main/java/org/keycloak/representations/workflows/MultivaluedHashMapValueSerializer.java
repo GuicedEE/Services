@@ -40,7 +40,8 @@ public final class MultivaluedHashMapValueSerializer extends ValueSerializer<Mul
             if (values.size() == 1) {
                 String value = values.get(0);
 
-                if (Boolean.TRUE.toString().equalsIgnoreCase(value) || Boolean.FALSE.toString().equalsIgnoreCase(value)) {
+                if (Boolean.TRUE.toString().equalsIgnoreCase(value)
+                        || Boolean.FALSE.toString().equalsIgnoreCase(value)) {
                     gen.writeBooleanProperty(key, Boolean.parseBoolean(value));
                 } else {
                     gen.writePOJOProperty(key, value);
@@ -68,7 +69,7 @@ public final class MultivaluedHashMapValueSerializer extends ValueSerializer<Mul
         return Arrays.stream(parentClazz.getDeclaredMethods())
                 .map(Method::getName)
                 .filter(name -> name.startsWith("get"))
-                .map(name -> name.substring(3).toLowerCase()).collect(Collectors.toSet());
+                .map(name -> name.substring(3).toLowerCase())
+                .collect(Collectors.toSet());
     }
 }
-

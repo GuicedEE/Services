@@ -29,12 +29,11 @@ package javax.cache.event;
  */
 public interface CacheEntryUpdatedListener<K, V> extends CacheEntryListener<K, V> {
 
-  /**
-   * Called after one or more entries have been updated.
-   *
-   * @param events The entries just updated.
-   * @throws CacheEntryListenerException if there is problem executing the listener
-   */
-  void onUpdated(Iterable<CacheEntryEvent<? extends K, ? extends V>> events)
-      throws CacheEntryListenerException;
+    /**
+     * Called after one or more entries have been updated.
+     *
+     * @param events The entries just updated.
+     * @throws CacheEntryListenerException if there is problem executing the listener
+     */
+    void onUpdated(Iterable<CacheEntryEvent<? extends K, ? extends V>> events) throws CacheEntryListenerException;
 }

@@ -27,27 +27,27 @@ import java.util.Set;
  */
 public interface CacheInvocationParameter {
 
-  /**
-   * The parameter type as declared on the method.
-   */
-  Class<?> getRawType();
+    /**
+     * The parameter type as declared on the method.
+     */
+    Class<?> getRawType();
 
-  /**
-   * @return The parameter value
-   */
-  Object getValue();
+    /**
+     * @return The parameter value
+     */
+    Object getValue();
 
-  /**
-   * @return An immutable Set of all Annotations on this method parameter, never
-   * null.
-   */
-  Set<Annotation> getAnnotations();
+    /**
+     * @return An immutable Set of all Annotations on this method parameter, never
+     * null.
+     */
+    Set<Annotation> getAnnotations();
 
-  /**
-   * The index of the parameter in the original parameter array as returned by
-   * {@link CacheInvocationContext#getAllParameters()}
-   *
-   * @return The index of the parameter in the original parameter array.
-   */
-  int getParameterPosition();
+    /**
+     * The index of the parameter in the original parameter array as returned by
+     * {@link CacheInvocationContext#getAllParameters()}
+     *
+     * @return The index of the parameter in the original parameter array.
+     */
+    int getParameterPosition();
 }

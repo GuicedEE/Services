@@ -29,15 +29,22 @@ public final class NimbusSmoke {
         // JSON Smart's bean path invokes Accessors Smart and ASM at runtime.
         check(JSONValue.toJSONString(new Bean()).contains("linked"), "JSON bean serialization");
         var rsa = new RSAKeyGenerator(2048).generate();
-        var jwt = new SignedJWT(new JWSHeader(JWSAlgorithm.RS256),
-                new JWTClaimsSet.Builder().issuer("https://issuer.example").subject("test").build());
+        var jwt = new SignedJWT(
+                new JWSHeader(JWSAlgorithm.RS256),
+                new JWTClaimsSet.Builder()
+                        .issuer("https://issuer.example")
+                        .subject("test")
+                        .build());
         jwt.sign(new RSASSASigner(rsa));
         check(SignedJWT.parse(jwt.serialize()).verify(new RSASSAVerifier(rsa.toPublicJWK())), "RSA JWT signature");
         var ec = new ECKeyGenerator(Curve.P_256).generate();
         var token = new DPoPAccessToken(jwt.serialize());
         var uri = URI.create("https://api.example/secured");
-        var proof = new SignedJWT(new JWSHeader.Builder(JWSAlgorithm.ES256)
-                .type(new JOSEObjectType("dpop+jwt")).jwk(ec.toPublicJWK()).build(),
+        var proof = new SignedJWT(
+                new JWSHeader.Builder(JWSAlgorithm.ES256)
+                        .type(new JOSEObjectType("dpop+jwt"))
+                        .jwk(ec.toPublicJWK())
+                        .build(),
                 DPoPUtils.createJWTClaimsSet(new JWTID(), "GET", uri, new Date(), token));
         proof.sign(new ECDSASigner(ec));
         var parsed = SignedJWT.parse(proof.serialize());
@@ -47,13 +54,14 @@ public final class NimbusSmoke {
         var verifier = new DPoPProtectedResourceRequestVerifier(Set.of(JWSAlgorithm.ES256), 60, 60, null);
         verifier.verify("GET", uri, issuer, parsed, token, confirmation, null, null);
         expectRejected(() -> verifier.verify("POST", uri, issuer, parsed, token, confirmation, null, null));
-        expectRejected(() -> verifier.verify("GET", uri, issuer, parsed,
-                new DPoPAccessToken("wrong-token"), confirmation, null, null));
+        expectRejected(() -> verifier.verify(
+                "GET", uri, issuer, parsed, new DPoPAccessToken("wrong-token"), confirmation, null, null));
         var wrongKey = JWKThumbprintConfirmation.of(new ECKeyGenerator(Curve.P_256).generate());
         expectRejected(() -> verifier.verify("GET", uri, issuer, parsed, token, wrongKey, null, null));
         check(!NimbusSmoke.class.getModule().getDescriptor().isAutomatic(), "named test module");
         check(!DPoPUtils.class.getModule().getDescriptor().isAutomatic(), "named Nimbus module");
-        System.out.println("PASS: linked OIDC/JSON/ASM, RSA JWT, ES256 DPoP; rejected method, token and key mismatches");
+        System.out.println(
+                "PASS: linked OIDC/JSON/ASM, RSA JWT, ES256 DPoP; rejected method, token and key mismatches");
     }
 
     public static final class Bean {
@@ -74,5 +82,7 @@ public final class NimbusSmoke {
     }
 
     @FunctionalInterface
-    private interface CheckedAction { void run() throws Exception; }
+    private interface CheckedAction {
+        void run() throws Exception;
+    }
 }

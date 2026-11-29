@@ -24,7 +24,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-
 /**
  * When a method annotated with {@link CacheRemove} is invoked a {@link
  * GeneratedCacheKey} will be generated and {@link Cache#remove(Object)} will be
@@ -42,7 +41,7 @@ import java.lang.annotation.Target;
  * method completes successfully.
  * <pre><code>
  * package my.app;
- * 
+ *
  * public class DomainDao {
  *   &#64;CacheRemove(cacheName="domainCache")
  *   public void deleteDomain(String domainId, int index) {
@@ -76,63 +75,61 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface CacheRemove {
 
-  /**
-   * The name of the cache.
-   * <p>
-   * If not specified defaults first to {@link CacheDefaults#cacheName()},
-   * and if that is not set then to:
-   * package.name.ClassName.methodName(package.ParameterType,package.ParameterType)
-   */
-   String cacheName() default "";
+    /**
+     * The name of the cache.
+     * <p>
+     * If not specified defaults first to {@link CacheDefaults#cacheName()},
+     * and if that is not set then to:
+     * package.name.ClassName.methodName(package.ParameterType,package.ParameterType)
+     */
+    String cacheName() default "";
 
-  /**
-   * When {@link Cache#remove(Object)}  should be called. If true it is called
-   * after the annotated method invocation completes successfully. If false it is
-   * called before the annotated method is invoked.
-   * <p>
-   * Defaults to true.
-   * <p>
-   * If true and the annotated method throws an exception the remove will not be
-   * executed.
-   */
-   boolean afterInvocation() default true;
+    /**
+     * When {@link Cache#remove(Object)}  should be called. If true it is called
+     * after the annotated method invocation completes successfully. If false it is
+     * called before the annotated method is invoked.
+     * <p>
+     * Defaults to true.
+     * <p>
+     * If true and the annotated method throws an exception the remove will not be
+     * executed.
+     */
+    boolean afterInvocation() default true;
 
-  /**
-   * The {@link CacheResolverFactory} used to find the {@link CacheResolver} to
-   * use at runtime.
-   * <p>
-   * The default resolver pair will resolve the cache by name from the default
-   * {@link CacheManager}
-   */
-   Class<? extends CacheResolverFactory> cacheResolverFactory()
-      default CacheResolverFactory.class;
+    /**
+     * The {@link CacheResolverFactory} used to find the {@link CacheResolver} to
+     * use at runtime.
+     * <p>
+     * The default resolver pair will resolve the cache by name from the default
+     * {@link CacheManager}
+     */
+    Class<? extends CacheResolverFactory> cacheResolverFactory() default CacheResolverFactory.class;
 
-  /**
-   * The {@link CacheKeyGenerator} to use to generate the {@link
-   * GeneratedCacheKey} for interacting with the specified Cache.
-   * <p>
-   * Defaults to a key generator that uses
-   * {@link java.util.Arrays#deepHashCode(Object[])}
-   * and {@link java.util.Arrays#deepEquals(Object[], Object[])} with the array
-   * returned by {@link CacheKeyInvocationContext#getKeyParameters()}
-   *
-   * @see CacheKey
-   */
-   Class<? extends CacheKeyGenerator> cacheKeyGenerator()
-      default CacheKeyGenerator.class;
+    /**
+     * The {@link CacheKeyGenerator} to use to generate the {@link
+     * GeneratedCacheKey} for interacting with the specified Cache.
+     * <p>
+     * Defaults to a key generator that uses
+     * {@link java.util.Arrays#deepHashCode(Object[])}
+     * and {@link java.util.Arrays#deepEquals(Object[], Object[])} with the array
+     * returned by {@link CacheKeyInvocationContext#getKeyParameters()}
+     *
+     * @see CacheKey
+     */
+    Class<? extends CacheKeyGenerator> cacheKeyGenerator() default CacheKeyGenerator.class;
 
-  /**
-   * Defines zero (0) or more exception {@link Class classes}, that must be a
-   * subclass of {@link Throwable}, indicating the exception types that must cause
-   * a cache eviction. Only used if {@link #afterInvocation()} is true.
-   */
-   Class<? extends Throwable>[] evictFor() default {};
+    /**
+     * Defines zero (0) or more exception {@link Class classes}, that must be a
+     * subclass of {@link Throwable}, indicating the exception types that must cause
+     * a cache eviction. Only used if {@link #afterInvocation()} is true.
+     */
+    Class<? extends Throwable>[] evictFor() default {};
 
-  /**
-   * Defines zero (0) or more exception {@link Class Classes}, that must be a
-   * subclass of {@link Throwable}, indicating the exception types that must
-   * <b>not</b> cause a cache eviction. Only used if {@link #afterInvocation()} is
-   * true.
-   */
-   Class<? extends Throwable>[] noEvictFor() default {};
+    /**
+     * Defines zero (0) or more exception {@link Class Classes}, that must be a
+     * subclass of {@link Throwable}, indicating the exception types that must
+     * <b>not</b> cause a cache eviction. Only used if {@link #afterInvocation()} is
+     * true.
+     */
+    Class<? extends Throwable>[] noEvictFor() default {};
 }

@@ -12,23 +12,34 @@ class ClassLoaderServiceLoadingTest {
     private static final AtomicInteger modelInitialized = new AtomicInteger();
 
     public static class MetadataType {
-        static { modelInitialized.incrementAndGet(); }
+        static {
+            modelInitialized.incrementAndGet();
+        }
+
         public java.math.BigDecimal amount;
         public java.time.LocalDate date;
     }
 
     public static class Deferred {
-        static { initialized.incrementAndGet(); }
+        static {
+            initialized.incrementAndGet();
+        }
+
         public Deferred() {}
+
         public String value;
     }
 
     public static class InvalidInitializer {
-        static { if (Boolean.parseBoolean("true")) throw new IllegalStateException("initializer failed"); }
+        static {
+            if (Boolean.parseBoolean("true")) throw new IllegalStateException("initializer failed");
+        }
+
         public InvalidInitializer() {}
     }
 
-    @Test void metadataInspectionDoesNotInitializeButConstructionDoes() throws Exception {
+    @Test
+    void metadataInspectionDoesNotInitializeButConstructionDoes() throws Exception {
         var service = new ClassLoaderServiceImpl(getClass().getClassLoader());
         try {
             var loading = new ClassLoaderServiceLoading(service);
@@ -38,19 +49,27 @@ class ClassLoaderServiceLoadingTest {
             assertEquals(0, initialized.get());
             type.getConstructor().newInstance();
             assertEquals(1, initialized.get());
-        } finally { service.stop(); }
+        } finally {
+            service.stop();
+        }
     }
 
-    @Test void initializationErrorsAreStillReportedAtActualUse() throws Exception {
+    @Test
+    void initializationErrorsAreStillReportedAtActualUse() throws Exception {
         var service = new ClassLoaderServiceImpl(getClass().getClassLoader());
         try {
             var loading = new ClassLoaderServiceLoading(service);
             var type = assertDoesNotThrow(() -> loading.classForName(InvalidInitializer.class.getName()));
-            assertThrows(ExceptionInInitializerError.class, () -> type.getConstructor().newInstance());
-        } finally { service.stop(); }
+            assertThrows(
+                    ExceptionInInitializerError.class,
+                    () -> type.getConstructor().newInstance());
+        } finally {
+            service.stop();
+        }
     }
 
-    @Test void missingAndArrayTypesKeepTheClassLoadingContract() {
+    @Test
+    void missingAndArrayTypesKeepTheClassLoadingContract() {
         var service = new ClassLoaderServiceImpl(getClass().getClassLoader());
         try {
             var loading = new ClassLoaderServiceLoading(service);
@@ -58,13 +77,18 @@ class ClassLoaderServiceLoadingTest {
             assertSame(int[].class, loading.classForName("[I"));
             assertThrows(ClassLoadingException.class, () -> loading.classForName("missing.MetadataType"));
             assertNull(loading.findClassForName("missing.MetadataType"));
-        } finally { service.stop(); }
+        } finally {
+            service.stop();
+        }
     }
 
-    @Test void customServiceRetainsControlOfClassResolution() {
+    @Test
+    void customServiceRetainsControlOfClassResolution() {
         var calls = new AtomicInteger();
         var service = new ClassLoaderServiceImpl() {
-            @Override @SuppressWarnings("unchecked") public <T> Class<T> classForName(String name) {
+            @Override
+            @SuppressWarnings("unchecked")
+            public <T> Class<T> classForName(String name) {
                 calls.incrementAndGet();
                 assertEquals("custom.type", name);
                 return (Class<T>) Deferred.class;
@@ -75,10 +99,13 @@ class ClassLoaderServiceLoadingTest {
             assertSame(Deferred.class, loading.classForName("custom.type"));
             assertSame(Deferred.class, loading.findClassForName("custom.type"));
             assertEquals(2, calls.get());
-        } finally { service.stop(); }
+        } finally {
+            service.stop();
+        }
     }
 
-    @Test void stoppedServicePreservesStrictAndOptionalLookupFailures() {
+    @Test
+    void stoppedServicePreservesStrictAndOptionalLookupFailures() {
         var service = new ClassLoaderServiceImpl(getClass().getClassLoader());
         var loading = new ClassLoaderServiceLoading(service);
         service.stop();
@@ -86,7 +113,8 @@ class ClassLoaderServiceLoadingTest {
         assertNull(loading.findClassForName(String.class.getName()));
     }
 
-    @Test void hibernateModelsCanInspectTypesWithoutInitializingThem() throws Exception {
+    @Test
+    void hibernateModelsCanInspectTypesWithoutInitializingThem() throws Exception {
         var service = new ClassLoaderServiceImpl(getClass().getClassLoader());
         try {
             var configuration = new ModelsConfiguration();
@@ -98,6 +126,8 @@ class ClassLoaderServiceLoadingTest {
             assertEquals(0, modelInitialized.get());
             details.toJavaClass().getConstructor().newInstance();
             assertEquals(1, modelInitialized.get());
-        } finally { service.stop(); }
+        } finally {
+            service.stop();
+        }
     }
 }

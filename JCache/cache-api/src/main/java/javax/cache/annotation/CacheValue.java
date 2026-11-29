@@ -21,7 +21,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-
 /**
  * Marks the parameter to be cached for a method annotated with {@link CachePut}.
  *
@@ -32,6 +31,4 @@ import java.lang.annotation.Target;
  */
 @Target({ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface CacheValue {
-
-}
+public @interface CacheValue {}

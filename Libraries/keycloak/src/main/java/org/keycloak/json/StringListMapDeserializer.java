@@ -51,6 +51,4 @@ public class StringListMapDeserializer extends ValueDeserializer<Object> {
         }
         return map;
     }
-
 }
-

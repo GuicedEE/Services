@@ -32,9 +32,12 @@ public class ApiModule extends SimpleModule {
             if (SimpleModuleMixin.class.isAssignableFrom(module)) {
                 SimpleModuleMixin mixin;
                 try {
-                    mixin = module.asSubclass(SimpleModuleMixin.class).getDeclaredConstructor().newInstance();
-                }
-                catch (InstantiationException | IllegalAccessException | InvocationTargetException
+                    mixin = module.asSubclass(SimpleModuleMixin.class)
+                            .getDeclaredConstructor()
+                            .newInstance();
+                } catch (InstantiationException
+                        | IllegalAccessException
+                        | InvocationTargetException
                         | NoSuchMethodException e) {
                     throw new RuntimeException(e);
                 }

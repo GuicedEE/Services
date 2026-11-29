@@ -34,46 +34,46 @@ import javax.cache.integration.CacheLoader;
  */
 public interface MutableEntry<K, V> extends Cache.Entry<K, V> {
 
-  /**
-   * Checks for the existence of the entry in the cache
-   *
-   * @return true if the entry exists
-   */
-  boolean exists();
+    /**
+     * Checks for the existence of the entry in the cache
+     *
+     * @return true if the entry exists
+     */
+    boolean exists();
 
-  /**
-   * Removes the entry from the Cache.
-   * <p>
-   * This has the same semantics as calling {@link Cache#remove}.
-   */
-  void remove();
+    /**
+     * Removes the entry from the Cache.
+     * <p>
+     * This has the same semantics as calling {@link Cache#remove}.
+     */
+    void remove();
 
-  /**
-   * Returns the value stored in the cache.
-   * <p>
-   * If the cache is configured to use read-through, and this method
-   * would return null because the entry is missing from the cache,
-   * the Cache's {@link CacheLoader} is called in an attempt to load
-   * the entry.
-   *
-   * @return the value corresponding to this entry
-   */
-  V getValue();
+    /**
+     * Returns the value stored in the cache.
+     * <p>
+     * If the cache is configured to use read-through, and this method
+     * would return null because the entry is missing from the cache,
+     * the Cache's {@link CacheLoader} is called in an attempt to load
+     * the entry.
+     *
+     * @return the value corresponding to this entry
+     */
+    V getValue();
 
-  /**
-   * Sets or replaces the value associated with the key.
-   * <p>
-   * If {@link #exists} is false and setValue is called
-   * then a mapping is added to the cache visible once the EntryProcessor
-   * completes. Moreover a second invocation of {@link #exists()}
-   * will return true.
-   *
-   * @param value the value to update the entry with
-   * @throws ClassCastException if the implementation supports and is
-   *                            configured to perform runtime-type-checking,
-   *                            and value type is incompatible with that
-   *                            which has been configured for the
-   *                            {@link Cache}
-   */
-  void setValue(V value);
+    /**
+     * Sets or replaces the value associated with the key.
+     * <p>
+     * If {@link #exists} is false and setValue is called
+     * then a mapping is added to the cache visible once the EntryProcessor
+     * completes. Moreover a second invocation of {@link #exists()}
+     * will return true.
+     *
+     * @param value the value to update the entry with
+     * @throws ClassCastException if the implementation supports and is
+     *                            configured to perform runtime-type-checking,
+     *                            and value type is incompatible with that
+     *                            which has been configured for the
+     *                            {@link Cache}
+     */
+    void setValue(V value);
 }

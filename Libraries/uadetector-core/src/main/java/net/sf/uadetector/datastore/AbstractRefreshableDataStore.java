@@ -37,235 +37,219 @@ import java.util.logging.Level;
  *
  * @author André Rouél
  */
-public abstract class AbstractRefreshableDataStore
-		implements RefreshableDataStore
-{
+public abstract class AbstractRefreshableDataStore implements RefreshableDataStore {
 
-	/**
-	 * Corresponding default logger for this class
-	 */
-	private static final java.util.logging.Logger LOG = java.util.logging.Logger.getLogger(AbstractRefreshableDataStore.class.toString());
-	/**
-	 * Current the character set in which the <em>UAS data</em> will be read
-	 */
-	private final Charset charset;
-	/**
-	 * The {@code URL} to get <em>UAS data</em>
-	 */
-	private final URL dataUrl;
-	/**
-	 * Default data store which will be used during initialization of a {@code DataStore} and can be used in emergency
-	 * cases.
-	 */
-	private final DataStore fallback;
-	/**
-	 * The data reader to read in <em>UAS data</em>
-	 */
-	private final DataReader reader;
-	/**
-	 * The {@code URL} to get the latest version information of <em>UAS data</em>
-	 */
-	private final URL versionUrl;
-	/**
-	 * Current <em>UAS data</em>
-	 */
-	private Data data;
-	/**
-	 * Update operation which runs itself in background (non-blocking)
-	 */
-	private UpdateOperation updateOperation = new UpdateOperationTask(this);
+    /**
+     * Corresponding default logger for this class
+     */
+    private static final java.util.logging.Logger LOG =
+            java.util.logging.Logger.getLogger(AbstractRefreshableDataStore.class.toString());
+    /**
+     * Current the character set in which the <em>UAS data</em> will be read
+     */
+    private final Charset charset;
+    /**
+     * The {@code URL} to get <em>UAS data</em>
+     */
+    private final URL dataUrl;
+    /**
+     * Default data store which will be used during initialization of a {@code DataStore} and can be used in emergency
+     * cases.
+     */
+    private final DataStore fallback;
+    /**
+     * The data reader to read in <em>UAS data</em>
+     */
+    private final DataReader reader;
+    /**
+     * The {@code URL} to get the latest version information of <em>UAS data</em>
+     */
+    private final URL versionUrl;
+    /**
+     * Current <em>UAS data</em>
+     */
+    private Data data;
+    /**
+     * Update operation which runs itself in background (non-blocking)
+     */
+    private UpdateOperation updateOperation = new UpdateOperationTask(this);
 
-	/**
-	 * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
-	 *
-	 * @param reader
-	 * 		data reader to read the given {@code dataUrl}
-	 * @param dataUrl
-	 * 		URL to <em>UAS data</em>
-	 * @param versionUrl
-	 * 		URL to version information about the given <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 * @param fallback
-	 * 		<em>UAS data</em> as fallback in case the data on the specified resource can not be read correctly
-	 * 		<p>
-	 * 		<p>
-	 * 		if one of the given arguments is {@code null}
-	 *
-	 * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
-	 * 		if the given strings are not valid URLs
-	 */
-	protected AbstractRefreshableDataStore(@jakarta.validation.constraints.NotNull DataReader reader, @jakarta.validation.constraints.NotNull String dataUrl,
-	                                       @jakarta.validation.constraints.NotNull String versionUrl, @jakarta.validation.constraints.NotNull Charset charset, @jakarta.validation.constraints.NotNull DataStore fallback)
-	{
-		this(reader, UrlUtil.build(dataUrl), UrlUtil.build(versionUrl), charset, fallback);
-	}
+    /**
+     * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
+     *
+     * @param reader
+     * 		data reader to read the given {@code dataUrl}
+     * @param dataUrl
+     * 		URL to <em>UAS data</em>
+     * @param versionUrl
+     * 		URL to version information about the given <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     * @param fallback
+     * 		<em>UAS data</em> as fallback in case the data on the specified resource can not be read correctly
+     * 		<p>
+     * 		<p>
+     * 		if one of the given arguments is {@code null}
+     *
+     * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
+     * 		if the given strings are not valid URLs
+     */
+    protected AbstractRefreshableDataStore(
+            @jakarta.validation.constraints.NotNull DataReader reader,
+            @jakarta.validation.constraints.NotNull String dataUrl,
+            @jakarta.validation.constraints.NotNull String versionUrl,
+            @jakarta.validation.constraints.NotNull Charset charset,
+            @jakarta.validation.constraints.NotNull DataStore fallback) {
+        this(reader, UrlUtil.build(dataUrl), UrlUtil.build(versionUrl), charset, fallback);
+    }
 
-	/**
-	 * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
-	 *
-	 * @param reader
-	 * 		data reader to read the given {@code dataUrl}
-	 * @param dataUrl
-	 * 		URL to <em>UAS data</em>
-	 * @param versionUrl
-	 * 		URL to version information about the given <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 * @param fallback
-	 * 		<em>UAS data</em> as fallback in case the data on the specified resource can not be read correctly
-	 * 		<p>
-	 * 		<p>
-	 * 		if the given argument is {@code null}
-	 *
-	 * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
-	 * 		if the created instance of {@link Data} is empty
-	 */
-	protected AbstractRefreshableDataStore(@jakarta.validation.constraints.NotNull DataReader reader, @jakarta.validation.constraints.NotNull URL dataUrl, @jakarta.validation.constraints.NotNull URL versionUrl,
-	                                       @jakarta.validation.constraints.NotNull Charset charset, DataStore fallback)
-	{
-		Check.notNull(reader, "reader");
-		Check.notNull(charset, "charset");
-		Check.notNull(dataUrl, "dataUrl");
-		Check.notNull(versionUrl, "versionUrl");
-		Check.notNull(fallback, "fallback");
+    /**
+     * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
+     *
+     * @param reader
+     * 		data reader to read the given {@code dataUrl}
+     * @param dataUrl
+     * 		URL to <em>UAS data</em>
+     * @param versionUrl
+     * 		URL to version information about the given <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     * @param fallback
+     * 		<em>UAS data</em> as fallback in case the data on the specified resource can not be read correctly
+     * 		<p>
+     * 		<p>
+     * 		if the given argument is {@code null}
+     *
+     * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
+     * 		if the created instance of {@link Data} is empty
+     */
+    protected AbstractRefreshableDataStore(
+            @jakarta.validation.constraints.NotNull DataReader reader,
+            @jakarta.validation.constraints.NotNull URL dataUrl,
+            @jakarta.validation.constraints.NotNull URL versionUrl,
+            @jakarta.validation.constraints.NotNull Charset charset,
+            DataStore fallback) {
+        Check.notNull(reader, "reader");
+        Check.notNull(charset, "charset");
+        Check.notNull(dataUrl, "dataUrl");
+        Check.notNull(versionUrl, "versionUrl");
+        Check.notNull(fallback, "fallback");
 
-		this.reader = reader;
-		this.dataUrl = dataUrl;
-		this.versionUrl = versionUrl;
-		this.charset = charset;
-		this.fallback = fallback;
+        this.reader = reader;
+        this.dataUrl = dataUrl;
+        this.versionUrl = versionUrl;
+        this.charset = charset;
+        this.fallback = fallback;
 
-		data = checkData(fallback.getData());
-	}
+        data = checkData(fallback.getData());
+    }
 
-	/**
-	 * Runtime check that the passed instance of {@link Data} is not empty (respectively {@link Data#EMPTY}).
-	 *
-	 * @param data
-	 * 		instance of {@code Data}
-	 *
-	 * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
-	 * 		if the passed instance is empty
-	 */
-	private static Data checkData(Data data)
-	{
-		if (Data.EMPTY.equals(data))
-		{
-			throw new IllegalStateOfArgumentException("Argument 'data' must not be empty.");
-		}
-		return data;
-	}
+    /**
+     * Runtime check that the passed instance of {@link Data} is not empty (respectively {@link Data#EMPTY}).
+     *
+     * @param data
+     * 		instance of {@code Data}
+     *
+     * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
+     * 		if the passed instance is empty
+     */
+    private static Data checkData(Data data) {
+        if (Data.EMPTY.equals(data)) {
+            throw new IllegalStateOfArgumentException("Argument 'data' must not be empty.");
+        }
+        return data;
+    }
 
-	@Override
-	public Charset getCharset()
-	{
-		return charset;
-	}
+    @Override
+    public Charset getCharset() {
+        return charset;
+    }
 
-	@Override
-	public Data getData()
-	{
-		return data;
-	}
+    @Override
+    public Data getData() {
+        return data;
+    }
 
-	@Override
-	public DataReader getDataReader()
-	{
-		return reader;
-	}
+    @Override
+    public DataReader getDataReader() {
+        return reader;
+    }
 
-	@Override
-	public URL getDataUrl()
-	{
-		return dataUrl;
-	}
+    @Override
+    public URL getDataUrl() {
+        return dataUrl;
+    }
 
-	@Override
-	public URL getVersionUrl()
-	{
-		return versionUrl;
-	}
+    @Override
+    public URL getVersionUrl() {
+        return versionUrl;
+    }
 
-	/**
-	 * Sets new <em>UAS data</em> in the store.
-	 *
-	 * @param data
-	 * 		<em>UAS data</em> to override the current ({@code null} is not allowed)
-	 * 		<p>
-	 * 		<p>
-	 * 		if the given argument is {@code null}
-	 *
-	 * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
-	 * 		if the given instance of {@code Data} is empty
-	 */
-	protected void setData(@jakarta.validation.constraints.NotNull Data data)
-	{
-		Check.notNull(data, "data");
+    /**
+     * Sets new <em>UAS data</em> in the store.
+     *
+     * @param data
+     * 		<em>UAS data</em> to override the current ({@code null} is not allowed)
+     * 		<p>
+     * 		<p>
+     * 		if the given argument is {@code null}
+     *
+     * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
+     * 		if the given instance of {@code Data} is empty
+     */
+    protected void setData(@jakarta.validation.constraints.NotNull Data data) {
+        Check.notNull(data, "data");
 
-		this.data = checkData(data);
+        this.data = checkData(data);
 
-		// add some useful UAS data informations to the log
-		if (Check.isDebugEnabled())
-		{
-			LOG.finer(data.toStats());
-		}
-	}
+        // add some useful UAS data informations to the log
+        if (Check.isDebugEnabled()) {
+            LOG.finer(data.toStats());
+        }
+    }
 
-	@Override
-	public DataStore getFallback()
-	{
-		return fallback;
-	}
+    @Override
+    public DataStore getFallback() {
+        return fallback;
+    }
 
-	@Override
-	public UpdateOperation getUpdateOperation()
-	{
-		return updateOperation;
-	}
+    @Override
+    public UpdateOperation getUpdateOperation() {
+        return updateOperation;
+    }
 
-	/**
-	 * Triggers the update of the <code>DataStore</code>. When this action is executed, the current data URL will be
-	 * read in and the <code>DataReader</code> parses and builds a new Data instance. Finally, the currently set
-	 * <code>Data</code> reference will be replaced by the new one.
-	 * <p>
-	 * <b>Attention</b>: This method is implemented as background task. You can not assume that you immediately get an
-	 * updated data store.
-	 */
-	@Override
-	public void refresh()
-	{
-		try
-		{
-			updateOperation.run();
-		}
-		catch (CanNotOpenStreamException e)
-		{
-			LOG.log(Level.WARNING, String.format(MSG_URL_NOT_READABLE, e.getLocalizedMessage()), e);
-		}
-		catch (IllegalArgumentException e)
-		{
-			LOG.log(Level.WARNING, MSG_FAULTY_CONTENT + " " + e.getLocalizedMessage(), e);
-		}
-		catch (RuntimeException e)
-		{
-			LOG.log(Level.WARNING, MSG_FAULTY_CONTENT, e);
-		}
-	}
+    /**
+     * Triggers the update of the <code>DataStore</code>. When this action is executed, the current data URL will be
+     * read in and the <code>DataReader</code> parses and builds a new Data instance. Finally, the currently set
+     * <code>Data</code> reference will be replaced by the new one.
+     * <p>
+     * <b>Attention</b>: This method is implemented as background task. You can not assume that you immediately get an
+     * updated data store.
+     */
+    @Override
+    public void refresh() {
+        try {
+            updateOperation.run();
+        } catch (CanNotOpenStreamException e) {
+            LOG.log(Level.WARNING, String.format(MSG_URL_NOT_READABLE, e.getLocalizedMessage()), e);
+        } catch (IllegalArgumentException e) {
+            LOG.log(Level.WARNING, MSG_FAULTY_CONTENT + " " + e.getLocalizedMessage(), e);
+        } catch (RuntimeException e) {
+            LOG.log(Level.WARNING, MSG_FAULTY_CONTENT, e);
+        }
+    }
 
-	/**
-	 * Sets a new update operation.
-	 *
-	 * @param updateOperation
-	 * 		operation to override the current ({@code null} is not allowed)
-	 * 		<p>
-	 * 		<p>
-	 * 		if the given argument is {@code null}
-	 */
-	protected void setUpdateOperation(@jakarta.validation.constraints.NotNull UpdateOperation updateOperation)
-	{
-		Check.notNull(updateOperation, "updateOperation");
-		this.updateOperation = updateOperation;
-	}
-
+    /**
+     * Sets a new update operation.
+     *
+     * @param updateOperation
+     * 		operation to override the current ({@code null} is not allowed)
+     * 		<p>
+     * 		<p>
+     * 		if the given argument is {@code null}
+     */
+    protected void setUpdateOperation(@jakarta.validation.constraints.NotNull UpdateOperation updateOperation) {
+        Check.notNull(updateOperation, "updateOperation");
+        this.updateOperation = updateOperation;
+    }
 }

@@ -6,14 +6,12 @@ package net.sf.uadetector.internal.data.domain;
  * @author André Rouél
  */
 @FunctionalInterface
-public interface Identifiable
-{
+public interface Identifiable {
 
-	/**
-	 * Returns the identifier (ID) of an instance.
-	 *
-	 * @return numeric identifier
-	 */
-	int getId();
-
+    /**
+     * Returns the identifier (ID) of an instance.
+     *
+     * @return numeric identifier
+     */
+    int getId();
 }

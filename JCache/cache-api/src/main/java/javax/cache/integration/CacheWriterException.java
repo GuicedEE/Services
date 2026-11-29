@@ -13,7 +13,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- */package javax.cache.integration;
+ */
+package javax.cache.integration;
 
 import javax.cache.CacheException;
 
@@ -28,58 +29,55 @@ import javax.cache.CacheException;
  */
 public class CacheWriterException extends CacheException {
 
-  private static final long serialVersionUID =  20130822161612L;
+    private static final long serialVersionUID = 20130822161612L;
 
+    /**
+     * Constructs a new CacheWriterException.
+     */
+    public CacheWriterException() {
+        super();
+    }
 
-  /**
-   * Constructs a new CacheWriterException.
-   */
-  public CacheWriterException() {
-    super();
-  }
+    /**
+     * Constructs a new CacheWriterException with a message string.
+     *
+     * @param message the detail message. The detail message is saved for
+     *                later retrieval by the {@link #getMessage()} method.
+     */
+    public CacheWriterException(String message) {
+        super(message);
+    }
 
-  /**
-   * Constructs a new CacheWriterException with a message string.
-   *
-   * @param message the detail message. The detail message is saved for
-   *                later retrieval by the {@link #getMessage()} method.
-   */
-  public CacheWriterException(String message) {
-    super(message);
-  }
+    /**
+     * Constructs a CacheWriterException with a message string, and
+     * a base exception
+     *
+     * @param message the detail message. The detail message is saved for
+     *                later retrieval by the {@link #getMessage()} method.
+     * @param cause   the cause (that is saved for later retrieval by the
+     *                {@link #getCause()} method).  (A <p>null</p> value is
+     *                permitted, and indicates that the cause is nonexistent or
+     *                unknown.)
+     * @since 1.0
+     */
+    public CacheWriterException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-  /**
-   * Constructs a CacheWriterException with a message string, and
-   * a base exception
-   *
-   * @param message the detail message. The detail message is saved for
-   *                later retrieval by the {@link #getMessage()} method.
-   * @param cause   the cause (that is saved for later retrieval by the
-   *                {@link #getCause()} method).  (A <p>null</p> value is
-   *                permitted, and indicates that the cause is nonexistent or
-   *                unknown.)
-   * @since 1.0
-   */
-  public CacheWriterException(String message, Throwable cause) {
-    super(message, cause);
-  }
-
-
-  /**
-   * Constructs a new CacheWriterException with the specified cause and a
-   * detail message of <p>(cause==null ? null : cause.toString())</p>
-   * (that typically contains the class and detail message of
-   * <p>cause</p>).  This constructor is useful for runtime exceptions
-   * that are little more than wrappers for other throwables.
-   *
-   * @param cause the cause (that is saved for later retrieval by the
-   *              {@link #getCause()} method).  (A <p>null</p> value is
-   *              permitted, and indicates that the cause is nonexistent or
-   *              unknown.)
-   * @since 1.0
-   */
-  public CacheWriterException(Throwable cause) {
-    super(cause);
-  }
-
+    /**
+     * Constructs a new CacheWriterException with the specified cause and a
+     * detail message of <p>(cause==null ? null : cause.toString())</p>
+     * (that typically contains the class and detail message of
+     * <p>cause</p>).  This constructor is useful for runtime exceptions
+     * that are little more than wrappers for other throwables.
+     *
+     * @param cause the cause (that is saved for later retrieval by the
+     *              {@link #getCause()} method).  (A <p>null</p> value is
+     *              permitted, and indicates that the cause is nonexistent or
+     *              unknown.)
+     * @since 1.0
+     */
+    public CacheWriterException(Throwable cause) {
+        super(cause);
+    }
 }

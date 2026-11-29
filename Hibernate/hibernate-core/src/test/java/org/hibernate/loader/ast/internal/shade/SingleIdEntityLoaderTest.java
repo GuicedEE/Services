@@ -40,7 +40,8 @@ class SingleIdEntityLoaderTest {
         });
     }
 
-    @Test void constructionDoesNotBuildUnusedPlansAndFirstLookupCaches() {
+    @Test
+    void constructionDoesNotBuildUnusedPlansAndFirstLookupCaches() {
         var loader = loader(Map.of());
         assertEquals(0, creations.get());
         var first = loader.resolveLoadPlan(LockOptions.NONE, influencers);
@@ -50,8 +51,9 @@ class SingleIdEntityLoaderTest {
         assertEquals(2, creations.get());
     }
 
-    @Test void eagerOptionRetainsPrewarming() {
-        for (Object enabled : new Object[]{true, "true"}) {
+    @Test
+    void eagerOptionRetainsPrewarming() {
+        for (Object enabled : new Object[] {true, "true"}) {
             creations.set(0);
             var loader = loader(Map.of("guicedee.persistence.eager_entity_load_plans", enabled));
             assertEquals(1, creations.get());
@@ -60,7 +62,8 @@ class SingleIdEntityLoaderTest {
         }
     }
 
-    @Test void filtersBypassAndDoNotPolluteTheRegularCache() {
+    @Test
+    void filtersBypassAndDoNotPolluteTheRegularCache() {
         var loader = loader(Map.of());
         when(mapping.isAffectedByEnabledFilters(influencers, true)).thenReturn(true);
         var filtered = loader.resolveLoadPlan(LockOptions.NONE, influencers);
@@ -72,20 +75,26 @@ class SingleIdEntityLoaderTest {
         assertEquals(3, creations.get());
     }
 
-    @Test void entityGraphsFetchProfilesAndCustomLockOptionsRemainUncached() {
+    @Test
+    void entityGraphsFetchProfilesAndCustomLockOptionsRemainUncached() {
         var loader = loader(Map.of());
         when(mapping.isAffectedByEntityGraph(influencers)).thenReturn(true);
-        assertNotSame(loader.resolveLoadPlan(LockOptions.NONE, influencers), loader.resolveLoadPlan(LockOptions.NONE, influencers));
+        assertNotSame(
+                loader.resolveLoadPlan(LockOptions.NONE, influencers),
+                loader.resolveLoadPlan(LockOptions.NONE, influencers));
         when(mapping.isAffectedByEntityGraph(influencers)).thenReturn(false);
         when(mapping.isAffectedByEnabledFetchProfiles(influencers)).thenReturn(true);
-        assertNotSame(loader.resolveLoadPlan(LockOptions.NONE, influencers), loader.resolveLoadPlan(LockOptions.NONE, influencers));
+        assertNotSame(
+                loader.resolveLoadPlan(LockOptions.NONE, influencers),
+                loader.resolveLoadPlan(LockOptions.NONE, influencers));
         when(mapping.isAffectedByEnabledFetchProfiles(influencers)).thenReturn(false);
         var locks = new LockOptions(LockMode.PESSIMISTIC_WRITE).setTimeOut(25);
         assertNotSame(loader.resolveLoadPlan(locks, influencers), loader.resolveLoadPlan(locks, influencers));
         assertEquals(6, creations.get());
     }
 
-    @Test void auditedTemporalLoadsNeverReuseTheOrdinaryPlan() {
+    @Test
+    void auditedTemporalLoadsNeverReuseTheOrdinaryPlan() {
         var loader = loader(Map.of());
         var ordinary = loader.resolveLoadPlan(LockOptions.NONE, influencers);
         var persister = mock(org.hibernate.persister.entity.EntityPersister.class);
@@ -100,7 +109,8 @@ class SingleIdEntityLoaderTest {
         assertEquals(3, creations.get());
     }
 
-    @Test void cascadingProfilesHaveIndependentCachesAndFiltersTakePrecedence() {
+    @Test
+    void cascadingProfilesHaveIndependentCachesAndFiltersTakePrecedence() {
         var loader = loader(Map.of());
         var ordinary = loader.resolveLoadPlan(LockOptions.NONE, influencers);
         when(influencers.hasEnabledCascadingFetchProfile()).thenReturn(true);
@@ -116,15 +126,17 @@ class SingleIdEntityLoaderTest {
         assertEquals(4, creations.get());
     }
 
-    @Test void concurrentFirstUsePublishesOneReusablePlan() throws Exception {
+    @Test
+    void concurrentFirstUsePublishesOneReusablePlan() throws Exception {
         var loader = loader(Map.of());
         var start = new CountDownLatch(1);
         try (var executor = Executors.newFixedThreadPool(8)) {
             var results = new ArrayList<java.util.concurrent.Future<SingleIdLoadPlan<Object>>>();
-            for (int i = 0; i < 8; i++) results.add(executor.submit(() -> {
-                assertTrue(start.await(10, TimeUnit.SECONDS));
-                return loader.resolveLoadPlan(LockOptions.NONE, influencers);
-            }));
+            for (int i = 0; i < 8; i++)
+                results.add(executor.submit(() -> {
+                    assertTrue(start.await(10, TimeUnit.SECONDS));
+                    return loader.resolveLoadPlan(LockOptions.NONE, influencers);
+                }));
             start.countDown();
             var selected = results.getFirst().get(10, TimeUnit.SECONDS);
             for (var result : results) assertSame(selected, result.get(10, TimeUnit.SECONDS));
@@ -135,7 +147,8 @@ class SingleIdEntityLoaderTest {
         }
     }
 
-    @Test void failedPlanConstructionCanBeRetried() {
+    @Test
+    void failedPlanConstructionCanBeRetried() {
         when(influencers.getSessionFactory()).thenReturn(factory);
         when(factory.getProperties()).thenReturn(Map.of());
         var loader = new Loader((locks, context) -> {
@@ -148,7 +161,8 @@ class SingleIdEntityLoaderTest {
         assertEquals(2, creations.get());
     }
 
-    @Test void firstLoadDelegatesToTheCreatedPlanWithTheCurrentSession() {
+    @Test
+    void firstLoadDelegatesToTheCreatedPlanWithTheCurrentSession() {
         var loader = loader(Map.of());
         var session = mock(SharedSessionContractImplementor.class);
         when(session.getLoadQueryInfluencers()).thenReturn(influencers);

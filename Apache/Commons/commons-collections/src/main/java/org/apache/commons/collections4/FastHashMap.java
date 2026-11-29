@@ -45,12 +45,12 @@ import java.util.Set;
  * <code>java.util.HashMap</code> directly (with no synchronization), for
  * maximum performance.</p>
  *
- * <p><strong>NOTE</strong>: <i>This class is not cross-platform.  
+ * <p><strong>NOTE</strong>: <i>This class is not cross-platform.
  * Using it may cause unexpected failures on some architectures.</i>
- * It suffers from the same problems as the double-checked locking idiom.  
- * In particular, the instruction that clones the internal collection and the 
- * instruction that sets the internal reference to the clone can be executed 
- * or perceived out-of-order.  This means that any read operation might fail 
+ * It suffers from the same problems as the double-checked locking idiom.
+ * In particular, the instruction that clones the internal collection and the
+ * instruction that sets the internal reference to the clone can be executed
+ * or perceived out-of-order.  This means that any read operation might fail
  * unexpectedly, as it may be reading the state of the internal collection
  * before the internal collection is fully formed.
  * For more information on the double-checked locking idiom, see the
@@ -59,7 +59,7 @@ import java.util.Set;
  *
  * @since Commons Collections 1.0
  * @version $Revision: 646777 $ $Date: 2008-04-10 14:33:15 +0200 (Thu, 10 Apr 2008) $
- * 
+ *
  * @author Craig R. McClanahan
  * @author Stephen Colebourne
  */
@@ -117,7 +117,6 @@ public class FastHashMap extends HashMap {
         this.map = new HashMap(map);
     }
 
-
     // Property access
     // ----------------------------------------------------------------------
 
@@ -138,7 +137,6 @@ public class FastHashMap extends HashMap {
     public void setFast(boolean fast) {
         this.fast = fast;
     }
-
 
     // Map access
     // ----------------------------------------------------------------------
@@ -166,7 +164,7 @@ public class FastHashMap extends HashMap {
 
     /**
      * Return the number of key-value mappings in this map.
-     * 
+     *
      * @return the current size of the map
      */
     public int size() {
@@ -181,7 +179,7 @@ public class FastHashMap extends HashMap {
 
     /**
      * Return <code>true</code> if this map contains no mappings.
-     * 
+     *
      * @return is the map currently empty
      */
     public boolean isEmpty() {
@@ -317,7 +315,7 @@ public class FastHashMap extends HashMap {
 
     // Basic object methods
     // ----------------------------------------------------------------------
-    
+
     /**
      * Compare the specified object with this list for equality.  This
      * implementation uses exactly the code that is used to define the
@@ -357,7 +355,7 @@ public class FastHashMap extends HashMap {
                 }
             }
             return (true);
-            
+
         } else {
             synchronized (map) {
                 if (mo.size() != map.size()) {
@@ -387,7 +385,7 @@ public class FastHashMap extends HashMap {
      * Return the hash code value for this map.  This implementation uses
      * exactly the code that is used to define the list hash function in the
      * documentation for the <code>Map.hashCode</code> method.
-     * 
+     *
      * @return suitable integer hash code
      */
     public int hashCode() {
@@ -413,7 +411,7 @@ public class FastHashMap extends HashMap {
     /**
      * Return a shallow copy of this <code>FastHashMap</code> instance.
      * The keys and values themselves are not copied.
-     * 
+     *
      * @return a clone of this map
      */
     public Object clone() {
@@ -431,7 +429,7 @@ public class FastHashMap extends HashMap {
 
     // Map views
     // ----------------------------------------------------------------------
-    
+
     /**
      * Return a collection view of the mappings contained in this map.  Each
      * element in the returned collection is a <code>Map.Entry</code>.
@@ -462,12 +460,11 @@ public class FastHashMap extends HashMap {
      */
     private abstract class CollectionView implements Collection {
 
-        public CollectionView() {
-        }
+        public CollectionView() {}
 
         protected abstract Collection get(Map map);
-        protected abstract Object iteratorNext(Map.Entry entry);
 
+        protected abstract Object iteratorNext(Map.Entry entry);
 
         public void clear() {
             if (fast) {
@@ -536,7 +533,6 @@ public class FastHashMap extends HashMap {
             }
         }
 
-
         public boolean isEmpty() {
             if (fast) {
                 return get(map).isEmpty();
@@ -587,7 +583,6 @@ public class FastHashMap extends HashMap {
             }
         }
 
-
         public boolean equals(Object o) {
             if (o == this) return true;
             if (fast) {
@@ -631,7 +626,7 @@ public class FastHashMap extends HashMap {
                 this.expected = map;
                 this.iterator = expected.entrySet().iterator();
             }
- 
+
             public boolean hasNext() {
                 if (expected != map) {
                     throw new ConcurrentModificationException();
@@ -643,7 +638,7 @@ public class FastHashMap extends HashMap {
                 if (expected != map) {
                     throw new ConcurrentModificationException();
                 }
-                lastReturned = (Map.Entry)iterator.next();
+                lastReturned = (Map.Entry) iterator.next();
                 return iteratorNext(lastReturned);
             }
 
@@ -672,44 +667,41 @@ public class FastHashMap extends HashMap {
      * Set implementation over the keys of the FastHashMap
      */
     private class KeySet extends CollectionView implements Set {
-    
+
         protected Collection get(Map map) {
             return map.keySet();
         }
-    
+
         protected Object iteratorNext(Map.Entry entry) {
             return entry.getKey();
         }
-    
     }
-    
+
     /**
      * Collection implementation over the values of the FastHashMap
      */
     private class Values extends CollectionView {
-    
+
         protected Collection get(Map map) {
             return map.values();
         }
-    
+
         protected Object iteratorNext(Map.Entry entry) {
             return entry.getValue();
         }
     }
-    
+
     /**
      * Set implementation over the entries of the FastHashMap
      */
     private class EntrySet extends CollectionView implements Set {
-    
+
         protected Collection get(Map map) {
             return map.entrySet();
         }
-    
+
         protected Object iteratorNext(Map.Entry entry) {
             return entry;
         }
-    
     }
-
 }

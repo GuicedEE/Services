@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations.guice;
 
 import org.aopalliance.intercept.MethodInvocation;
@@ -33,33 +32,32 @@ import java.lang.reflect.Method;
  * @author Michael Stachel
  * @version $Revision$
  */
-public class GuiceInternalCacheInvocationContext<A extends Annotation> extends
-    AbstractInternalCacheInvocationContext<MethodInvocation, A> {
+public class GuiceInternalCacheInvocationContext<A extends Annotation>
+        extends AbstractInternalCacheInvocationContext<MethodInvocation, A> {
 
-  /**
-   * Create new cache key invocation context for the static context and invocation
-   *
-   * @param staticCacheInvocationContext Static information about the invoked method
-   * @param invocation                   The AOP Alliance invocation context
-   */
-  public GuiceInternalCacheInvocationContext(StaticCacheInvocationContext<A> staticCacheInvocationContext,
-                                             MethodInvocation invocation) {
-    super(staticCacheInvocationContext, invocation);
-  }
+    /**
+     * Create new cache key invocation context for the static context and invocation
+     *
+     * @param staticCacheInvocationContext Static information about the invoked method
+     * @param invocation                   The AOP Alliance invocation context
+     */
+    public GuiceInternalCacheInvocationContext(
+            StaticCacheInvocationContext<A> staticCacheInvocationContext, MethodInvocation invocation) {
+        super(staticCacheInvocationContext, invocation);
+    }
 
-  @Override
-  protected Object[] getParameters(MethodInvocation invocation) {
-    return invocation.getArguments();
-  }
+    @Override
+    protected Object[] getParameters(MethodInvocation invocation) {
+        return invocation.getArguments();
+    }
 
-  @Override
-  protected Method getMethod(MethodInvocation invocation) {
-    return invocation.getMethod();
-  }
+    @Override
+    protected Method getMethod(MethodInvocation invocation) {
+        return invocation.getMethod();
+    }
 
-  @Override
-  protected Object getTarget(MethodInvocation invocation) {
-    return invocation.getThis();
-  }
-
+    @Override
+    protected Object getTarget(MethodInvocation invocation) {
+        return invocation.getThis();
+    }
 }

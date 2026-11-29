@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations;
 
 import javax.cache.Cache;
@@ -39,61 +38,62 @@ import java.util.logging.Logger;
  * @since 1.0
  */
 public class DefaultCacheResolverFactory implements CacheResolverFactory {
-  private final Logger logger = Logger.getLogger(this.getClass().getName());
+    private final Logger logger = Logger.getLogger(this.getClass().getName());
 
-  private final CacheManager cacheManager;
+    private final CacheManager cacheManager;
 
-  /**
-   * Constructs the resolver
-   *
-   * @param cacheManager the cache manager to use
-   */
-  public DefaultCacheResolverFactory(CacheManager cacheManager) {
-    this.cacheManager = cacheManager;
-  }
-
-  /**
-   * Constructs the resolver
-   */
-  public DefaultCacheResolverFactory() {
-    CachingProvider provider = Caching.getCachingProvider();
-    this.cacheManager = provider.getCacheManager(provider.getDefaultURI(), provider.getDefaultClassLoader());
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheResolverFactory#getCacheResolver(javax.cache.annotation.CacheMethodDetails)
-   */
-  @Override
-  public CacheResolver getCacheResolver(CacheMethodDetails<? extends Annotation> cacheMethodDetails) {
-    final String cacheName = cacheMethodDetails.getCacheName();
-    Cache<?, ?> cache = this.cacheManager.getCache(cacheName);
-
-    if (cache == null) {
-      logger.warning("No Cache named '" + cacheName + "' was found in the CacheManager, a default cache will be created.");
-      cacheManager.createCache(cacheName, new MutableConfiguration<Object, Object>());
-      cache = cacheManager.getCache(cacheName);
+    /**
+     * Constructs the resolver
+     *
+     * @param cacheManager the cache manager to use
+     */
+    public DefaultCacheResolverFactory(CacheManager cacheManager) {
+        this.cacheManager = cacheManager;
     }
 
-    return new DefaultCacheResolver(cache);
-  }
-
-  @Override
-  public CacheResolver getExceptionCacheResolver(CacheMethodDetails<CacheResult> cacheMethodDetails) {
-    final CacheResult cacheResultAnnotation = cacheMethodDetails.getCacheAnnotation();
-    final String exceptionCacheName = cacheResultAnnotation.exceptionCacheName();
-    if (exceptionCacheName == null || exceptionCacheName.trim().length() == 0) {
-      throw new IllegalArgumentException("Can only be called when CacheResult.exceptionCacheName() is specified");
+    /**
+     * Constructs the resolver
+     */
+    public DefaultCacheResolverFactory() {
+        CachingProvider provider = Caching.getCachingProvider();
+        this.cacheManager = provider.getCacheManager(provider.getDefaultURI(), provider.getDefaultClassLoader());
     }
 
-    Cache<?, ?> cache = cacheManager.getCache(exceptionCacheName);
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheResolverFactory#getCacheResolver(javax.cache.annotation.CacheMethodDetails)
+     */
+    @Override
+    public CacheResolver getCacheResolver(CacheMethodDetails<? extends Annotation> cacheMethodDetails) {
+        final String cacheName = cacheMethodDetails.getCacheName();
+        Cache<?, ?> cache = this.cacheManager.getCache(cacheName);
 
-    if (cache == null) {
-      logger.warning("No Cache named '" + exceptionCacheName +
-          "' was found in the CacheManager, a default cache will be created.");
-      cacheManager.createCache(exceptionCacheName, new MutableConfiguration<Object, Object>());
-      cache = cacheManager.getCache(exceptionCacheName);
+        if (cache == null) {
+            logger.warning("No Cache named '" + cacheName
+                    + "' was found in the CacheManager, a default cache will be created.");
+            cacheManager.createCache(cacheName, new MutableConfiguration<Object, Object>());
+            cache = cacheManager.getCache(cacheName);
+        }
+
+        return new DefaultCacheResolver(cache);
     }
 
-    return new DefaultCacheResolver(cache);
-  }
+    @Override
+    public CacheResolver getExceptionCacheResolver(CacheMethodDetails<CacheResult> cacheMethodDetails) {
+        final CacheResult cacheResultAnnotation = cacheMethodDetails.getCacheAnnotation();
+        final String exceptionCacheName = cacheResultAnnotation.exceptionCacheName();
+        if (exceptionCacheName == null || exceptionCacheName.trim().length() == 0) {
+            throw new IllegalArgumentException("Can only be called when CacheResult.exceptionCacheName() is specified");
+        }
+
+        Cache<?, ?> cache = cacheManager.getCache(exceptionCacheName);
+
+        if (cache == null) {
+            logger.warning("No Cache named '" + exceptionCacheName
+                    + "' was found in the CacheManager, a default cache will be created.");
+            cacheManager.createCache(exceptionCacheName, new MutableConfiguration<Object, Object>());
+            cache = cacheManager.getCache(exceptionCacheName);
+        }
+
+        return new DefaultCacheResolver(cache);
+    }
 }

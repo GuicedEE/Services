@@ -41,4 +41,3 @@ public final class MultivaluedHashMapValueDeserializer extends ValueDeserializer
         return map;
     }
 }
-

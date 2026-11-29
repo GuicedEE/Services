@@ -14,7 +14,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jsr107.ri.annotations.guice.module;
 
 import com.google.inject.AbstractModule;
@@ -42,49 +41,53 @@ import java.lang.reflect.Method;
  * @author Michael Stachel
  * @version $Revision$
  */
-public class CacheAnnotationsModule
-		extends AbstractModule implements IGuiceModule<CacheAnnotationsModule>
-{
+public class CacheAnnotationsModule extends AbstractModule implements IGuiceModule<CacheAnnotationsModule> {
 
-	@SuppressWarnings("unchecked")
-	@Override
-	protected void configure()
-	{
-		bind(CacheKeyGenerator.class).to(DefaultCacheKeyGenerator.class);
-		bind(CacheResolverFactory.class).to(DefaultCacheResolverFactory.class);
-		var contextKey = Key.get(new TypeLiteral<CacheContextSource<MethodInvocation>>() {});
-		bind(contextKey).to(CacheLookupUtil.class);
-		// Guice resolves the dependency after injector creation, at the first invocation.
-		// Do not depend on a reflectively discovered setter on these prebuilt interceptors.
-		var cacheContexts = getProvider(contextKey);
+    @SuppressWarnings("unchecked")
+    @Override
+    protected void configure() {
+        bind(CacheKeyGenerator.class).to(DefaultCacheKeyGenerator.class);
+        bind(CacheResolverFactory.class).to(DefaultCacheResolverFactory.class);
+        var contextKey = Key.get(new TypeLiteral<CacheContextSource<MethodInvocation>>() {});
+        bind(contextKey).to(CacheLookupUtil.class);
+        // Guice resolves the dependency after injector creation, at the first invocation.
+        // Do not depend on a reflectively discovered setter on these prebuilt interceptors.
+        var cacheContexts = getProvider(contextKey);
 
-		CachePutInterceptor cachePutInterceptor = new CachePutInterceptor(cacheContexts::get);
-		bindInterceptor(Matchers.annotatedWith(CachePut.class), Matchers.any(), cachePutInterceptor);
-		bindInterceptor(Matchers.any(), Matchers.annotatedWith(CachePut.class).and(new MatcherNotSynthetic()), cachePutInterceptor);
+        CachePutInterceptor cachePutInterceptor = new CachePutInterceptor(cacheContexts::get);
+        bindInterceptor(Matchers.annotatedWith(CachePut.class), Matchers.any(), cachePutInterceptor);
+        bindInterceptor(
+                Matchers.any(),
+                Matchers.annotatedWith(CachePut.class).and(new MatcherNotSynthetic()),
+                cachePutInterceptor);
 
-		CacheResultInterceptor cacheResultInterceptor = new CacheResultInterceptor(cacheContexts::get);
-		bindInterceptor(Matchers.annotatedWith(CacheResult.class), Matchers.any(), cacheResultInterceptor);
-		bindInterceptor(Matchers.any(), Matchers.annotatedWith(CacheResult.class)
-		                                        .and(new MatcherNotSynthetic()), cacheResultInterceptor);
+        CacheResultInterceptor cacheResultInterceptor = new CacheResultInterceptor(cacheContexts::get);
+        bindInterceptor(Matchers.annotatedWith(CacheResult.class), Matchers.any(), cacheResultInterceptor);
+        bindInterceptor(
+                Matchers.any(),
+                Matchers.annotatedWith(CacheResult.class).and(new MatcherNotSynthetic()),
+                cacheResultInterceptor);
 
-		CacheRemoveEntryInterceptor cacheRemoveEntryInterceptor = new CacheRemoveEntryInterceptor(cacheContexts::get);
-		bindInterceptor(Matchers.annotatedWith(CacheRemove.class), Matchers.any(), cacheRemoveEntryInterceptor);
-		bindInterceptor(Matchers.any(), Matchers.annotatedWith(CacheRemove.class).and(new MatcherNotSynthetic()), cacheRemoveEntryInterceptor);
+        CacheRemoveEntryInterceptor cacheRemoveEntryInterceptor = new CacheRemoveEntryInterceptor(cacheContexts::get);
+        bindInterceptor(Matchers.annotatedWith(CacheRemove.class), Matchers.any(), cacheRemoveEntryInterceptor);
+        bindInterceptor(
+                Matchers.any(),
+                Matchers.annotatedWith(CacheRemove.class).and(new MatcherNotSynthetic()),
+                cacheRemoveEntryInterceptor);
 
-		CacheRemoveAllInterceptor cacheRemoveAllInterceptor = new CacheRemoveAllInterceptor(cacheContexts::get);
-		bindInterceptor(Matchers.annotatedWith(CacheRemoveAll.class), Matchers.any(), cacheRemoveAllInterceptor);
-		bindInterceptor(Matchers.any(), Matchers.annotatedWith(CacheRemoveAll.class).and(new MatcherNotSynthetic()), cacheRemoveAllInterceptor);
-	}
+        CacheRemoveAllInterceptor cacheRemoveAllInterceptor = new CacheRemoveAllInterceptor(cacheContexts::get);
+        bindInterceptor(Matchers.annotatedWith(CacheRemoveAll.class), Matchers.any(), cacheRemoveAllInterceptor);
+        bindInterceptor(
+                Matchers.any(),
+                Matchers.annotatedWith(CacheRemoveAll.class).and(new MatcherNotSynthetic()),
+                cacheRemoveAllInterceptor);
+    }
 
-	private static class MatcherNotSynthetic<M extends Method>
-			extends AbstractMatcher<M>
-			implements Matcher<M>
-	{
+    private static class MatcherNotSynthetic<M extends Method> extends AbstractMatcher<M> implements Matcher<M> {
 
-		@Override
-		public boolean matches(M m)
-		{
-			return !m.isSynthetic();
-		}
-	}
+        @Override
+        public boolean matches(M m) {
+            return !m.isSynthetic();
+        }
+    }
 }

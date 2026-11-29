@@ -23,64 +23,56 @@ package net.sf.uadetector.exception;
  *
  * @author André Rouél
  */
-public class CannotCloseException
-		extends RuntimeException
-{
+public class CannotCloseException extends RuntimeException {
 
-	protected static final String DEFAULT_MESSAGE = "Cannot close the given Closeable.";
-	protected static final String MESSAGE_WITH_INFO = "Cannot close the given Closeable: %s";
-	private static final long serialVersionUID = -8641033043995976022L;
+    protected static final String DEFAULT_MESSAGE = "Cannot close the given Closeable.";
+    protected static final String MESSAGE_WITH_INFO = "Cannot close the given Closeable: %s";
+    private static final long serialVersionUID = -8641033043995976022L;
 
-	/**
-	 * Constructs an {@code CannotCloseException} with the default message {@link CannotCloseException#DEFAULT_MESSAGE}.
-	 */
-	public CannotCloseException()
-	{
-		super(DEFAULT_MESSAGE);
-	}
+    /**
+     * Constructs an {@code CannotCloseException} with the default message {@link CannotCloseException#DEFAULT_MESSAGE}.
+     */
+    public CannotCloseException() {
+        super(DEFAULT_MESSAGE);
+    }
 
-	/**
-	 * Constructs an {@code CannotCloseException} with the message {@link CannotCloseException#MESSAGE_WITH_INFO}
-	 * including additional information.
-	 *
-	 * @param info
-	 * 		additional information why a {@link java.io.Closeable} cannot be closed
-	 */
-	public CannotCloseException(String info)
-	{
-		super(format(info));
-	}
+    /**
+     * Constructs an {@code CannotCloseException} with the message {@link CannotCloseException#MESSAGE_WITH_INFO}
+     * including additional information.
+     *
+     * @param info
+     * 		additional information why a {@link java.io.Closeable} cannot be closed
+     */
+    public CannotCloseException(String info) {
+        super(format(info));
+    }
 
-	private static String format(String url)
-	{
-		return String.format(MESSAGE_WITH_INFO, url);
-	}
+    private static String format(String url) {
+        return String.format(MESSAGE_WITH_INFO, url);
+    }
 
-	/**
-	 * Constructs a new exception with the message {@link CannotCloseException#MESSAGE_WITH_INFO} including additional
-	 * information.
-	 *
-	 * @param info
-	 * 		additional information why a {@link java.io.Closeable} cannot be closed
-	 * @param cause
-	 * 		the cause (which is saved for later retrieval by the {@link Throwable#getCause()} method). (A
-	 * 		{@code null} value is permitted, and indicates that the cause is nonexistent or unknown.)
-	 */
-	public CannotCloseException(String info, Throwable cause)
-	{
-		super(format(info), cause);
-	}
+    /**
+     * Constructs a new exception with the message {@link CannotCloseException#MESSAGE_WITH_INFO} including additional
+     * information.
+     *
+     * @param info
+     * 		additional information why a {@link java.io.Closeable} cannot be closed
+     * @param cause
+     * 		the cause (which is saved for later retrieval by the {@link Throwable#getCause()} method). (A
+     * 		{@code null} value is permitted, and indicates that the cause is nonexistent or unknown.)
+     */
+    public CannotCloseException(String info, Throwable cause) {
+        super(format(info), cause);
+    }
 
-	/**
-	 * Constructs a new exception with the default message {@link CannotCloseException#DEFAULT_MESSAGE}.
-	 *
-	 * @param cause
-	 * 		the cause (which is saved for later retrieval by the {@link Throwable#getCause()} method). (A
-	 * 		{@code null} value is permitted, and indicates that the cause is nonexistent or unknown.)
-	 */
-	public CannotCloseException(Throwable cause)
-	{
-		super(DEFAULT_MESSAGE, cause);
-	}
-
+    /**
+     * Constructs a new exception with the default message {@link CannotCloseException#DEFAULT_MESSAGE}.
+     *
+     * @param cause
+     * 		the cause (which is saved for later retrieval by the {@link Throwable#getCause()} method). (A
+     * 		{@code null} value is permitted, and indicates that the cause is nonexistent or unknown.)
+     */
+    public CannotCloseException(Throwable cause) {
+        super(DEFAULT_MESSAGE, cause);
+    }
 }

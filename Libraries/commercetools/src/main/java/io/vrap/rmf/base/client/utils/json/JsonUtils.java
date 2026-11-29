@@ -52,23 +52,26 @@ public class JsonUtils {
      * @return ObjectMapper
      */
     public static ObjectMapper createObjectMapper(final ModuleOptions options) {
-        return ModelDiscovery.inScope(!"false".equalsIgnoreCase(options.getOption(ModelDiscovery.REUSE_OPTION)),
+        return ModelDiscovery.inScope(
+                !"false".equalsIgnoreCase(options.getOption(ModelDiscovery.REUSE_OPTION)),
                 () -> createObjectMapperWithinScope(options));
     }
 
     private static ObjectMapper createObjectMapperWithinScope(final ModuleOptions options) {
-        ServiceLoader<SimpleModule> loader = ServiceLoader.load(SimpleModule.class,
-            SimpleModule.class.getClassLoader());
+        ServiceLoader<SimpleModule> loader =
+                ServiceLoader.load(SimpleModule.class, SimpleModule.class.getClassLoader());
 
-        ServiceLoader<ModuleSupplier> suppliers = ServiceLoader.load(ModuleSupplier.class,
-            ModuleSupplier.class.getClassLoader());
+        ServiceLoader<ModuleSupplier> suppliers =
+                ServiceLoader.load(ModuleSupplier.class, ModuleSupplier.class.getClassLoader());
         final List<SimpleModule> moduleList = new ArrayList<>();
         suppliers.iterator().forEachRemaining(moduleSupplier -> moduleList.add(moduleSupplier.getModule(options)));
 
-        return JsonMapper.builder() //provides serialization and deserialization for LocalDate and LocalTime (JSR310 Jackson module)
-                .addModule(new ZonedDateTimeSerializationModule()) //custom serializer for LocalDate, LocalTime and ZonedDateTime
-                .addModule(new ZonedDateTimeDeserializationModule()) //custom deserializer for ZonedDateTime
-                .addModule(new LocalDateDeserializationModule()) //custom deserializer for LocalDate
+        return JsonMapper.builder() // provides serialization and deserialization for LocalDate and LocalTime (JSR310
+                                    // Jackson module)
+                .addModule(new ZonedDateTimeSerializationModule()) // custom serializer for LocalDate, LocalTime and
+                                                                   // ZonedDateTime
+                .addModule(new ZonedDateTimeDeserializationModule()) // custom deserializer for ZonedDateTime
+                .addModule(new LocalDateDeserializationModule()) // custom deserializer for LocalDate
                 .addModule(new SubTypeModule("com.commercetools"))
                 .addModules(loader)
                 .addModules(moduleList)
@@ -132,7 +135,8 @@ public class JsonUtils {
      * @return the created objected
      */
     public static <T> T fromJsonNode(final JsonNode jsonNode, final TypeReference<T> typeReference) {
-        return executing(() -> getConfiguredObjectMapper().readerFor(typeReference).readValue(jsonNode));
+        return executing(
+                () -> getConfiguredObjectMapper().readerFor(typeReference).readValue(jsonNode));
     }
 
     /**
@@ -204,9 +208,8 @@ public class JsonUtils {
      */
     public static <T> T readObjectFromResource(final String resourcePath, final TypeReference<T> typeReference) {
         return executing(() -> {
-            final InputStream resourceAsStream = Thread.currentThread()
-                    .getContextClassLoader()
-                    .getResourceAsStream(resourcePath);
+            final InputStream resourceAsStream =
+                    Thread.currentThread().getContextClassLoader().getResourceAsStream(resourcePath);
             return getConfiguredObjectMapper()
                     .readValue(new InputStreamReader(resourceAsStream, StandardCharsets.UTF_8.name()), typeReference);
         });
@@ -214,9 +217,8 @@ public class JsonUtils {
 
     public static <T> T readObjectFromResource(final String resourcePath, final JavaType javaType) {
         return executing(() -> {
-            final InputStream resourceAsStream = Thread.currentThread()
-                    .getContextClassLoader()
-                    .getResourceAsStream(resourcePath);
+            final InputStream resourceAsStream =
+                    Thread.currentThread().getContextClassLoader().getResourceAsStream(resourcePath);
             return getConfiguredObjectMapper()
                     .readValue(new InputStreamReader(resourceAsStream, StandardCharsets.UTF_8.name()), javaType);
         });
@@ -224,9 +226,8 @@ public class JsonUtils {
 
     public static <T> T readObjectFromResource(final String resourcePath, final Class<T> clazz) {
         return executing(() -> {
-            final InputStream resourceAsStream = Thread.currentThread()
-                    .getContextClassLoader()
-                    .getResourceAsStream(resourcePath);
+            final InputStream resourceAsStream =
+                    Thread.currentThread().getContextClassLoader().getResourceAsStream(resourcePath);
             return getConfiguredObjectMapper()
                     .readValue(new InputStreamReader(resourceAsStream, StandardCharsets.UTF_8.name()), clazz);
         });
@@ -252,26 +253,24 @@ public class JsonUtils {
             Iterator<Map.Entry<String, JsonNode>> fields = node.properties().iterator();
             while (fields.hasNext()) {
                 Map.Entry<String, JsonNode> field = fields.next();
-                if (field.getValue().isString() && (field.getKey().toLowerCase().contains("pass")
-                        || field.getKey().toLowerCase().contains("access_token")
-                        || field.getKey().toLowerCase().contains("refresh_token"))) {
+                if (field.getValue().isString()
+                        && (field.getKey().toLowerCase().contains("pass")
+                                || field.getKey().toLowerCase().contains("access_token")
+                                || field.getKey().toLowerCase().contains("refresh_token"))) {
                     objectNode.put(field.getKey(), "**removed from output**");
-                }
-                else {
+                } else {
                     secure(field.getValue());
                 }
             }
             return objectNode;
-        }
-        else if (node.isArray()) {
+        } else if (node.isArray()) {
             ArrayNode arrayNode = (ArrayNode) node;
             Iterator<JsonNode> elements = arrayNode.values().iterator();
             while (elements.hasNext()) {
                 secure(elements.next());
             }
             return arrayNode;
-        }
-        else {
+        } else {
             return node;
         }
     }
@@ -295,8 +294,7 @@ public class JsonUtils {
     public static <T> T executing(final SupplierThrowingIOException<T> supplier) {
         try {
             return supplier.get();
-        }
-        catch (final IOException e) {
+        } catch (final IOException e) {
             throw new JsonException(e);
         }
     }

@@ -29,40 +29,35 @@ import java.net.URL;
  *
  * @author André Rouél
  */
-public final class OnlineXmlDataStore
-		extends AbstractRefreshableDataStore
-{
+public final class OnlineXmlDataStore extends AbstractRefreshableDataStore {
 
-	/**
-	 * The default data reader to read in <em>UAS data</em> in XML format
-	 */
-	private static final DataReader DEFAULT_DATA_READER = new XmlDataReader();
+    /**
+     * The default data reader to read in <em>UAS data</em> in XML format
+     */
+    private static final DataReader DEFAULT_DATA_READER = new XmlDataReader();
 
-	/**
-	 * Constructs an {@code OnlineXmlDataStore} by reading <em>UAS data</em> by the specified default URL
-	 * {@link DataStore#DEFAULT_DATA_URL} (in XML format).
-	 *
-	 * @param fallback
-	 * 		<em>UAS data</em> as fallback in case the data on the specified resource can not be read correctly
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	public OnlineXmlDataStore(DataStore fallback)
-	{
-		super(DEFAULT_DATA_READER, DEFAULT_DATA_URL, DEFAULT_VERSION_URL, DEFAULT_CHARSET, fallback);
-	}
+    /**
+     * Constructs an {@code OnlineXmlDataStore} by reading <em>UAS data</em> by the specified default URL
+     * {@link DataStore#DEFAULT_DATA_URL} (in XML format).
+     *
+     * @param fallback
+     * 		<em>UAS data</em> as fallback in case the data on the specified resource can not be read correctly
+     *
+     * @deprecated
+     */
+    @Deprecated
+    public OnlineXmlDataStore(DataStore fallback) {
+        super(DEFAULT_DATA_READER, DEFAULT_DATA_URL, DEFAULT_VERSION_URL, DEFAULT_CHARSET, fallback);
+    }
 
-	/**
-	 * Constructs an {@code OnlineXmlDataStore} by reading <em>UAS data</em> by the specified URL (in XML format).
-	 *
-	 * @param dataurl
-	 * @param versionUrl
-	 * @param fallback
-	 */
-	public OnlineXmlDataStore(URL dataurl, URL versionUrl, DataStore fallback)
-	{
-		super(DEFAULT_DATA_READER, dataurl, versionUrl, DEFAULT_CHARSET, fallback);
-	}
-
+    /**
+     * Constructs an {@code OnlineXmlDataStore} by reading <em>UAS data</em> by the specified URL (in XML format).
+     *
+     * @param dataurl
+     * @param versionUrl
+     * @param fallback
+     */
+    public OnlineXmlDataStore(URL dataurl, URL versionUrl, DataStore fallback) {
+        super(DEFAULT_DATA_READER, dataurl, versionUrl, DEFAULT_CHARSET, fallback);
+    }
 }

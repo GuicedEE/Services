@@ -19,15 +19,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-
 /**
  * An ArchiveDescriptor implementation that obtains archive entries from the Guiced ClassGraph scan.
  *
  * @author Steve Ebersole
  * @author Marc Magon
  */
-public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor
-{
+public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor {
     private final IGuiceContext guiceContext;
 
     /**
@@ -38,10 +36,7 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor
      * @param entry                    The prefix for entries within the JAR url
      */
     public JarFileBasedArchiveDescriptor(
-            ArchiveDescriptorFactory archiveDescriptorFactory,
-            URL archiveUrl,
-            String entry)
-    {
+            ArchiveDescriptorFactory archiveDescriptorFactory, URL archiveUrl, String entry) {
         this(archiveDescriptorFactory, archiveUrl, entry, IGuiceContext.instance());
     }
 
@@ -57,20 +52,16 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor
             ArchiveDescriptorFactory archiveDescriptorFactory,
             URL archiveUrl,
             String entry,
-            IGuiceContext guiceContext)
-    {
+            IGuiceContext guiceContext) {
         super(archiveDescriptorFactory, archiveUrl, entry);
         this.guiceContext = Objects.requireNonNull(guiceContext, "guiceContext");
     }
 
     @Override
-    public void visitArchive(ArchiveContext context)
-    {
-        for (Resource resource : getArchiveResources())
-        {
+    public void visitArchive(ArchiveContext context) {
+        for (Resource resource : getArchiveResources()) {
             final String name = normalizePathName(resource.getPathRelativeToContainer());
-            if (getEntryBasePrefix() != null && !name.startsWith(getEntryBasePrefix()))
-            {
+            if (getEntryBasePrefix() != null && !name.startsWith(getEntryBasePrefix())) {
                 continue;
             }
 
@@ -81,53 +72,40 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor
     }
 
     @Override
-    public ArchiveEntry findEntry(String path)
-    {
+    public ArchiveEntry findEntry(String path) {
         final String normalizedPath = normalizePathName(path);
-        for (Resource resource : getArchiveResources())
-        {
-            if (normalizedPath.equals(normalizePathName(resource.getPathRelativeToContainer())))
-            {
+        for (Resource resource : getArchiveResources()) {
+            if (normalizedPath.equals(normalizePathName(resource.getPathRelativeToContainer()))) {
                 return toArchiveEntry(resource, normalizedPath);
             }
         }
         return null;
     }
 
-    private List<Resource> getArchiveResources()
-    {
+    private List<Resource> getArchiveResources() {
         final URI archiveUri;
-        try
-        {
+        try {
             archiveUri = getArchiveUrl().toURI().normalize();
-        }
-        catch (URISyntaxException e)
-        {
+        } catch (URISyntaxException e) {
             throw new ArchiveException("Malformed archive URL [" + getArchiveUrl() + "]", e);
         }
 
         final List<Resource> resources = new ArrayList<>();
-        for (Resource resource : guiceContext.getScanResult().getAllResources())
-        {
+        for (Resource resource : guiceContext.getScanResult().getAllResources()) {
             URI classpathElementUri = resource.getClasspathElementURI();
-            if (classpathElementUri != null && archiveUri.equals(classpathElementUri.normalize()))
-            {
+            if (classpathElementUri != null && archiveUri.equals(classpathElementUri.normalize())) {
                 resources.add(resource);
-            }
-            else if (classpathElementUri != null && !resource.getPackageRootPrefix().isEmpty()
-                    && "jar".equals(classpathElementUri.getScheme()))
-            {
+            } else if (classpathElementUri != null
+                    && !resource.getPackageRootPrefix().isEmpty()
+                    && "jar".equals(classpathElementUri.getScheme())) {
                 String value = classpathElementUri.toString();
                 int rootSeparator = value.lastIndexOf("!/");
-                if (rootSeparator >= 0)
-                {
+                if (rootSeparator >= 0) {
                     String container = value.substring(0, rootSeparator);
-                    if (container.indexOf("!/") < 0)
-                    {
+                    if (container.indexOf("!/") < 0) {
                         container = container.substring("jar:".length());
                     }
-                    if (archiveUri.equals(URI.create(container).normalize()))
-                    {
+                    if (archiveUri.equals(URI.create(container).normalize())) {
                         resources.add(resource);
                     }
                 }
@@ -136,38 +114,30 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor
         return resources;
     }
 
-    private ArchiveEntry toArchiveEntry(Resource resource, String name)
-    {
+    private ArchiveEntry toArchiveEntry(Resource resource, String name) {
         final String relativeName = getEntryBasePrefix() != null && name.contains(getEntryBasePrefix())
                 ? name.substring(getEntryBasePrefix().length())
                 : name;
         final InputStreamAccess inputStreamAccess;
-        try (InputStream inputStream = resource.open())
-        {
+        try (InputStream inputStream = resource.open()) {
             inputStreamAccess = buildByteBasedInputStreamAccess(name, inputStream);
-        }
-        catch (IOException e)
-        {
+        } catch (IOException e) {
             throw new ArchiveException("Unable to access ClassGraph resource [" + resource.getURI() + "]", e);
         }
 
-        return new ArchiveEntry()
-        {
+        return new ArchiveEntry() {
             @Override
-            public String getName()
-            {
+            public String getName() {
                 return name;
             }
 
             @Override
-            public String getNameWithinArchive()
-            {
+            public String getNameWithinArchive() {
                 return relativeName;
             }
 
             @Override
-            public InputStreamAccess getStreamAccess()
-            {
+            public InputStreamAccess getStreamAccess() {
                 return inputStreamAccess;
             }
         };

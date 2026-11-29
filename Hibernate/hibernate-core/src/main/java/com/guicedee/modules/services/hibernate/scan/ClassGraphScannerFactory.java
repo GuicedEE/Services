@@ -8,11 +8,9 @@ import org.hibernate.boot.archive.spi.ArchiveDescriptorFactory;
 /**
  * Supplies the Guiced Hibernate scanner for SPI and ClassGraph discovery modes.
  */
-public final class ClassGraphScannerFactory implements ScannerFactory
-{
+public final class ClassGraphScannerFactory implements ScannerFactory {
     @Override
-    public Scanner getScanner(ArchiveDescriptorFactory archiveDescriptorFactory)
-    {
+    public Scanner getScanner(ArchiveDescriptorFactory archiveDescriptorFactory) {
         return new ClassGraphScanner(IGuiceContext.instance());
     }
 }

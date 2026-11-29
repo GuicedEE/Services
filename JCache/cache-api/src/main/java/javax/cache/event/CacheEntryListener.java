@@ -47,7 +47,7 @@ import java.util.EventListener;
  * <p>
  * A listener that mutates a cache on the CacheManager may cause a deadlock.
  * Detection and response to deadlocks is implementation specific.
- * 
+ *
  * @param <K> the type of key
  * @param <V> the type of value
  * @author Yannis Cosmadopoulos
@@ -59,6 +59,4 @@ import java.util.EventListener;
  * @see EventType
  * @since 1.0
  */
-public interface CacheEntryListener<K, V> extends EventListener {
-
-}
+public interface CacheEntryListener<K, V> extends EventListener {}

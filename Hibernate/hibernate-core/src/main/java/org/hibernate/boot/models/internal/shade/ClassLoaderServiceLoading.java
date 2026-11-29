@@ -48,8 +48,11 @@ public class ClassLoaderServiceLoading implements ClassLoading {
 
     @Override
     public <T> Class<T> findClassForName(String name) {
-        try { return classForName(name); }
-        catch (ClassLoadingException missing) { return null; }
+        try {
+            return classForName(name);
+        } catch (ClassLoadingException missing) {
+            return null;
+        }
     }
 
     @Override

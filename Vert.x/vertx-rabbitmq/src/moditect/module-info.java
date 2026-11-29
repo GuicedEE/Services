@@ -1,12 +1,12 @@
 module io.vertx.rabbitmq {
-	requires transitive io.vertx.core;
+    requires transitive io.vertx.core;
+    requires io.vertx.core.logging;
+    requires com.rabbitmq.client;
 
-	requires io.vertx.core.logging;
+    exports io.vertx.rabbitmq;
 
-	requires com.rabbitmq.client;
-
-	exports io.vertx.rabbitmq;
-
-	opens io.vertx.rabbitmq to io.vertx;
-	opens io.vertx.rabbitmq.impl to io.vertx;
+    opens io.vertx.rabbitmq to
+            io.vertx;
+    opens io.vertx.rabbitmq.impl to
+            io.vertx;
 }

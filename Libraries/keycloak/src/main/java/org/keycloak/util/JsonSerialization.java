@@ -162,6 +162,4 @@ public class JsonSerialization {
     public static ObjectNode createObjectNode() {
         return mapper.createObjectNode();
     }
-
 }
-

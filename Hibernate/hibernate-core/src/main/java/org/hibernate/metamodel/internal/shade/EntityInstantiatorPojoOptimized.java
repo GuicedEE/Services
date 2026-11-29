@@ -14,20 +14,17 @@ import org.hibernate.metamodel.internal.AbstractEntityInstantiatorPojo;
 import org.hibernate.persister.entity.EntityPersister;
 import org.hibernate.type.descriptor.java.JavaType;
 
-
 /**
  * Guiced entity instantiator used when Hibernate enables its reflection optimizer.
  */
-public class EntityInstantiatorPojoOptimized extends AbstractEntityInstantiatorPojo
-{
+public class EntityInstantiatorPojoOptimized extends AbstractEntityInstantiatorPojo {
     private final GuiceEntityProvider entityProvider;
 
     public EntityInstantiatorPojoOptimized(
             EntityPersister persister,
             PersistentClass persistentClass,
             JavaType<?> javaType,
-            InstantiationOptimizer instantiationOptimizer)
-    {
+            InstantiationOptimizer instantiationOptimizer) {
         this(persister, persistentClass, javaType, instantiationOptimizer, IGuiceContext.instance());
     }
 
@@ -36,25 +33,19 @@ public class EntityInstantiatorPojoOptimized extends AbstractEntityInstantiatorP
             PersistentClass persistentClass,
             JavaType<?> javaType,
             InstantiationOptimizer instantiationOptimizer,
-            IGuiceContext guiceContext)
-    {
+            IGuiceContext guiceContext) {
         super(persister, persistentClass, javaType);
         entityProvider = new GuiceEntityProvider(guiceContext, getMappedPojoClass());
     }
 
     @Override
-    public Object instantiate()
-    {
-        if (isAbstract())
-        {
+    public Object instantiate() {
+        if (isAbstract()) {
             throw new InstantiationException("Cannot instantiate abstract class or interface", getMappedPojoClass());
         }
-        try
-        {
+        try {
             return applyInterception(entityProvider.get());
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             throw new InstantiationException("Could not instantiate entity", getMappedPojoClass(), e);
         }
     }

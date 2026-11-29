@@ -71,4 +71,3 @@ public class ObjectMapperResolver implements ContextResolver<ObjectMapper> {
         private static final ObjectMapper OBJECT_MAPPER = createStreamSerializer();
     }
 }
-

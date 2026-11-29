@@ -34,23 +34,23 @@ import java.io.Serializable;
  */
 public interface GeneratedCacheKey extends Serializable {
 
-  /**
-   * The immutable hash code of the cache key.
-   *
-   * @return The hash code of the object
-   * @see Object#hashCode()
-   */
-  @Override
-  int hashCode();
+    /**
+     * The immutable hash code of the cache key.
+     *
+     * @return The hash code of the object
+     * @see Object#hashCode()
+     */
+    @Override
+    int hashCode();
 
-  /**
-   * Compare this {@link GeneratedCacheKey} with another. If the two objects
-   * are equal their {@link #hashCode()} values MUST be equal as well.
-   *
-   * @param object The other object to compare to.
-   * @return true if the objects are equal
-   * @see Object#equals(Object)
-   */
-  @Override
-  boolean equals(Object object);
+    /**
+     * Compare this {@link GeneratedCacheKey} with another. If the two objects
+     * are equal their {@link #hashCode()} values MUST be equal as well.
+     *
+     * @param object The other object to compare to.
+     * @return true if the objects are equal
+     * @see Object#equals(Object)
+     */
+    @Override
+    boolean equals(Object object);
 }

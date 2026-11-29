@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations;
 
 import javax.cache.annotation.CacheResolver;
@@ -26,8 +25,8 @@ import javax.cache.annotation.CacheResult;
  */
 public interface StaticCacheResultInvocationContext extends StaticCacheInvocationContext<CacheResult> {
 
-  /**
-   * @return The {@link CacheResolver} to use to get the cache for this method
-   */
-  CacheResolver getExceptionCacheResolver();
+    /**
+     * @return The {@link CacheResolver} to use to get the cache for this method
+     */
+    CacheResolver getExceptionCacheResolver();
 }

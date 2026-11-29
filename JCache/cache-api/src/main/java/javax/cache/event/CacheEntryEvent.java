@@ -29,85 +29,84 @@ import javax.cache.configuration.CacheEntryListenerConfiguration;
  * @author Greg Luck
  * @since 1.0
  */
-public abstract class CacheEntryEvent<K, V> extends EventObject
-implements Cache.Entry<K, V> {
+public abstract class CacheEntryEvent<K, V> extends EventObject implements Cache.Entry<K, V> {
 
-		private static final long serialVersionUID = 1L;
-	private final EventType eventType;
+    private static final long serialVersionUID = 1L;
+    private final EventType eventType;
 
-	/**
-	 * Constructs a cache entry event from a given cache as source
-	 *
-	 * @param source the cache that originated the event
-	 * @param eventType the event type for this event
-	 */
-	public CacheEntryEvent(Cache<?, ?> source, EventType eventType) {
-		super(source);
-		this.eventType = eventType;
-	}
+    /**
+     * Constructs a cache entry event from a given cache as source
+     *
+     * @param source the cache that originated the event
+     * @param eventType the event type for this event
+     */
+    public CacheEntryEvent(Cache<?, ?> source, EventType eventType) {
+        super(source);
+        this.eventType = eventType;
+    }
 
-	/**
-	 * Gets the event type of this event
-	 *
-	 * @return the event type.
-	 */
-	public final EventType getEventType() {
-		return eventType;
-	}
+    /**
+     * Gets the event type of this event
+     *
+     * @return the event type.
+     */
+    public final EventType getEventType() {
+        return eventType;
+    }
 
-	/**
-	 * Returns the previous value that existed for entry in the cache before
-	 * modification or removal.
-	 *
-	 * The old value will be available
-	 * for {@link CacheEntryUpdatedListener}, {@link CacheEntryExpiredListener}
-	 * and {@link CacheEntryRemovedListener}
-	 * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is true.
-	 * The old value may be available for {@link CacheEntryUpdatedListener},
-	 * {@link CacheEntryExpiredListener} and {@link CacheEntryRemovedListener}
-	 * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is false.
-	 *
-	 * @return the previous value or <code>null</code> if there was no previous
-	 * value or the previous value is not available
-	 */
-	public abstract V getOldValue();
+    /**
+     * Returns the previous value that existed for entry in the cache before
+     * modification or removal.
+     *
+     * The old value will be available
+     * for {@link CacheEntryUpdatedListener}, {@link CacheEntryExpiredListener}
+     * and {@link CacheEntryRemovedListener}
+     * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is true.
+     * The old value may be available for {@link CacheEntryUpdatedListener},
+     * {@link CacheEntryExpiredListener} and {@link CacheEntryRemovedListener}
+     * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is false.
+     *
+     * @return the previous value or <code>null</code> if there was no previous
+     * value or the previous value is not available
+     */
+    public abstract V getOldValue();
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public final Cache<?,?> getSource() {
-		return (Cache<?,?>) super.getSource();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final Cache<?, ?> getSource() {
+        return (Cache<?, ?>) super.getSource();
+    }
 
-	/**
-	 * Returns the value stored in the cache when this entry was created or updated.
-	 * <p>
-	 * The value will be available
-	 * for {@link CacheEntryCreatedListener} and {@link CacheEntryUpdatedListener}.
-	 * Returns the same value as {@link #getOldValue()} for
-	 * {@link CacheEntryExpiredListener} and {@link CacheEntryRemovedListener}.
-	 * Cache clients that need to maintain compatibility with JSR107 version 1.0
-	 * cache implementations, need to use this method for retrieving the expired
-	 * or removed value. When using cache implementations compatible with JSR107
-	 * version 1.1, clients should prefer the method {@link #getOldValue()}.
-	 *
-	 * @return the value corresponding to this entry
-	 * @see #getOldValue()
-	 */
-	@Override
-	public abstract V getValue();
+    /**
+     * Returns the value stored in the cache when this entry was created or updated.
+     * <p>
+     * The value will be available
+     * for {@link CacheEntryCreatedListener} and {@link CacheEntryUpdatedListener}.
+     * Returns the same value as {@link #getOldValue()} for
+     * {@link CacheEntryExpiredListener} and {@link CacheEntryRemovedListener}.
+     * Cache clients that need to maintain compatibility with JSR107 version 1.0
+     * cache implementations, need to use this method for retrieving the expired
+     * or removed value. When using cache implementations compatible with JSR107
+     * version 1.1, clients should prefer the method {@link #getOldValue()}.
+     *
+     * @return the value corresponding to this entry
+     * @see #getOldValue()
+     */
+    @Override
+    public abstract V getValue();
 
-	/**
-	 * Whether the old value is available. The old value will be available
-	 * for {@link CacheEntryUpdatedListener}, {@link CacheEntryExpiredListener}
-	 * and {@link CacheEntryRemovedListener}
-	 * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is true.
-	 * The old value <b>may</b> be available for {@link CacheEntryUpdatedListener},
-	 * {@link CacheEntryExpiredListener} and {@link CacheEntryRemovedListener}
-	 * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is false.
-	 *
-	 * @return true if the old value is definitely available
-	 */
-	public abstract boolean isOldValueAvailable();
+    /**
+     * Whether the old value is available. The old value will be available
+     * for {@link CacheEntryUpdatedListener}, {@link CacheEntryExpiredListener}
+     * and {@link CacheEntryRemovedListener}
+     * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is true.
+     * The old value <b>may</b> be available for {@link CacheEntryUpdatedListener},
+     * {@link CacheEntryExpiredListener} and {@link CacheEntryRemovedListener}
+     * if {@link CacheEntryListenerConfiguration#isOldValueRequired()} is false.
+     *
+     * @return true if the old value is definitely available
+     */
+    public abstract boolean isOldValueAvailable();
 }

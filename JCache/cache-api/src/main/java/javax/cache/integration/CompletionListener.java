@@ -39,15 +39,15 @@ package javax.cache.integration;
  */
 public interface CompletionListener {
 
-  /**
-   * Notifies the application that the operation completed successfully.
-   */
-  void onCompletion();
+    /**
+     * Notifies the application that the operation completed successfully.
+     */
+    void onCompletion();
 
-  /**
-   * Notifies the application that the operation failed.
-   *
-   * @param e the Exception that occurred
-   */
-  void onException(Exception e);
+    /**
+     * Notifies the application that the operation failed.
+     *
+     * @param e the Exception that occurred
+     */
+    void onException(Exception e);
 }

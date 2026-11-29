@@ -26,8 +26,7 @@ public class AggregatedClassLoader extends ClassLoader {
     private final ClassLoader systemClassLoader;
     private final List<ClassLoader> withoutTccl;
 
-    public AggregatedClassLoader(LinkedHashSet<ClassLoader> orderedClassLoaderSet,
-                                 TcclLookupPrecedence precedence) {
+    public AggregatedClassLoader(LinkedHashSet<ClassLoader> orderedClassLoaderSet, TcclLookupPrecedence precedence) {
         super(null);
         individualClassLoaders = orderedClassLoaderSet.toArray(ClassLoader[]::new);
         tcclLookupPrecedence = precedence;
@@ -39,10 +38,12 @@ public class AggregatedClassLoader extends ClassLoader {
 
     Iterator<ClassLoader> newClassLoaderIterator() {
         ClassLoader tccl = locateTCCL();
-        if (tcclLookupPrecedence == TcclLookupPrecedence.NEVER || tccl == null
+        if (tcclLookupPrecedence == TcclLookupPrecedence.NEVER
+                || tccl == null
                 || tcclLookupPrecedence == TcclLookupPrecedence.AFTER && containsIdentity(withoutTccl, tccl)
                 || tcclLookupPrecedence == TcclLookupPrecedence.BEFORE
-                    && !withoutTccl.isEmpty() && withoutTccl.getFirst() == tccl) {
+                        && !withoutTccl.isEmpty()
+                        && withoutTccl.getFirst() == tccl) {
             return withoutTccl.iterator();
         }
         var delegates = new ArrayList<ClassLoader>(individualClassLoaders.length + 2);
@@ -102,12 +103,18 @@ public class AggregatedClassLoader extends ClassLoader {
     }
 
     private static ClassLoader locateSystemClassLoader() {
-        try { return ClassLoader.getSystemClassLoader(); }
-        catch (Exception ignored) { return null; }
+        try {
+            return ClassLoader.getSystemClassLoader();
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     private static ClassLoader locateTCCL() {
-        try { return Thread.currentThread().getContextClassLoader(); }
-        catch (Exception ignored) { return null; }
+        try {
+            return Thread.currentThread().getContextClassLoader();
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 }

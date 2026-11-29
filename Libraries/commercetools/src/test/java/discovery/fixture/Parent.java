@@ -1,4 +1,4 @@
 package discovery.fixture;
 
 @Marker
-public class Parent { }
+public class Parent {}

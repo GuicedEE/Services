@@ -21,7 +21,6 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Set;
 
-
 /**
  * Static details about the annotated method, used with {@link javax.cache.annotation.CacheResolverFactory} to
  * find the {@link javax.cache.annotation.CacheResolver};
@@ -33,70 +32,69 @@ import java.util.Set;
  * @since 1.0
  */
 public class CacheMethodDetailsImpl<A extends Annotation> implements CacheMethodDetails<A> {
-  private final Method targetMethod;
-  private final Set<Annotation> methodAnotations;
-  private final A cacheAnnotation;
-  private final String cacheName;
+    private final Method targetMethod;
+    private final Set<Annotation> methodAnotations;
+    private final A cacheAnnotation;
+    private final String cacheName;
 
-  /**
-   * Create a new set of method details
-   *
-   * @param targetMethod     The annotated method
-   * @param methodAnotations All annotations that exist on the method
-   * @param cacheAnnotation  The caching related annotation
-   * @param cacheName        The resolved name of the cache for the method
-   */
-  public CacheMethodDetailsImpl(Method targetMethod,
-                                Set<Annotation> methodAnotations, A cacheAnnotation, String cacheName) {
-    if (targetMethod == null) {
-      throw new IllegalArgumentException("targetMethod cannot be null");
+    /**
+     * Create a new set of method details
+     *
+     * @param targetMethod     The annotated method
+     * @param methodAnotations All annotations that exist on the method
+     * @param cacheAnnotation  The caching related annotation
+     * @param cacheName        The resolved name of the cache for the method
+     */
+    public CacheMethodDetailsImpl(
+            Method targetMethod, Set<Annotation> methodAnotations, A cacheAnnotation, String cacheName) {
+        if (targetMethod == null) {
+            throw new IllegalArgumentException("targetMethod cannot be null");
+        }
+        if (methodAnotations == null) {
+            throw new IllegalArgumentException("methodAnotations cannot be null");
+        }
+        if (cacheAnnotation == null) {
+            throw new IllegalArgumentException("cacheAnnotation cannot be null");
+        }
+        if (cacheName == null) {
+            throw new IllegalArgumentException("cacheName cannot be null");
+        }
+
+        this.targetMethod = targetMethod;
+        this.methodAnotations = methodAnotations;
+        this.cacheAnnotation = cacheAnnotation;
+        this.cacheName = cacheName;
     }
-    if (methodAnotations == null) {
-      throw new IllegalArgumentException("methodAnotations cannot be null");
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getMethod()
+     */
+    @Override
+    public Method getMethod() {
+        return this.targetMethod;
     }
-    if (cacheAnnotation == null) {
-      throw new IllegalArgumentException("cacheAnnotation cannot be null");
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getAnnotations()
+     */
+    @Override
+    public Set<Annotation> getAnnotations() {
+        return this.methodAnotations;
     }
-    if (cacheName == null) {
-      throw new IllegalArgumentException("cacheName cannot be null");
+
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getCacheAnnotation()
+     */
+    @Override
+    public A getCacheAnnotation() {
+        return this.cacheAnnotation;
     }
 
-    this.targetMethod = targetMethod;
-    this.methodAnotations = methodAnotations;
-    this.cacheAnnotation = cacheAnnotation;
-    this.cacheName = cacheName;
-  }
-
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getMethod()
-   */
-  @Override
-  public Method getMethod() {
-    return this.targetMethod;
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getAnnotations()
-   */
-  @Override
-  public Set<Annotation> getAnnotations() {
-    return this.methodAnotations;
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getCacheAnnotation()
-   */
-  @Override
-  public A getCacheAnnotation() {
-    return this.cacheAnnotation;
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheMethodDetails#getCacheName()
-   */
-  @Override
-  public String getCacheName() {
-    return this.cacheName;
-  }
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheMethodDetails#getCacheName()
+     */
+    @Override
+    public String getCacheName() {
+        return this.cacheName;
+    }
 }

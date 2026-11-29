@@ -27,50 +27,49 @@ import java.util.Set;
  * @since 1.0
  */
 public class CacheInvocationParameterImpl implements CacheInvocationParameter {
-  private final CacheParameterDetails cacheParameterDetails;
-  private final Object value;
+    private final CacheParameterDetails cacheParameterDetails;
+    private final Object value;
 
-  /**
-   * Creates a CacheInvocationParameterImpl
-   *
-   * @param cacheParameterDetails The pre-processed details of the parameter
-   * @param value                 The parameter value from the intercepted invocation
-   */
-  public CacheInvocationParameterImpl(CacheParameterDetails cacheParameterDetails, Object value) {
-    this.cacheParameterDetails = cacheParameterDetails;
-    this.value = value;
-  }
+    /**
+     * Creates a CacheInvocationParameterImpl
+     *
+     * @param cacheParameterDetails The pre-processed details of the parameter
+     * @param value                 The parameter value from the intercepted invocation
+     */
+    public CacheInvocationParameterImpl(CacheParameterDetails cacheParameterDetails, Object value) {
+        this.cacheParameterDetails = cacheParameterDetails;
+        this.value = value;
+    }
 
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationParameter#getRawType()
-   */
-  @Override
-  public Class<?> getRawType() {
-    return this.cacheParameterDetails.getRawType();
-  }
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationParameter#getRawType()
+     */
+    @Override
+    public Class<?> getRawType() {
+        return this.cacheParameterDetails.getRawType();
+    }
 
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationParameter#getValue()
-   */
-  @Override
-  public Object getValue() {
-    return this.value;
-  }
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationParameter#getValue()
+     */
+    @Override
+    public Object getValue() {
+        return this.value;
+    }
 
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationParameter#getAnnotations()
-   */
-  @Override
-  public Set<Annotation> getAnnotations() {
-    return this.cacheParameterDetails.getAnnotations();
-  }
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationParameter#getAnnotations()
+     */
+    @Override
+    public Set<Annotation> getAnnotations() {
+        return this.cacheParameterDetails.getAnnotations();
+    }
 
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheInvocationParameter#getParameterPosition()
-   */
-  @Override
-  public int getParameterPosition() {
-    return this.cacheParameterDetails.getParameterPosition();
-  }
-
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheInvocationParameter#getParameterPosition()
+     */
+    @Override
+    public int getParameterPosition() {
+        return this.cacheParameterDetails.getParameterPosition();
+    }
 }

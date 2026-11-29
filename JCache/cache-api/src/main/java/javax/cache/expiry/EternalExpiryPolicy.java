@@ -35,58 +35,57 @@ import static javax.cache.expiry.Duration.ETERNAL;
  */
 public final class EternalExpiryPolicy implements ExpiryPolicy, Serializable {
 
-  /**
-   * The serialVersionUID required for {@link java.io.Serializable}.
-   */
-  public static final long serialVersionUID = 201305101603L;
+    /**
+     * The serialVersionUID required for {@link java.io.Serializable}.
+     */
+    public static final long serialVersionUID = 201305101603L;
 
-  /**
-   * Obtains a {@link Factory} for an Eternal {@link ExpiryPolicy}.
+    /**
+     * Obtains a {@link Factory} for an Eternal {@link ExpiryPolicy}.
+     *
+     * @return a {@link Factory} for an Eternal {@link ExpiryPolicy}.
+     */
+    public static Factory<ExpiryPolicy> factoryOf() {
+        return new FactoryBuilder.SingletonFactory<ExpiryPolicy>(new EternalExpiryPolicy());
+    }
 
-   * @return a {@link Factory} for an Eternal {@link ExpiryPolicy}.
-   */
-  public static Factory<ExpiryPolicy> factoryOf() {
-    return new FactoryBuilder.SingletonFactory<ExpiryPolicy>(
-        new EternalExpiryPolicy());
-  }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Duration getExpiryForCreation() {
+        return ETERNAL;
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Duration getExpiryForCreation() {
-    return ETERNAL;
-  }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Duration getExpiryForAccess() {
+        return null;
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Duration getExpiryForAccess() {
-    return null;
-  }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Duration getExpiryForUpdate() {
+        return null;
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Duration getExpiryForUpdate() {
-    return null;
-  }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int hashCode() {
+        return EternalExpiryPolicy.class.hashCode();
+    }
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public int hashCode() {
-    return EternalExpiryPolicy.class.hashCode();
-  }
-
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public boolean equals(Object other) {
-    return other instanceof EternalExpiryPolicy;
-  }
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean equals(Object other) {
+        return other instanceof EternalExpiryPolicy;
+    }
 }

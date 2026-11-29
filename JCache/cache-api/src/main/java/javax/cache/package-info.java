@@ -1,4 +1,3 @@
-
 /**
  * Copyright 2011-2016 Terracotta, Inc.
  * Copyright 2011-2016 Oracle America Incorporated

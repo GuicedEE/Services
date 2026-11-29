@@ -43,143 +43,128 @@ import java.util.logging.Logger;
  *
  * @author André Rouél
  */
-public final class XmlDataReader
-		implements DataReader
-{
+public final class XmlDataReader implements DataReader {
 
-	/**
-	 * Default character set to read UAS data
-	 */
-	private static final Charset DEFAULT_CHARSET = Charset.forName("UTF-8");
-	/**
-	 * Corresponding default logger for this class
-	 */
-	private static final Logger LOG = Logger.getLogger(XmlDataReader.class.toString());
+    /**
+     * Default character set to read UAS data
+     */
+    private static final Charset DEFAULT_CHARSET = Charset.forName("UTF-8");
+    /**
+     * Corresponding default logger for this class
+     */
+    private static final Logger LOG = Logger.getLogger(XmlDataReader.class.toString());
 
-	/**
-	 * Reads the <em>UAS data</em> in XML format based on the given URL.
-	 *
-	 * @param url
-	 * 		{@code URL} to User-Agent informations
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 *
-	 * @return read in User-Agent data as {@code Data} instance otherwise {@link Data#EMPTY}
-	 * 		<p>
-	 * 		<p>
-	 * 		if any of the given arguments is {@code null}
-	 */
-	@Override
-	public Data read(@jakarta.validation.constraints.NotNull URL url, @jakarta.validation.constraints.NotNull Charset charset)
-	{
-		Check.notNull(url, "url");
-		Check.notNull(charset, "charset");
+    /**
+     * Reads the <em>UAS data</em> in XML format based on the given URL.
+     *
+     * @param url
+     * 		{@code URL} to User-Agent informations
+     * @param charset
+     * 		the character set in which the data should be read
+     *
+     * @return read in User-Agent data as {@code Data} instance otherwise {@link Data#EMPTY}
+     * 		<p>
+     * 		<p>
+     * 		if any of the given arguments is {@code null}
+     */
+    @Override
+    public Data read(
+            @jakarta.validation.constraints.NotNull URL url, @jakarta.validation.constraints.NotNull Charset charset) {
+        Check.notNull(url, "url");
+        Check.notNull(charset, "charset");
 
-		Data data = Data.EMPTY;
-		try
-		{
-			data = readXml(UrlUtil.open(url), charset);
-		}
-		catch (CanNotOpenStreamException e)
-		{
-			LOG.log(Level.WARNING, e.getLocalizedMessage(), e);
-		}
+        Data data = Data.EMPTY;
+        try {
+            data = readXml(UrlUtil.open(url), charset);
+        } catch (CanNotOpenStreamException e) {
+            LOG.log(Level.WARNING, e.getLocalizedMessage(), e);
+        }
 
-		return data;
-	}
+        return data;
+    }
 
-	/**
-	 * Reads the <em>UAS data</em> in XML format from the given string.
-	 *
-	 * @param data
-	 * 		<em>UAS data</em> as string
-	 *
-	 * @return read in User-Agent data as {@code Data} instance otherwise {@link Data#EMPTY}
-	 * 		<p>
-	 * 		<p>
-	 * 		if any of the given argument is {@code null}
-	 */
-	@Override
-	public Data read(@jakarta.validation.constraints.NotNull String data)
-	{
-		Check.notNull(data, "data");
+    /**
+     * Reads the <em>UAS data</em> in XML format from the given string.
+     *
+     * @param data
+     * 		<em>UAS data</em> as string
+     *
+     * @return read in User-Agent data as {@code Data} instance otherwise {@link Data#EMPTY}
+     * 		<p>
+     * 		<p>
+     * 		if any of the given argument is {@code null}
+     */
+    @Override
+    public Data read(@jakarta.validation.constraints.NotNull String data) {
+        Check.notNull(data, "data");
 
-		return readXml(new ByteArrayInputStream(data.getBytes(DEFAULT_CHARSET)), DEFAULT_CHARSET);
-	}
+        return readXml(new ByteArrayInputStream(data.getBytes(DEFAULT_CHARSET)), DEFAULT_CHARSET);
+    }
 
-	/**
-	 * Reads the <em>UAS data</em> in XML format based on the given URL.<br>
-	 * <br>
-	 * When during the reading errors occur which lead to a termination of the read operation, the information will be
-	 * written to a log. The termination of the read operation will not lead to a program termination and in this case
-	 * this method returns {@link Data#EMPTY}.
-	 *
-	 * @param inputStream
-	 * 		an input stream for reading <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 *
-	 * @return read in <em>UAS data</em> as {@code Data} instance
-	 * 		<p>
-	 * 		<p>
-	 * 		if any of the given arguments is {@code null}
-	 *
-	 * @throws net.sf.uadetector.exception.CanNotOpenStreamException
-	 * 		if no stream to the given {@code URL} can be established
-	 */
-	protected static Data readXml(@jakarta.validation.constraints.NotNull InputStream inputStream, @jakarta.validation.constraints.NotNull Charset charset)
-	{
-		Check.notNull(inputStream, "inputStream");
-		Check.notNull(charset, "charset");
+    /**
+     * Reads the <em>UAS data</em> in XML format based on the given URL.<br>
+     * <br>
+     * When during the reading errors occur which lead to a termination of the read operation, the information will be
+     * written to a log. The termination of the read operation will not lead to a program termination and in this case
+     * this method returns {@link Data#EMPTY}.
+     *
+     * @param inputStream
+     * 		an input stream for reading <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     *
+     * @return read in <em>UAS data</em> as {@code Data} instance
+     * 		<p>
+     * 		<p>
+     * 		if any of the given arguments is {@code null}
+     *
+     * @throws net.sf.uadetector.exception.CanNotOpenStreamException
+     * 		if no stream to the given {@code URL} can be established
+     */
+    protected static Data readXml(
+            @jakarta.validation.constraints.NotNull InputStream inputStream,
+            @jakarta.validation.constraints.NotNull Charset charset) {
+        Check.notNull(inputStream, "inputStream");
+        Check.notNull(charset, "charset");
 
-		DataBuilder builder = new DataBuilder();
-		boolean hasErrors = false;
-		try
-		{
-			XmlParser.parse(inputStream, builder);
-		}
-		catch (Exception e)
-		{
-			hasErrors = true;
-			LOG.log(Level.SEVERE, e.getLocalizedMessage(), e);
-		}
-		finally
-		{
-			Closeables.closeAndConvert(inputStream, true);
-		}
+        DataBuilder builder = new DataBuilder();
+        boolean hasErrors = false;
+        try {
+            XmlParser.parse(inputStream, builder);
+        } catch (Exception e) {
+            hasErrors = true;
+            LOG.log(Level.SEVERE, e.getLocalizedMessage(), e);
+        } finally {
+            Closeables.closeAndConvert(inputStream, true);
+        }
 
-		return hasErrors ? Data.EMPTY : builder.build();
-	}
+        return hasErrors ? Data.EMPTY : builder.build();
+    }
 
-	protected static final class XmlParser
-	{
+    protected static final class XmlParser {
 
-		private static final String MSG_NOT_PARSED_AS_EXPECTED = "The UAS data has not been parsed as expected.";
+        private static final String MSG_NOT_PARSED_AS_EXPECTED = "The UAS data has not been parsed as expected.";
 
-		private XmlParser()
-		{
-			// This class is not intended to create objects from it.
-		}
+        private XmlParser() {
+            // This class is not intended to create objects from it.
+        }
 
-		public static void parse(@jakarta.validation.constraints.NotNull InputStream stream, @jakarta.validation.constraints.NotNull DataBuilder builder)
-				throws ParserConfigurationException, SAXException, IOException
-		{
-			SAXParserFactory factory = SAXParserFactory.newInstance();
-			factory.setValidating(true);
-			SAXParser parser = factory.newSAXParser();
-			XmlDataHandler handler = new XmlDataHandler(builder);
-			parser.parse(stream, handler);
-			validate(handler);
-		}
+        public static void parse(
+                @jakarta.validation.constraints.NotNull InputStream stream,
+                @jakarta.validation.constraints.NotNull DataBuilder builder)
+                throws ParserConfigurationException, SAXException, IOException {
+            SAXParserFactory factory = SAXParserFactory.newInstance();
+            factory.setValidating(true);
+            SAXParser parser = factory.newSAXParser();
+            XmlDataHandler handler = new XmlDataHandler(builder);
+            parser.parse(stream, handler);
+            validate(handler);
+        }
 
-		protected static void validate(@jakarta.validation.constraints.NotNull XmlDataHandler handler)
-		{
-			if (handler.hasError())
-			{
-				throw new IllegalStateException(MSG_NOT_PARSED_AS_EXPECTED);
-			}
-		}
-
-	}
-
+        protected static void validate(@jakarta.validation.constraints.NotNull XmlDataHandler handler) {
+            if (handler.hasError()) {
+                throw new IllegalStateException(MSG_NOT_PARSED_AS_EXPECTED);
+            }
+        }
+    }
 }

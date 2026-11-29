@@ -28,7 +28,7 @@
  * Listeners are invoked <strong>after</strong> the cache is updated. If the listener throws
  * an {@link javax.cache.event.CacheEntryCreatedListener} this will propagate back to the caller but it does not affect the cache update
  * as it already completed before the listener was called.
- * 
+ *
  * @author Greg Luck
  * @author Yannis Cosmadopoulos
  * @since 1.0

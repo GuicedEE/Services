@@ -34,10 +34,10 @@ import java.io.Serializable;
  */
 public interface Factory<T> extends Serializable {
 
-  /**
-   * Constructs and returns a fully configured instance of T.
-   *
-   * @return an instance of T.
-   */
-  T create();
+    /**
+     * Constructs and returns a fully configured instance of T.
+     *
+     * @return an instance of T.
+     */
+    T create();
 }

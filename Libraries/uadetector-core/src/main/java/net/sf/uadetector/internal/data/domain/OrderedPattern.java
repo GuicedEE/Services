@@ -15,28 +15,22 @@
  ******************************************************************************/
 package net.sf.uadetector.internal.data.domain;
 
-
 import java.util.regex.Pattern;
 
+public interface OrderedPattern<T extends OrderedPattern<?>> extends Comparable<T> {
 
-public interface OrderedPattern<T extends OrderedPattern<?>>
-		extends Comparable<T>
-{
+    /**
+     * Gets a compiled representation of a regular expression.
+     *
+     * @return compiled representation of a regular expression
+     */
+    @jakarta.validation.constraints.NotNull
+    Pattern getPattern();
 
-	/**
-	 * Gets a compiled representation of a regular expression.
-	 *
-	 * @return compiled representation of a regular expression
-	 */
-	@jakarta.validation.constraints.NotNull
-	Pattern getPattern();
-
-	/**
-	 * Gets the position of a browser pattern in a set of patterns.
-	 *
-	 * @return position of a browser pattern
-	 */
-
-	int getPosition();
-
+    /**
+     * Gets the position of a browser pattern in a set of patterns.
+     *
+     * @return position of a browser pattern
+     */
+    int getPosition();
 }

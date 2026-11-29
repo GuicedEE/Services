@@ -15,7 +15,6 @@
  ******************************************************************************/
 package net.sf.uadetector;
 
-
 /**
  * Defines an user agent.<br>
  * <br>
@@ -28,95 +27,93 @@ package net.sf.uadetector;
  *
  * @author André Rouél
  */
-public interface ReadableUserAgent
-{
+public interface ReadableUserAgent {
 
-	/**
-	 * Gets the detected device category.
-	 *
-	 * @return detected device category
-	 */
-	@jakarta.validation.constraints.NotNull
-	ReadableDeviceCategory getDeviceCategory();
+    /**
+     * Gets the detected device category.
+     *
+     * @return detected device category
+     */
+    @jakarta.validation.constraints.NotNull
+    ReadableDeviceCategory getDeviceCategory();
 
-	/**
-	 * Gets the family of an user agent.
-	 *
-	 * @return family of an user agent
-	 */
-	@jakarta.validation.constraints.NotNull
-	UserAgentFamily getFamily();
+    /**
+     * Gets the family of an user agent.
+     *
+     * @return family of an user agent
+     */
+    @jakarta.validation.constraints.NotNull
+    UserAgentFamily getFamily();
 
-	/**
-	 * Gets the icon name of an user agent.
-	 *
-	 * @return icon name of an user agent
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getIcon();
+    /**
+     * Gets the icon name of an user agent.
+     *
+     * @return icon name of an user agent
+     */
+    @jakarta.validation.constraints.NotNull
+    String getIcon();
 
-	/**
-	 * Gets the name of an user agent.
-	 *
-	 * @return name of an user agent
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getName();
+    /**
+     * Gets the name of an user agent.
+     *
+     * @return name of an user agent
+     */
+    @jakarta.validation.constraints.NotNull
+    String getName();
 
-	/**
-	 * Gets the operating system on which the user agent is running.
-	 *
-	 * @return the running operating system
-	 */
-	@jakarta.validation.constraints.NotNull
-	OperatingSystem getOperatingSystem();
+    /**
+     * Gets the operating system on which the user agent is running.
+     *
+     * @return the running operating system
+     */
+    @jakarta.validation.constraints.NotNull
+    OperatingSystem getOperatingSystem();
 
-	/**
-	 * Returns the manufacturer of an user agent.
-	 *
-	 * @return the manufacturer
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getProducer();
+    /**
+     * Returns the manufacturer of an user agent.
+     *
+     * @return the manufacturer
+     */
+    @jakarta.validation.constraints.NotNull
+    String getProducer();
 
-	/**
-	 * Returns the URL to the main website of the manufacturer of an user agent.
-	 *
-	 * @return URL to the website of the manufacturer
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getProducerUrl();
+    /**
+     * Returns the URL to the main website of the manufacturer of an user agent.
+     *
+     * @return URL to the website of the manufacturer
+     */
+    @jakarta.validation.constraints.NotNull
+    String getProducerUrl();
 
-	/**
-	 * Returns the type of an user agent, for example, mobile browser or email client.
-	 *
-	 * @return the type of an user agent
-	 */
-	@jakarta.validation.constraints.NotNull
-	UserAgentType getType();
+    /**
+     * Returns the type of an user agent, for example, mobile browser or email client.
+     *
+     * @return the type of an user agent
+     */
+    @jakarta.validation.constraints.NotNull
+    UserAgentType getType();
 
-	/**
-	 * Returns the type name of an user agent, for example, mobile browser or email client.
-	 *
-	 * @return the type name of an user agent
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getTypeName();
+    /**
+     * Returns the type name of an user agent, for example, mobile browser or email client.
+     *
+     * @return the type name of an user agent
+     */
+    @jakarta.validation.constraints.NotNull
+    String getTypeName();
 
-	/**
-	 * Returns the URL to the product or information page of an user agent.
-	 *
-	 * @return the URL to the product page
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getUrl();
+    /**
+     * Returns the URL to the product or information page of an user agent.
+     *
+     * @return the URL to the product page
+     */
+    @jakarta.validation.constraints.NotNull
+    String getUrl();
 
-	/**
-	 * Gets the version number of an user agent.
-	 *
-	 * @return version number of an user agent
-	 */
-	@jakarta.validation.constraints.NotNull
-	VersionNumber getVersionNumber();
-
+    /**
+     * Gets the version number of an user agent.
+     *
+     * @return version number of an user agent
+     */
+    @jakarta.validation.constraints.NotNull
+    VersionNumber getVersionNumber();
 }

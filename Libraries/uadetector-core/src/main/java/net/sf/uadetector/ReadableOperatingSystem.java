@@ -15,7 +15,6 @@
  ******************************************************************************/
 package net.sf.uadetector;
 
-
 /**
  * Defines an operating system.<br>
  * <br>
@@ -27,71 +26,69 @@ package net.sf.uadetector;
  *
  * @author André Rouél
  */
-public interface ReadableOperatingSystem
-{
+public interface ReadableOperatingSystem {
 
-	/**
-	 * Gets the family of an operating system.
-	 *
-	 * @return the family of an operating system
-	 */
-	@jakarta.validation.constraints.NotNull
-	OperatingSystemFamily getFamily();
+    /**
+     * Gets the family of an operating system.
+     *
+     * @return the family of an operating system
+     */
+    @jakarta.validation.constraints.NotNull
+    OperatingSystemFamily getFamily();
 
-	/**
-	 * Gets the family name of an operating system.
-	 *
-	 * @return the family of an operating system
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getFamilyName();
+    /**
+     * Gets the family name of an operating system.
+     *
+     * @return the family of an operating system
+     */
+    @jakarta.validation.constraints.NotNull
+    String getFamilyName();
 
-	/**
-	 * Gets the icon name of an operating system.
-	 *
-	 * @return the icon name of an operating system
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getIcon();
+    /**
+     * Gets the icon name of an operating system.
+     *
+     * @return the icon name of an operating system
+     */
+    @jakarta.validation.constraints.NotNull
+    String getIcon();
 
-	/**
-	 * Gets the name of an operating system.
-	 *
-	 * @return the name of an operating system
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getName();
+    /**
+     * Gets the name of an operating system.
+     *
+     * @return the name of an operating system
+     */
+    @jakarta.validation.constraints.NotNull
+    String getName();
 
-	/**
-	 * Returns the manufacturer of an operating system.
-	 *
-	 * @return the manufacturer
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getProducer();
+    /**
+     * Returns the manufacturer of an operating system.
+     *
+     * @return the manufacturer
+     */
+    @jakarta.validation.constraints.NotNull
+    String getProducer();
 
-	/**
-	 * Returns the URL to the main website of the manufacturer of an operating system.
-	 *
-	 * @return the URL to the website of the manufacturer
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getProducerUrl();
+    /**
+     * Returns the URL to the main website of the manufacturer of an operating system.
+     *
+     * @return the URL to the website of the manufacturer
+     */
+    @jakarta.validation.constraints.NotNull
+    String getProducerUrl();
 
-	/**
-	 * Returns the URL to the product or information page of an operating system.
-	 *
-	 * @return the URL to the product page
-	 */
-	@jakarta.validation.constraints.NotNull
-	String getUrl();
+    /**
+     * Returns the URL to the product or information page of an operating system.
+     *
+     * @return the URL to the product page
+     */
+    @jakarta.validation.constraints.NotNull
+    String getUrl();
 
-	/**
-	 * Gets the version number of an operating system.
-	 *
-	 * @return version number an operating system
-	 */
-	@jakarta.validation.constraints.NotNull
-	VersionNumber getVersionNumber();
-
+    /**
+     * Gets the version number of an operating system.
+     *
+     * @return version number an operating system
+     */
+    @jakarta.validation.constraints.NotNull
+    VersionNumber getVersionNumber();
 }

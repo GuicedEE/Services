@@ -22,16 +22,12 @@ import static org.hibernate.internal.util.ReflectHelper.getDefaultConstructor;
 /**
  * Support for instantiating entity values as POJO representations through Guiced.
  */
-public class EntityInstantiatorPojoStandard extends AbstractEntityInstantiatorPojo
-{
+public class EntityInstantiatorPojoStandard extends AbstractEntityInstantiatorPojo {
     private final Constructor<?> constructor;
     private final GuiceEntityProvider entityProvider;
 
     public EntityInstantiatorPojoStandard(
-            EntityPersister persister,
-            PersistentClass persistentClass,
-            JavaType<?> javaType)
-    {
+            EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType) {
         this(persister, persistentClass, javaType, IGuiceContext.instance());
     }
 
@@ -39,49 +35,37 @@ public class EntityInstantiatorPojoStandard extends AbstractEntityInstantiatorPo
             EntityPersister persister,
             PersistentClass persistentClass,
             JavaType<?> javaType,
-            IGuiceContext guiceContext)
-    {
+            IGuiceContext guiceContext) {
         super(persister, persistentClass, javaType);
         entityProvider = new GuiceEntityProvider(guiceContext, getMappedPojoClass());
         constructor = isAbstract() ? null : resolveConstructor(getMappedPojoClass());
     }
 
-    protected static Constructor<?> resolveConstructor(Class<?> mappedPojoClass)
-    {
-        try
-        {
+    protected static Constructor<?> resolveConstructor(Class<?> mappedPojoClass) {
+        try {
             return getDefaultConstructor(mappedPojoClass);
-        }
-        catch (PropertyNotFoundException e)
-        {
+        } catch (PropertyNotFoundException e) {
             CORE_LOGGER.noDefaultConstructor(mappedPojoClass.getName());
             return null;
         }
     }
 
     @Override
-    public boolean canBeInstantiated()
-    {
+    public boolean canBeInstantiated() {
         return constructor != null;
     }
 
     @Override
-    public Object instantiate()
-    {
-        if (isAbstract())
-        {
+    public Object instantiate() {
+        if (isAbstract()) {
             throw new InstantiationException("Cannot instantiate abstract class or interface", getMappedPojoClass());
         }
-        if (constructor == null)
-        {
+        if (constructor == null) {
             throw new InstantiationException("No default constructor for entity", getMappedPojoClass());
         }
-        try
-        {
+        try {
             return applyInterception(entityProvider.get());
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             throw new InstantiationException("Could not instantiate entity", getMappedPojoClass(), e);
         }
     }

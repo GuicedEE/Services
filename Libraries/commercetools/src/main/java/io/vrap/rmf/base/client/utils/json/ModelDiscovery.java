@@ -16,9 +16,10 @@ import org.reflections.Reflections;
 public final class ModelDiscovery {
     /** Set this ModuleOptions value to "false" to request independent scans. */
     public static final String REUSE_OPTION = "guicedee.reuseModelDiscovery";
+
     private static final ThreadLocal<Map<ClassLoader, Map<String, Reflections>>> CURRENT = new ThreadLocal<>();
 
-    private ModelDiscovery() { }
+    private ModelDiscovery() {}
 
     public static <T> T inScope(boolean reuse, Supplier<T> action) {
         // Nested mapper creation gets its own scope; no cache crosses threads,
@@ -37,7 +38,8 @@ public final class ModelDiscovery {
     public static Set<Class<?>> annotatedTypes(String prefix, Class<? extends Annotation> annotation) {
         var scope = CURRENT.get();
         if (scope == null) return new Reflections(prefix).getTypesAnnotatedWith(annotation);
-        var byPrefix = scope.computeIfAbsent(Thread.currentThread().getContextClassLoader(), ignored -> new HashMap<>());
+        var byPrefix =
+                scope.computeIfAbsent(Thread.currentThread().getContextClassLoader(), ignored -> new HashMap<>());
         return byPrefix.computeIfAbsent(prefix, Reflections::new).getTypesAnnotatedWith(annotation);
     }
 }

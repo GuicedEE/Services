@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations.guice;
 
 import org.aopalliance.intercept.MethodInvocation;
@@ -31,40 +30,39 @@ import java.util.function.Supplier;
  * @author Michael Stachel
  * @version $Revision$
  */
-public class CachePutInterceptor extends AbstractCachePutInterceptor<MethodInvocation> implements CacheMethodInterceptor {
-  private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
-    throw new IllegalStateException("Cache context source must be configured");
-  };
+public class CachePutInterceptor extends AbstractCachePutInterceptor<MethodInvocation>
+        implements CacheMethodInterceptor {
+    private Supplier<CacheContextSource<MethodInvocation>> cacheContextSource = () -> {
+        throw new IllegalStateException("Cache context source must be configured");
+    };
 
-  public CachePutInterceptor() {
-  }
+    public CachePutInterceptor() {}
 
-  public CachePutInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
-    this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
-  }
+    public CachePutInterceptor(Supplier<CacheContextSource<MethodInvocation>> cacheContextSource) {
+        this.cacheContextSource = Objects.requireNonNull(cacheContextSource);
+    }
 
-  /**
-   * @param cacheContextSource the CacheContextSource to use
-   */
-  @Inject
-  public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource) {
-    Objects.requireNonNull(cacheContextSource);
-    this.cacheContextSource = () -> cacheContextSource;
-  }
+    /**
+     * @param cacheContextSource the CacheContextSource to use
+     */
+    @Inject
+    public void setCacheContextSource(CacheContextSource<MethodInvocation> cacheContextSource) {
+        Objects.requireNonNull(cacheContextSource);
+        this.cacheContextSource = () -> cacheContextSource;
+    }
 
-  @Override
-  public InterceptorType getInterceptorType() {
-    return InterceptorType.CACHE_PUT;
-  }
+    @Override
+    public InterceptorType getInterceptorType() {
+        return InterceptorType.CACHE_PUT;
+    }
 
-  @Override
-  public Object invoke(MethodInvocation invocation) throws Throwable {
-    return this.cachePut(cacheContextSource.get(), invocation);
-  }
+    @Override
+    public Object invoke(MethodInvocation invocation) throws Throwable {
+        return this.cachePut(cacheContextSource.get(), invocation);
+    }
 
-  @Override
-  protected Object proceed(MethodInvocation invocation) throws Throwable {
-    return invocation.proceed();
-  }
-
+    @Override
+    protected Object proceed(MethodInvocation invocation) throws Throwable {
+        return invocation.proceed();
+    }
 }

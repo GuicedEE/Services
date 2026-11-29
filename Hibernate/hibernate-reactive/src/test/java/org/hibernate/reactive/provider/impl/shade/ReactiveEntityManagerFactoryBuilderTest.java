@@ -23,13 +23,15 @@ class ReactiveEntityManagerFactoryBuilderTest {
         return builder;
     }
 
-    @Test void retainsSpiSelectedBuilderOptionsAndJpaLifecycleConfiguration() throws Exception {
+    @Test
+    void retainsSpiSelectedBuilderOptionsAndJpaLifecycleConfiguration() throws Exception {
         var metadata = mock(MetadataImplementor.class, RETURNS_DEEP_STUBS);
         var selected = mock(SessionFactoryBuilderImplementor.class);
         when(metadata.getSessionFactoryBuilder()).thenReturn(selected);
         var options = mock(SessionFactoryOptions.class);
         when(selected.buildSessionFactoryOptions()).thenReturn(options);
-        var bootstrap = metadata.getTypeConfiguration().getMetadataBuildingContext().getBootstrapContext();
+        var bootstrap =
+                metadata.getTypeConfiguration().getMetadataBuildingContext().getBootstrapContext();
         var builder = builder(metadata);
         try (var factories = mockConstruction(ReactiveSessionFactoryImpl.class, (factory, context) -> {
             assertSame(metadata, context.arguments().get(0));
@@ -47,13 +49,15 @@ class ReactiveEntityManagerFactoryBuilderTest {
         }
     }
 
-    @Test void factoryBuildFailuresRetainThePersistenceExceptionBoundary() throws Exception {
+    @Test
+    void factoryBuildFailuresRetainThePersistenceExceptionBoundary() throws Exception {
         var metadata = mock(MetadataImplementor.class);
         var selected = mock(SessionFactoryBuilderImplementor.class);
         when(metadata.getSessionFactoryBuilder()).thenReturn(selected);
         var failure = new IllegalStateException("configured factory failed");
         when(selected.buildSessionFactoryOptions()).thenThrow(failure);
-        var error = assertThrows(PersistenceException.class, () -> builder(metadata).build());
+        var error =
+                assertThrows(PersistenceException.class, () -> builder(metadata).build());
         assertSame(failure, error.getCause());
     }
 }

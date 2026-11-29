@@ -25,37 +25,35 @@ import java.nio.charset.Charset;
  *
  * @author André Rouél
  */
-public interface DataReader
-{
+public interface DataReader {
 
-	/**
-	 * Reads <em>UAS data</em> from the given {@code URL}.
-	 *
-	 * <p>
-	 * The implementing class must ensure that no error leads to a termination of this operation. In case of an error
-	 * this operation must return {@link Data#EMPTY} and all error information must be stored in a log.
-	 *
-	 * @param url
-	 * 		the URL where the <em>UAS data</em> can be retrieved
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 *
-	 * @return read in <em>UAS data</em> as new {@code Data} instance or {@link Data#EMPTY}
-	 */
-	Data read(URL url, Charset charset);
+    /**
+     * Reads <em>UAS data</em> from the given {@code URL}.
+     *
+     * <p>
+     * The implementing class must ensure that no error leads to a termination of this operation. In case of an error
+     * this operation must return {@link Data#EMPTY} and all error information must be stored in a log.
+     *
+     * @param url
+     * 		the URL where the <em>UAS data</em> can be retrieved
+     * @param charset
+     * 		the character set in which the data should be read
+     *
+     * @return read in <em>UAS data</em> as new {@code Data} instance or {@link Data#EMPTY}
+     */
+    Data read(URL url, Charset charset);
 
-	/**
-	 * Reads <em>UAS data</em> from the given {@code String}.
-	 *
-	 * <p>
-	 * The implementing class must ensure that no error leads to a termination of this operation. In case of an error
-	 * this operation must return {@link Data#EMPTY} and all error information must be stored in a log.
-	 *
-	 * @param data
-	 * 		a string of <em>UAS data</em>
-	 *
-	 * @return read in <em>UAS data</em> as new {@code Data} instance or {@link Data#EMPTY}
-	 */
-	Data read(String data);
-
+    /**
+     * Reads <em>UAS data</em> from the given {@code String}.
+     *
+     * <p>
+     * The implementing class must ensure that no error leads to a termination of this operation. In case of an error
+     * this operation must return {@link Data#EMPTY} and all error information must be stored in a log.
+     *
+     * @param data
+     * 		a string of <em>UAS data</em>
+     *
+     * @return read in <em>UAS data</em> as new {@code Data} instance or {@link Data#EMPTY}
+     */
+    Data read(String data);
 }

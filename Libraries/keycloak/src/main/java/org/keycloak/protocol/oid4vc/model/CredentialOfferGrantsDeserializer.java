@@ -45,4 +45,3 @@ public final class CredentialOfferGrantsDeserializer extends ValueDeserializer<M
         return grants;
     }
 }
-

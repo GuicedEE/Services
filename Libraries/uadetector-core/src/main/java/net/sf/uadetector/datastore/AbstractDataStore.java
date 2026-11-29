@@ -31,180 +31,173 @@ import java.nio.charset.Charset;
  *
  * @author André Rouél
  */
-public abstract class AbstractDataStore
-		implements DataStore
-{
+public abstract class AbstractDataStore implements DataStore {
 
-	/**
-	 * Current the character set in which the <em>UAS data</em> will be read
-	 */
-	private final Charset charset;
-	/**
-	 * Current <em>UAS data</em>
-	 */
-	private final Data data;
-	/**
-	 * The {@code URL} to get <em>UAS data</em>
-	 */
-	private final URL dataUrl;
-	/**
-	 * The data reader to read in <em>UAS data</em>
-	 */
-	private final DataReader reader;
-	/**
-	 * The {@code URL} to get the latest version information of <em>UAS data</em>
-	 */
-	private final URL versionUrl;
+    /**
+     * Current the character set in which the <em>UAS data</em> will be read
+     */
+    private final Charset charset;
+    /**
+     * Current <em>UAS data</em>
+     */
+    private final Data data;
+    /**
+     * The {@code URL} to get <em>UAS data</em>
+     */
+    private final URL dataUrl;
+    /**
+     * The data reader to read in <em>UAS data</em>
+     */
+    private final DataReader reader;
+    /**
+     * The {@code URL} to get the latest version information of <em>UAS data</em>
+     */
+    private final URL versionUrl;
 
-	/**
-	 * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
-	 *
-	 * @param reader
-	 * 		data reader to read the given {@code dataUrl}
-	 * @param dataUrl
-	 * 		URL to <em>UAS data</em>
-	 * @param versionUrl
-	 * 		URL to version information about the given <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 * 		<p>
-	 * 		<p>
-	 * 		if one of the given arguments is {@code null}
-	 * 		<p>
-	 * 		if the given strings are not valid URLs
-	 */
-	protected AbstractDataStore(DataReader reader, String dataUrl, String versionUrl, Charset charset)
-	{
-		this(reader, UrlUtil.build(dataUrl), UrlUtil.build(versionUrl), charset);
-	}
+    /**
+     * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
+     *
+     * @param reader
+     * 		data reader to read the given {@code dataUrl}
+     * @param dataUrl
+     * 		URL to <em>UAS data</em>
+     * @param versionUrl
+     * 		URL to version information about the given <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     * 		<p>
+     * 		<p>
+     * 		if one of the given arguments is {@code null}
+     * 		<p>
+     * 		if the given strings are not valid URLs
+     */
+    protected AbstractDataStore(DataReader reader, String dataUrl, String versionUrl, Charset charset) {
+        this(reader, UrlUtil.build(dataUrl), UrlUtil.build(versionUrl), charset);
+    }
 
-	/**
-	 * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
-	 *
-	 * @param reader
-	 * 		data reader to read the given {@code dataUrl}
-	 * @param dataUrl
-	 * 		URL to <em>UAS data</em>
-	 * @param versionUrl
-	 * 		URL to version information about the given <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 * 		<p>
-	 * 		<p>
-	 * 		if the given argument is {@code null}
-	 *
-	 * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
-	 * 		if the created instance of {@link Data} is empty
-	 */
-	protected AbstractDataStore(DataReader reader, URL dataUrl, URL versionUrl, Charset charset)
-	{
-		this(checkData(readData(reader, dataUrl, charset)), reader, dataUrl, versionUrl, charset);
-	}
+    /**
+     * Constructs an {@code AbstractDataStore} by reading the given {@code dataUrl} as <em>UAS data</em>.
+     *
+     * @param reader
+     * 		data reader to read the given {@code dataUrl}
+     * @param dataUrl
+     * 		URL to <em>UAS data</em>
+     * @param versionUrl
+     * 		URL to version information about the given <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     * 		<p>
+     * 		<p>
+     * 		if the given argument is {@code null}
+     *
+     * @throws net.sf.uadetector.exception.IllegalStateOfArgumentException
+     * 		if the created instance of {@link Data} is empty
+     */
+    protected AbstractDataStore(DataReader reader, URL dataUrl, URL versionUrl, Charset charset) {
+        this(checkData(readData(reader, dataUrl, charset)), reader, dataUrl, versionUrl, charset);
+    }
 
-	/**
-	 * Constructs an new instance of {@link AbstractDataStore}.
-	 *
-	 * @param data
-	 * 		first <em>UAS data</em> which will be available in the store
-	 * @param reader
-	 * 		data reader to read the given {@code dataUrl}
-	 * @param dataUrl
-	 * 		URL to <em>UAS data</em>
-	 * @param versionUrl
-	 * 		URL to version information about the given <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 * 		<p>
-	 * 		<p>
-	 * 		if one of the given arguments is {@code null}
-	 */
-	protected AbstractDataStore(@jakarta.validation.constraints.NotNull Data data, @jakarta.validation.constraints.NotNull DataReader reader, @jakarta.validation.constraints.NotNull URL dataUrl,
-	                            @jakarta.validation.constraints.NotNull URL versionUrl, @jakarta.validation.constraints.NotNull Charset charset)
-	{
-		Check.notNull(data, "data");
-		Check.notNull(reader, "reader");
-		Check.notNull(charset, "charset");
-		Check.notNull(dataUrl, "dataUrl");
-		Check.notNull(versionUrl, "versionUrl");
+    /**
+     * Constructs an new instance of {@link AbstractDataStore}.
+     *
+     * @param data
+     * 		first <em>UAS data</em> which will be available in the store
+     * @param reader
+     * 		data reader to read the given {@code dataUrl}
+     * @param dataUrl
+     * 		URL to <em>UAS data</em>
+     * @param versionUrl
+     * 		URL to version information about the given <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     * 		<p>
+     * 		<p>
+     * 		if one of the given arguments is {@code null}
+     */
+    protected AbstractDataStore(
+            @jakarta.validation.constraints.NotNull Data data,
+            @jakarta.validation.constraints.NotNull DataReader reader,
+            @jakarta.validation.constraints.NotNull URL dataUrl,
+            @jakarta.validation.constraints.NotNull URL versionUrl,
+            @jakarta.validation.constraints.NotNull Charset charset) {
+        Check.notNull(data, "data");
+        Check.notNull(reader, "reader");
+        Check.notNull(charset, "charset");
+        Check.notNull(dataUrl, "dataUrl");
+        Check.notNull(versionUrl, "versionUrl");
 
-		this.data = checkData(data);
-		this.reader = reader;
-		this.dataUrl = dataUrl;
-		this.versionUrl = versionUrl;
-		this.charset = charset;
-	}
+        this.data = checkData(data);
+        this.reader = reader;
+        this.dataUrl = dataUrl;
+        this.versionUrl = versionUrl;
+        this.charset = charset;
+    }
 
-	/**
-	 * Runtime check that the passed instance of {@link Data} is not empty (respectively {@link Data#EMPTY}).
-	 *
-	 * @param data
-	 * 		instance of {@code Data}
-	 *
-	 * @throws IllegalStateException
-	 * 		if the passed instance is empty
-	 */
-	private static Data checkData(Data data)
-	{
-		if (Data.EMPTY.equals(data))
-		{
-			throw new IllegalStateException("Argument 'data' must not be empty.");
-		}
-		return data;
-	}
+    /**
+     * Runtime check that the passed instance of {@link Data} is not empty (respectively {@link Data#EMPTY}).
+     *
+     * @param data
+     * 		instance of {@code Data}
+     *
+     * @throws IllegalStateException
+     * 		if the passed instance is empty
+     */
+    private static Data checkData(Data data) {
+        if (Data.EMPTY.equals(data)) {
+            throw new IllegalStateException("Argument 'data' must not be empty.");
+        }
+        return data;
+    }
 
-	/**
-	 * This method reads the given {@link URL} by using an {@link DataReader}. The new created instance of {@link Data}
-	 * will be returned.
-	 *
-	 * @param reader
-	 * 		data reader to read the given {@code dataUrl}
-	 * @param url
-	 * 		URL to <em>UAS data</em>
-	 * @param charset
-	 * 		the character set in which the data should be read
-	 *
-	 * @return an instance of {@code Data} or {@link Data#EMPTY} if an error occurred, but never {@code null}
-	 * 		<p>
-	 * 		<p>
-	 * 		if the given argument is {@code null}
-	 */
-	protected static final Data readData(@jakarta.validation.constraints.NotNull DataReader reader, @jakarta.validation.constraints.NotNull URL url, @jakarta.validation.constraints.NotNull Charset charset)
-	{
-		Check.notNull(reader, "reader");
-		Check.notNull(url, "url");
-		Check.notNull(charset, "charset");
+    /**
+     * This method reads the given {@link URL} by using an {@link DataReader}. The new created instance of {@link Data}
+     * will be returned.
+     *
+     * @param reader
+     * 		data reader to read the given {@code dataUrl}
+     * @param url
+     * 		URL to <em>UAS data</em>
+     * @param charset
+     * 		the character set in which the data should be read
+     *
+     * @return an instance of {@code Data} or {@link Data#EMPTY} if an error occurred, but never {@code null}
+     * 		<p>
+     * 		<p>
+     * 		if the given argument is {@code null}
+     */
+    protected static final Data readData(
+            @jakarta.validation.constraints.NotNull DataReader reader,
+            @jakarta.validation.constraints.NotNull URL url,
+            @jakarta.validation.constraints.NotNull Charset charset) {
+        Check.notNull(reader, "reader");
+        Check.notNull(url, "url");
+        Check.notNull(charset, "charset");
 
-		return reader.read(url, charset);
-	}
+        return reader.read(url, charset);
+    }
 
-	@Override
-	public Charset getCharset()
-	{
-		return charset;
-	}
+    @Override
+    public Charset getCharset() {
+        return charset;
+    }
 
-	@Override
-	public Data getData()
-	{
-		return data;
-	}
+    @Override
+    public Data getData() {
+        return data;
+    }
 
-	@Override
-	public DataReader getDataReader()
-	{
-		return reader;
-	}
+    @Override
+    public DataReader getDataReader() {
+        return reader;
+    }
 
-	@Override
-	public URL getDataUrl()
-	{
-		return dataUrl;
-	}
+    @Override
+    public URL getDataUrl() {
+        return dataUrl;
+    }
 
-	@Override
-	public URL getVersionUrl()
-	{
-		return versionUrl;
-	}
-
+    @Override
+    public URL getVersionUrl() {
+        return versionUrl;
+    }
 }

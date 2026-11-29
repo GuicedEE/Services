@@ -1,3 +1,3 @@
 module jandex {
-	exports org.jboss.jandex;
+    exports org.jboss.jandex;
 }

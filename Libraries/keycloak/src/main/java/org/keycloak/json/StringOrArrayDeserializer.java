@@ -42,9 +42,7 @@ public class StringOrArrayDeserializer extends ValueDeserializer<Object> {
             }
             return a.toArray(new String[0]);
         } else {
-            return new String[] { jsonNode.stringValue(null) };
+            return new String[] {jsonNode.stringValue(null)};
         }
     }
-
 }
-

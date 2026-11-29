@@ -4,11 +4,11 @@ open module firebase.admin {
     exports com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.netty.util.internal.logging;
 
     uses com.google.firebase.internal.shaded.io.opentelemetry.context.ContextStorageProvider;
-
     uses com.google.cloud.grpc.GrpcTransportOptions$ExecutorFactory;
     uses com.google.cloud.firestore.FirestoreFactory;
     uses com.google.cloud.firestore.FirestoreRpcFactory;
     uses com.google.firebase.internal.shaded.org.slf4j.spi.SLF4JServiceProvider;
+
     requires java.logging;
     requires java.net.http;
     requires java.management;
@@ -17,6 +17,7 @@ open module firebase.admin {
     requires java.xml;
     requires java.security.jgss;
     requires jdk.unsupported;
+
     exports android.annotation;
     exports com.ctc.wstx.api;
     exports com.ctc.wstx.cfg;
@@ -233,36 +234,113 @@ open module firebase.admin {
     exports dev.cel.runtime;
     exports dev.cel.runtime.planner;
     exports dev.cel.runtime.standard;
-    uses com.ctc.wstx.shaded.msv.relaxng_datatype.DatatypeLibraryFactory;
-    provides com.ctc.wstx.shaded.msv.relaxng_datatype.DatatypeLibraryFactory with com.ctc.wstx.shaded.msv_core.datatype.xsd.ngimpl.DataTypeLibraryImpl;
+
     uses com.google.firebase.internal.shaded.com.fasterxml.jackson.core.JsonFactory;
-    provides com.google.firebase.internal.shaded.com.fasterxml.jackson.core.JsonFactory with com.google.firebase.internal.shaded.com.fasterxml.jackson.core.JsonFactory, com.google.firebase.internal.shaded.com.fasterxml.jackson.dataformat.xml.XmlFactory;
+
+    provides com.google.firebase.internal.shaded.com.fasterxml.jackson.core.JsonFactory with
+            com.google.firebase.internal.shaded.com.fasterxml.jackson.core.JsonFactory,
+            com.google.firebase.internal.shaded.com.fasterxml.jackson.dataformat.xml.XmlFactory;
+
     uses com.google.firebase.internal.shaded.com.fasterxml.jackson.core.ObjectCodec;
-    provides com.google.firebase.internal.shaded.com.fasterxml.jackson.core.ObjectCodec with com.google.firebase.internal.shaded.com.fasterxml.jackson.databind.ObjectMapper, com.google.firebase.internal.shaded.com.fasterxml.jackson.dataformat.xml.XmlMapper;
+
+    provides com.google.firebase.internal.shaded.com.fasterxml.jackson.core.ObjectCodec with
+            com.google.firebase.internal.shaded.com.fasterxml.jackson.databind.ObjectMapper,
+            com.google.firebase.internal.shaded.com.fasterxml.jackson.dataformat.xml.XmlMapper;
+
     uses com.google.firebase.internal.shaded.com.fasterxml.jackson.databind.Module;
-    provides com.google.firebase.internal.shaded.com.fasterxml.jackson.databind.Module with com.google.firebase.internal.shaded.com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+    provides com.google.firebase.internal.shaded.com.fasterxml.jackson.databind.Module with
+            com.google.firebase.internal.shaded.com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
     uses com.google.firebase.internal.shaded.io.grpc.LoadBalancerProvider;
-    provides com.google.firebase.internal.shaded.io.grpc.LoadBalancerProvider with com.google.firebase.internal.shaded.io.grpc.grpclb.GrpclbLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.internal.PickFirstLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.protobuf.services.internal.HealthCheckingRoundRobinLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.rls.RlsLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.util.OutlierDetectionLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.util.RandomSubsettingLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.util.SecretRoundRobinLoadBalancerProvider$Provider, com.google.firebase.internal.shaded.io.grpc.xds.CdsLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.ClusterImplLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.ClusterManagerLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.LeastRequestLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.PriorityLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.RingHashLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.WeightedRoundRobinLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.WeightedTargetLoadBalancerProvider, com.google.firebase.internal.shaded.io.grpc.xds.WrrLocalityLoadBalancerProvider;
+
+    provides com.google.firebase.internal.shaded.io.grpc.LoadBalancerProvider with
+            com.google.firebase.internal.shaded.io.grpc.grpclb.GrpclbLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.internal.PickFirstLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.protobuf.services.internal
+                    .HealthCheckingRoundRobinLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.rls.RlsLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.util.OutlierDetectionLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.util.RandomSubsettingLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.util.SecretRoundRobinLoadBalancerProvider$Provider,
+            com.google.firebase.internal.shaded.io.grpc.xds.CdsLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.ClusterImplLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.ClusterManagerLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.LeastRequestLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.PriorityLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.RingHashLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.WeightedRoundRobinLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.WeightedTargetLoadBalancerProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.WrrLocalityLoadBalancerProvider;
+
     uses com.google.firebase.internal.shaded.io.grpc.ManagedChannelProvider;
-    provides com.google.firebase.internal.shaded.io.grpc.ManagedChannelProvider with com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.NettyChannelProvider, com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.UdsNettyChannelProvider;
+
+    provides com.google.firebase.internal.shaded.io.grpc.ManagedChannelProvider with
+            com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.NettyChannelProvider,
+            com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.UdsNettyChannelProvider;
+
     uses com.google.firebase.internal.shaded.io.grpc.NameResolverProvider;
-    provides com.google.firebase.internal.shaded.io.grpc.NameResolverProvider with com.google.firebase.internal.shaded.io.grpc.googleapis.GoogleCloudToProdExperimentalNameResolverProvider, com.google.firebase.internal.shaded.io.grpc.googleapis.GoogleCloudToProdNameResolverProvider, com.google.firebase.internal.shaded.io.grpc.grpclb.SecretGrpclbNameResolverProvider$Provider, com.google.firebase.internal.shaded.io.grpc.internal.DnsNameResolverProvider, com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.UdsNameResolverProvider, com.google.firebase.internal.shaded.io.grpc.xds.XdsNameResolverProvider;
+
+    provides com.google.firebase.internal.shaded.io.grpc.NameResolverProvider with
+            com.google.firebase.internal.shaded.io.grpc.googleapis.GoogleCloudToProdExperimentalNameResolverProvider,
+            com.google.firebase.internal.shaded.io.grpc.googleapis.GoogleCloudToProdNameResolverProvider,
+            com.google.firebase.internal.shaded.io.grpc.grpclb.SecretGrpclbNameResolverProvider$Provider,
+            com.google.firebase.internal.shaded.io.grpc.internal.DnsNameResolverProvider,
+            com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.UdsNameResolverProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.XdsNameResolverProvider;
+
     uses com.google.firebase.internal.shaded.io.grpc.ServerProvider;
-    provides com.google.firebase.internal.shaded.io.grpc.ServerProvider with com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.NettyServerProvider;
+
+    provides com.google.firebase.internal.shaded.io.grpc.ServerProvider with
+            com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.grpc.netty.NettyServerProvider;
+
     uses com.google.firebase.internal.shaded.io.grpc.xds.XdsCredentialsProvider;
-    provides com.google.firebase.internal.shaded.io.grpc.xds.XdsCredentialsProvider with com.google.firebase.internal.shaded.io.grpc.xds.internal.GoogleDefaultXdsCredentialsProvider, com.google.firebase.internal.shaded.io.grpc.xds.internal.InsecureXdsCredentialsProvider, com.google.firebase.internal.shaded.io.grpc.xds.internal.TlsXdsCredentialsProvider;
+
+    provides com.google.firebase.internal.shaded.io.grpc.xds.XdsCredentialsProvider with
+            com.google.firebase.internal.shaded.io.grpc.xds.internal.GoogleDefaultXdsCredentialsProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.internal.InsecureXdsCredentialsProvider,
+            com.google.firebase.internal.shaded.io.grpc.xds.internal.TlsXdsCredentialsProvider;
+
     uses com.google.firebase.internal.shaded.io.opentelemetry.sdk.autoconfigure.spi.ResourceProvider;
-    provides com.google.firebase.internal.shaded.io.opentelemetry.sdk.autoconfigure.spi.ResourceProvider with com.google.firebase.internal.shaded.io.opentelemetry.contrib.gcp.resource.GCPResourceProvider;
+
+    provides com.google.firebase.internal.shaded.io.opentelemetry.sdk.autoconfigure.spi.ResourceProvider with
+            com.google.firebase.internal.shaded.io.opentelemetry.contrib.gcp.resource.GCPResourceProvider;
+
     uses com.google.firebase.internal.shaded.org.codehaus.stax2.validation.XMLValidationSchemaFactory;
-    provides com.google.firebase.internal.shaded.org.codehaus.stax2.validation.XMLValidationSchemaFactory with com.ctc.wstx.dtd.DTDSchemaFactory;
+
+    provides com.google.firebase.internal.shaded.org.codehaus.stax2.validation.XMLValidationSchemaFactory with
+            com.ctc.wstx.dtd.DTDSchemaFactory;
+
     uses com.google.firebase.internal.shaded.org.threeten.bp.zone.ZoneRulesProvider;
-    provides com.google.firebase.internal.shaded.org.threeten.bp.zone.ZoneRulesProvider with com.google.firebase.internal.shaded.org.threeten.bp.zone.TzdbZoneRulesProvider;
+
+    provides com.google.firebase.internal.shaded.org.threeten.bp.zone.ZoneRulesProvider with
+            com.google.firebase.internal.shaded.org.threeten.bp.zone.TzdbZoneRulesProvider;
+
     uses java.time.chrono.Chronology;
-    provides java.time.chrono.Chronology with com.google.firebase.internal.shaded.org.threeten.extra.chrono.BritishCutoverChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.CopticChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.DiscordianChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.EthiopicChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.InternationalFixedChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.JulianChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.PaxChronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.Symmetry010Chronology, com.google.firebase.internal.shaded.org.threeten.extra.chrono.Symmetry454Chronology;
+
+    provides java.time.chrono.Chronology with
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.BritishCutoverChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.CopticChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.DiscordianChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.EthiopicChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.InternationalFixedChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.JulianChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.PaxChronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.Symmetry010Chronology,
+            com.google.firebase.internal.shaded.org.threeten.extra.chrono.Symmetry454Chronology;
+
     uses javax.xml.stream.XMLEventFactory;
-    provides javax.xml.stream.XMLEventFactory with com.ctc.wstx.stax.WstxEventFactory;
+
+    provides javax.xml.stream.XMLEventFactory with
+            com.ctc.wstx.stax.WstxEventFactory;
+
     uses javax.xml.stream.XMLInputFactory;
-    provides javax.xml.stream.XMLInputFactory with com.ctc.wstx.stax.WstxInputFactory;
+
+    provides javax.xml.stream.XMLInputFactory with
+            com.ctc.wstx.stax.WstxInputFactory;
+
     uses javax.xml.stream.XMLOutputFactory;
-    provides javax.xml.stream.XMLOutputFactory with com.ctc.wstx.stax.WstxOutputFactory;
+
+    provides javax.xml.stream.XMLOutputFactory with
+            com.ctc.wstx.stax.WstxOutputFactory;
 }

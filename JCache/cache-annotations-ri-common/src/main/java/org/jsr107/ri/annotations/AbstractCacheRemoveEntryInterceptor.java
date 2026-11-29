@@ -16,14 +16,12 @@
  */
 package org.jsr107.ri.annotations;
 
-
 import javax.cache.Cache;
 import javax.cache.annotation.CacheKeyGenerator;
 import javax.cache.annotation.CacheRemove;
 import javax.cache.annotation.CacheResolver;
 import javax.cache.annotation.GeneratedCacheKey;
 import java.lang.annotation.Annotation;
-
 
 /**
  * Interceptor for {@link javax.cache.annotation.CacheRemove}
@@ -33,75 +31,78 @@ import java.lang.annotation.Annotation;
  * @author Eric Dalquist
  * @since 1.0
  */
-public abstract class AbstractCacheRemoveEntryInterceptor<I> extends AbstractKeyedCacheInterceptor<I, CacheRemoveEntryMethodDetails> {
+public abstract class AbstractCacheRemoveEntryInterceptor<I>
+        extends AbstractKeyedCacheInterceptor<I, CacheRemoveEntryMethodDetails> {
 
-  /**
-   * Handles the {@link Cache#remove(Object)} as specified for the {@link javax.cache.annotation.CacheRemove} annotation
-   *
-   * @param cacheContextSource The intercepted invocation
-   * @param invocation         The intercepted invocation
-   * @return The result from {@link #proceed(Object)}
-   * @throws Throwable if {@link #proceed(Object)} threw
-   */
-  public final Object cacheRemoveEntry(CacheContextSource<I> cacheContextSource, I invocation) throws Throwable {
-    final InternalCacheKeyInvocationContext<? extends Annotation> cacheKeyInvocationContext =
-        cacheContextSource.getCacheKeyInvocationContext(invocation);
-    final CacheRemoveEntryMethodDetails methodDetails =
-        this.getStaticCacheKeyInvocationContext(cacheKeyInvocationContext, InterceptorType.CACHE_REMOVE_ENTRY);
+    /**
+     * Handles the {@link Cache#remove(Object)} as specified for the {@link javax.cache.annotation.CacheRemove} annotation
+     *
+     * @param cacheContextSource The intercepted invocation
+     * @param invocation         The intercepted invocation
+     * @return The result from {@link #proceed(Object)}
+     * @throws Throwable if {@link #proceed(Object)} threw
+     */
+    public final Object cacheRemoveEntry(CacheContextSource<I> cacheContextSource, I invocation) throws Throwable {
+        final InternalCacheKeyInvocationContext<? extends Annotation> cacheKeyInvocationContext =
+                cacheContextSource.getCacheKeyInvocationContext(invocation);
+        final CacheRemoveEntryMethodDetails methodDetails =
+                this.getStaticCacheKeyInvocationContext(cacheKeyInvocationContext, InterceptorType.CACHE_REMOVE_ENTRY);
 
-    final CacheRemove cacheRemoveAnnotation = methodDetails.getCacheAnnotation();
-    final boolean afterInvocation = cacheRemoveAnnotation.afterInvocation();
+        final CacheRemove cacheRemoveAnnotation = methodDetails.getCacheAnnotation();
+        final boolean afterInvocation = cacheRemoveAnnotation.afterInvocation();
 
-    //If pre-invocation - remove entry
-    if (!afterInvocation) {
-      cacheRemove(cacheKeyInvocationContext, methodDetails);
-    }
-
-    final Object result;
-    try {
-      //Call the annotated method
-      result = this.proceed(invocation);
-    } catch (Throwable t) {
-      if (afterInvocation) {
-        //If after invocation is true and if the throwable passes the include/exclude filters and then call remove
-        final Class<? extends Throwable>[] evictFor = cacheRemoveAnnotation.evictFor();
-        final Class<? extends Throwable>[] noEvictFor = cacheRemoveAnnotation.noEvictFor();
-
-        //Check for empty/null here since isIncluded returns true for those cases
-        final boolean cache = ClassFilter.isIncluded(t, evictFor, noEvictFor, false);
-
-        //Exception is included
-        if (cache) {
-          cacheRemove(cacheKeyInvocationContext, methodDetails);
+        // If pre-invocation - remove entry
+        if (!afterInvocation) {
+            cacheRemove(cacheKeyInvocationContext, methodDetails);
         }
-      }
 
-      throw t;
+        final Object result;
+        try {
+            // Call the annotated method
+            result = this.proceed(invocation);
+        } catch (Throwable t) {
+            if (afterInvocation) {
+                // If after invocation is true and if the throwable passes the include/exclude filters and then call
+                // remove
+                final Class<? extends Throwable>[] evictFor = cacheRemoveAnnotation.evictFor();
+                final Class<? extends Throwable>[] noEvictFor = cacheRemoveAnnotation.noEvictFor();
+
+                // Check for empty/null here since isIncluded returns true for those cases
+                final boolean cache = ClassFilter.isIncluded(t, evictFor, noEvictFor, false);
+
+                // Exception is included
+                if (cache) {
+                    cacheRemove(cacheKeyInvocationContext, methodDetails);
+                }
+            }
+
+            throw t;
+        }
+
+        // If post-invocation - remove entry
+        if (afterInvocation) {
+            cacheRemove(cacheKeyInvocationContext, methodDetails);
+        }
+
+        return result;
     }
 
-    //If post-invocation - remove entry
-    if (afterInvocation) {
-      cacheRemove(cacheKeyInvocationContext, methodDetails);
+    /**
+     * Remove entry from cache
+     *
+     * @param cacheKeyInvocationContext The invocation context
+     * @param methodDetails             The details about the cached method
+     */
+    private void cacheRemove(
+            final InternalCacheKeyInvocationContext<? extends Annotation> cacheKeyInvocationContext,
+            final CacheRemoveEntryMethodDetails methodDetails) {
+
+        final CacheResolver cacheResolver = methodDetails.getCacheResolver();
+        final Cache<Object, Object> cache = cacheResolver.resolveCache(cacheKeyInvocationContext);
+
+        final CacheKeyGenerator cacheKeyGenerator = methodDetails.getCacheKeyGenerator();
+        final GeneratedCacheKey cacheKey = cacheKeyGenerator.generateCacheKey(cacheKeyInvocationContext);
+
+        cache.remove(cacheKey);
     }
-
-    return result;
-  }
-
-  /**
-   * Remove entry from cache
-   *
-   * @param cacheKeyInvocationContext The invocation context
-   * @param methodDetails             The details about the cached method
-   */
-  private void cacheRemove(final InternalCacheKeyInvocationContext<? extends Annotation> cacheKeyInvocationContext,
-                           final CacheRemoveEntryMethodDetails methodDetails) {
-
-    final CacheResolver cacheResolver = methodDetails.getCacheResolver();
-    final Cache<Object, Object> cache = cacheResolver.resolveCache(cacheKeyInvocationContext);
-
-    final CacheKeyGenerator cacheKeyGenerator = methodDetails.getCacheKeyGenerator();
-    final GeneratedCacheKey cacheKey = cacheKeyGenerator.generateCacheKey(cacheKeyInvocationContext);
-
-    cache.remove(cacheKey);
-  }
 }

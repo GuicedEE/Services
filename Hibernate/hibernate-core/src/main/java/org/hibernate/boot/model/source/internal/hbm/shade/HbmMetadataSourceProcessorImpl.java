@@ -18,7 +18,6 @@ import org.hibernate.boot.model.process.spi.ManagedResources;
 import org.hibernate.boot.model.source.spi.MetadataSourceProcessor;
 import org.hibernate.boot.spi.MetadataBuildingContext;
 
-
 import static org.hibernate.boot.BootLogging.BOOT_LOGGER;
 
 /**
@@ -28,143 +27,140 @@ import static org.hibernate.boot.BootLogging.BOOT_LOGGER;
  */
 public class HbmMetadataSourceProcessorImpl implements MetadataSourceProcessor {
 
-	private final Collection<MappingDocument> mappingDocuments;
+    private final Collection<MappingDocument> mappingDocuments;
 
-	private final ModelBinder modelBinder;
+    private final ModelBinder modelBinder;
 
-	private final List<EntityHierarchySourceImpl> entityHierarchies;
+    private final List<EntityHierarchySourceImpl> entityHierarchies;
 
-	public HbmMetadataSourceProcessorImpl(
-			ManagedResources managedResources,
-			MetadataBuildingContext rootBuildingContext) {
-		this( managedResources.getXmlMappingBindings(), rootBuildingContext );
-	}
+    public HbmMetadataSourceProcessorImpl(
+            ManagedResources managedResources, MetadataBuildingContext rootBuildingContext) {
+        this(managedResources.getXmlMappingBindings(), rootBuildingContext);
+    }
 
-	public HbmMetadataSourceProcessorImpl(
-			Collection<Binding<? extends JaxbBindableMappingDescriptor>> xmlBindings,
-			MetadataBuildingContext rootBuildingContext) {
-		// Annotation-only units have no legacy mapping work. Preserve the upstream
-		// path for every nonempty binding collection, including orm.xml and hbm.xml.
-		if (xmlBindings.isEmpty()) {
-			mappingDocuments = List.of();
-			entityHierarchies = List.of();
-			modelBinder = null;
-			return;
-		}
-		final var hierarchyBuilder = new EntityHierarchyBuilder();
+    public HbmMetadataSourceProcessorImpl(
+            Collection<Binding<? extends JaxbBindableMappingDescriptor>> xmlBindings,
+            MetadataBuildingContext rootBuildingContext) {
+        // Annotation-only units have no legacy mapping work. Preserve the upstream
+        // path for every nonempty binding collection, including orm.xml and hbm.xml.
+        if (xmlBindings.isEmpty()) {
+            mappingDocuments = List.of();
+            entityHierarchies = List.of();
+            modelBinder = null;
+            return;
+        }
+        final var hierarchyBuilder = new EntityHierarchyBuilder();
 
-		mappingDocuments = new ArrayList<>();
+        mappingDocuments = new ArrayList<>();
 
-		for ( var xmlBinding : xmlBindings ) {
-			if ( xmlBinding.getRoot() instanceof JaxbHbmHibernateMapping hibernateMapping ) {
-				final var mappingDocument = new MappingDocument(
-						"orm",
-						hibernateMapping,
-						xmlBinding.getOrigin(),
-						rootBuildingContext
-				);
-				mappingDocuments.add( mappingDocument );
-				hierarchyBuilder.indexMappingDocument( mappingDocument );
-			}
-		}
+        for (var xmlBinding : xmlBindings) {
+            if (xmlBinding.getRoot() instanceof JaxbHbmHibernateMapping hibernateMapping) {
+                final var mappingDocument =
+                        new MappingDocument("orm", hibernateMapping, xmlBinding.getOrigin(), rootBuildingContext);
+                mappingDocuments.add(mappingDocument);
+                hierarchyBuilder.indexMappingDocument(mappingDocument);
+            }
+        }
 
-		entityHierarchies = hierarchyBuilder.buildHierarchies();
-		modelBinder = ModelBinder.prepare( rootBuildingContext );
-	}
+        entityHierarchies = hierarchyBuilder.buildHierarchies();
+        modelBinder = ModelBinder.prepare(rootBuildingContext);
+    }
 
-	@Override
-	public void prepare() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.prepare();
-		}
-	}
+    @Override
+    public void prepare() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.prepare();
+        }
+    }
 
-	@Override
-	public void processTypeDefinitions() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processTypeDefinitions();
-		}
-	}
+    @Override
+    public void processTypeDefinitions() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processTypeDefinitions();
+        }
+    }
 
-	@Override
-	public void processQueryRenames() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processQueryRenames();
-		}
-	}
+    @Override
+    public void processQueryRenames() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processQueryRenames();
+        }
+    }
 
-	@Override
-	public void processNamedQueries() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processNamedQueries();
-		}
-	}
+    @Override
+    public void processNamedQueries() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processNamedQueries();
+        }
+    }
 
-	@Override
-	public void processAuxiliaryDatabaseObjectDefinitions() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processAuxiliaryDatabaseObjectDefinitions();
-		}
-	}
+    @Override
+    public void processAuxiliaryDatabaseObjectDefinitions() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processAuxiliaryDatabaseObjectDefinitions();
+        }
+    }
 
-	@Override
-	public void processFilterDefinitions() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processFilterDefinitions();
-		}
-	}
+    @Override
+    public void processFilterDefinitions() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processFilterDefinitions();
+        }
+    }
 
-	@Override
-	public void processFetchProfiles() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processFetchProfiles();
-		}
-	}
+    @Override
+    public void processFetchProfiles() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processFetchProfiles();
+        }
+    }
 
-	@Override
-	public void processIdentifierGenerators() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processIdentifierGenerators();
-		}
-	}
+    @Override
+    public void processIdentifierGenerators() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processIdentifierGenerators();
+        }
+    }
 
-	@Override
-	public void prepareForEntityHierarchyProcessing() {
-	}
+    @Override
+    public void prepareForEntityHierarchyProcessing() {}
 
-	@Override
-	public void processEntityHierarchies(Set<String> processedEntityNames) {
-		hierarchy_loop : for ( var entityHierarchy : entityHierarchies ) {
-			for ( String entityName : entityHierarchy.getContainedEntityNames() ) {
-				if ( processedEntityNames.contains( entityName ) ) {
-					if ( BOOT_LOGGER.isDebugEnabled() ) {
-						BOOT_LOGGER.skippingHbmProcessingOfEntityHierarchy(
-								entityHierarchy.getRoot().getEntityNamingSource().getEntityName(),
-								entityName
-						);
-					}
-					continue hierarchy_loop;
-				}
-			}
-			modelBinder.bindEntityHierarchy( entityHierarchy );
-			processedEntityNames.addAll( entityHierarchy.getContainedEntityNames() );
-		}
-	}
+    @Override
+    public void processEntityHierarchies(Set<String> processedEntityNames) {
+        hierarchy_loop:
+        for (var entityHierarchy : entityHierarchies) {
+            for (String entityName : entityHierarchy.getContainedEntityNames()) {
+                if (processedEntityNames.contains(entityName)) {
+                    if (BOOT_LOGGER.isDebugEnabled()) {
+                        BOOT_LOGGER.skippingHbmProcessingOfEntityHierarchy(
+                                entityHierarchy
+                                        .getRoot()
+                                        .getEntityNamingSource()
+                                        .getEntityName(),
+                                entityName);
+                    }
+                    continue hierarchy_loop;
+                }
+            }
+            modelBinder.bindEntityHierarchy(entityHierarchy);
+            processedEntityNames.addAll(entityHierarchy.getContainedEntityNames());
+        }
+    }
 
-	@Override
-	public void postProcessEntityHierarchies() {}
+    @Override
+    public void postProcessEntityHierarchies() {}
 
-	@Override
-	public void processResultSetMappings() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.processResultSetMappings();
-		}
-	}
+    @Override
+    public void processResultSetMappings() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.processResultSetMappings();
+        }
+    }
 
-	@Override
-	public void finishUp() {
-		for ( var mappingDocument : mappingDocuments ) {
-			mappingDocument.finishUp();
-		}
-	}
+    @Override
+    public void finishUp() {
+        for (var mappingDocument : mappingDocuments) {
+            mappingDocument.finishUp();
+        }
+    }
 }

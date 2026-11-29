@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations.guice;
 
 import org.aopalliance.intercept.MethodInterceptor;
@@ -27,8 +26,8 @@ import org.jsr107.ri.annotations.InterceptorType;
  * @version $Revision$
  */
 public interface CacheMethodInterceptor extends MethodInterceptor {
-  /**
-   * @return The type of intereceptor
-   */
-  InterceptorType getInterceptorType();
+    /**
+     * @return The type of intereceptor
+     */
+    InterceptorType getInterceptorType();
 }

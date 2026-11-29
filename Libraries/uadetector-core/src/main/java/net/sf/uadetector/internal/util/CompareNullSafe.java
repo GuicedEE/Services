@@ -24,59 +24,48 @@ import java.util.Comparator;
  *
  * @author André Rouél
  */
-public abstract class CompareNullSafe<T>
-		implements Comparator<T>, Serializable
-{
+public abstract class CompareNullSafe<T> implements Comparator<T>, Serializable {
 
-	private static final long serialVersionUID = -704997500621650775L;
+    private static final long serialVersionUID = -704997500621650775L;
 
-	/**
-	 * Compares to integers.
-	 *
-	 * @param a
-	 * 		first integer
-	 * @param b
-	 * 		second integer
-	 *
-	 * @return {@code -1} if {@code a} is less, {@code 0} if equal, or {@code 1} if greater than {@code b}
-	 */
-	public static int compareInt(int a, int b)
-	{
-		return a > b ? 1 : a == b ? 0 : -1;
-	}
+    /**
+     * Compares to integers.
+     *
+     * @param a
+     * 		first integer
+     * @param b
+     * 		second integer
+     *
+     * @return {@code -1} if {@code a} is less, {@code 0} if equal, or {@code 1} if greater than {@code b}
+     */
+    public static int compareInt(int a, int b) {
+        return a > b ? 1 : a == b ? 0 : -1;
+    }
 
-	/**
-	 * Compares two objects null safe to each other.
-	 *
-	 * @param o1
-	 * 		the first reference
-	 * @param o2
-	 * 		the second reference
-	 *
-	 * @return a negative value if o1 &lt; o2, zero if o1 = o2 and a positive value if o1 &gt; o2
-	 */
-	@Override
-	public int compare(T o1, T o2)
-	{
-		int result = 0;
-		if (o1 == null)
-		{
-			if (o2 != null)
-			{
-				result = -1;
-			}
-		}
-		else if (o2 == null)
-		{
-			result = 1;
-		}
-		else
-		{
-			result = compareType(o1, o2);
-		}
-		return result;
-	}
+    /**
+     * Compares two objects null safe to each other.
+     *
+     * @param o1
+     * 		the first reference
+     * @param o2
+     * 		the second reference
+     *
+     * @return a negative value if o1 &lt; o2, zero if o1 = o2 and a positive value if o1 &gt; o2
+     */
+    @Override
+    public int compare(T o1, T o2) {
+        int result = 0;
+        if (o1 == null) {
+            if (o2 != null) {
+                result = -1;
+            }
+        } else if (o2 == null) {
+            result = 1;
+        } else {
+            result = compareType(o1, o2);
+        }
+        return result;
+    }
 
-	public abstract int compareType(T o1, T o2);
-
+    public abstract int compareType(T o1, T o2);
 }

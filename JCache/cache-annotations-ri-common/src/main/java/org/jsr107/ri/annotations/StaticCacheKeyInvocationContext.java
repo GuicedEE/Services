@@ -22,7 +22,6 @@ import javax.cache.annotation.CacheResolver;
 import java.lang.annotation.Annotation;
 import java.util.List;
 
-
 /**
  * Details common to all annotated methods that generate a cache key
  *
@@ -32,45 +31,48 @@ import java.util.List;
  * @author Eric Dalquist
  * @since 1.0
  */
-public abstract class StaticCacheKeyInvocationContext<A extends Annotation> extends AbstractStaticCacheInvocationContext<A> {
-  private final CacheKeyGenerator cacheKeyGenerator;
-  private final List<CacheParameterDetails> keyParameters;
+public abstract class StaticCacheKeyInvocationContext<A extends Annotation>
+        extends AbstractStaticCacheInvocationContext<A> {
+    private final CacheKeyGenerator cacheKeyGenerator;
+    private final List<CacheParameterDetails> keyParameters;
 
-  /**
-   * @param cacheMethodDetails
-   * @param cacheResolver
-   * @param cacheKeyGenerator  The key generator to use
-   * @param keyParameters      Parameter details to use for key generation
-   */
-  public StaticCacheKeyInvocationContext(CacheMethodDetails<A> cacheMethodDetails, CacheResolver cacheResolver,
-                                         CacheKeyGenerator cacheKeyGenerator, List<CacheParameterDetails> allParameters,
-                                         List<CacheParameterDetails> keyParameters) {
+    /**
+     * @param cacheMethodDetails
+     * @param cacheResolver
+     * @param cacheKeyGenerator  The key generator to use
+     * @param keyParameters      Parameter details to use for key generation
+     */
+    public StaticCacheKeyInvocationContext(
+            CacheMethodDetails<A> cacheMethodDetails,
+            CacheResolver cacheResolver,
+            CacheKeyGenerator cacheKeyGenerator,
+            List<CacheParameterDetails> allParameters,
+            List<CacheParameterDetails> keyParameters) {
 
-    super(cacheMethodDetails, cacheResolver, allParameters);
+        super(cacheMethodDetails, cacheResolver, allParameters);
 
-    if (cacheKeyGenerator == null) {
-      throw new IllegalArgumentException("cacheKeyGenerator cannot be null");
+        if (cacheKeyGenerator == null) {
+            throw new IllegalArgumentException("cacheKeyGenerator cannot be null");
+        }
+        if (keyParameters == null) {
+            throw new IllegalArgumentException("keyParameters cannot be null");
+        }
+
+        this.cacheKeyGenerator = cacheKeyGenerator;
+        this.keyParameters = keyParameters;
     }
-    if (keyParameters == null) {
-      throw new IllegalArgumentException("keyParameters cannot be null");
+
+    /**
+     * @return the cacheKeyGenerator
+     */
+    public CacheKeyGenerator getCacheKeyGenerator() {
+        return this.cacheKeyGenerator;
     }
 
-    this.cacheKeyGenerator = cacheKeyGenerator;
-    this.keyParameters = keyParameters;
-  }
-
-
-  /**
-   * @return the cacheKeyGenerator
-   */
-  public CacheKeyGenerator getCacheKeyGenerator() {
-    return this.cacheKeyGenerator;
-  }
-
-  /**
-   * @return the keyParameters
-   */
-  public List<CacheParameterDetails> getKeyParameters() {
-    return this.keyParameters;
-  }
+    /**
+     * @return the keyParameters
+     */
+    public List<CacheParameterDetails> getKeyParameters() {
+        return this.keyParameters;
+    }
 }

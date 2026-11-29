@@ -15,66 +15,50 @@ package net.sf.uadetector.internal.util;
 
 import java.util.Comparator;
 
-public class NaturalOrderComparator
-		implements Comparator
-{
+public class NaturalOrderComparator implements Comparator {
 
-	@Override
-	public int compare(Object o1, Object o2)
-	{
-		return compareNatural(o1 != null ? o1.toString() : "", o2 != null ? o2.toString() : "");
-	}
+    @Override
+    public int compare(Object o1, Object o2) {
+        return compareNatural(o1 != null ? o1.toString() : "", o2 != null ? o2.toString() : "");
+    }
 
-	public static final int compareNatural(String s1, String s2)
-	{
-		// Skip all identical characters
-		int len1 = s1.length();
-		int len2 = s2.length();
-		int i;
-		char c1;
-		char c2;
-		for (i = 0, c1 = 0, c2 = 0; (i < len1) && (i < len2) && (c1 = s1.charAt(i)) == (c2 = s2.charAt(i)); i++)
-		{
-		}
+    public static final int compareNatural(String s1, String s2) {
+        // Skip all identical characters
+        int len1 = s1.length();
+        int len2 = s2.length();
+        int i;
+        char c1;
+        char c2;
+        for (i = 0, c1 = 0, c2 = 0; (i < len1) && (i < len2) && (c1 = s1.charAt(i)) == (c2 = s2.charAt(i)); i++) {}
 
-		// Check end of string
-		if (c1 == c2)
-		{
-			return (len1 - len2);
-		}
+        // Check end of string
+        if (c1 == c2) {
+            return (len1 - len2);
+        }
 
-		// Check digit in first string
-		if (Character.isDigit(c1))
-		{
-			// Check digit only in first string
-			if (!Character.isDigit(c2))
-			{
-				return ((i > 0) && Character.isDigit(s1.charAt(i - 1)) ? 1 : c1 - c2);
-			}
+        // Check digit in first string
+        if (Character.isDigit(c1)) {
+            // Check digit only in first string
+            if (!Character.isDigit(c2)) {
+                return ((i > 0) && Character.isDigit(s1.charAt(i - 1)) ? 1 : c1 - c2);
+            }
 
-			// Scan all integer digits
-			int x1;
-			int x2;
-			for (x1 = i + 1; (x1 < len1) && Character.isDigit(s1.charAt(x1)); x1++)
-			{
-			}
-			for (x2 = i + 1; (x2 < len2) && Character.isDigit(s2.charAt(x2)); x2++)
-			{
-			}
+            // Scan all integer digits
+            int x1;
+            int x2;
+            for (x1 = i + 1; (x1 < len1) && Character.isDigit(s1.charAt(x1)); x1++) {}
+            for (x2 = i + 1; (x2 < len2) && Character.isDigit(s2.charAt(x2)); x2++) {}
 
-			// Longer integer wins, first digit otherwise
-			return (x2 == x1 ? c1 - c2 : x1 - x2);
-		}
+            // Longer integer wins, first digit otherwise
+            return (x2 == x1 ? c1 - c2 : x1 - x2);
+        }
 
-		// Check digit only in second string
-		if (Character.isDigit(c2))
-		{
-			return ((i > 0) && Character.isDigit(s2.charAt(i - 1)) ? -1 : c1 - c2);
-		}
+        // Check digit only in second string
+        if (Character.isDigit(c2)) {
+            return ((i > 0) && Character.isDigit(s2.charAt(i - 1)) ? -1 : c1 - c2);
+        }
 
-		// No digits
-		return (c1 - c2);
-	}
-
-
+        // No digits
+        return (c1 - c2);
+    }
 }

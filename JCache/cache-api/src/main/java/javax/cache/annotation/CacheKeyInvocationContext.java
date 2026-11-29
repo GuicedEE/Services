@@ -31,39 +31,38 @@ import java.lang.annotation.Annotation;
  * @author Eric Dalquist
  * @see CacheKeyGenerator
  */
-public interface CacheKeyInvocationContext<A extends Annotation>
-    extends CacheInvocationContext<A> {
+public interface CacheKeyInvocationContext<A extends Annotation> extends CacheInvocationContext<A> {
 
-  /**
-   * Returns a clone of the array of all method parameters to be used by the
-   * {@link
-   * CacheKeyGenerator} in creating a {@link GeneratedCacheKey}. The returned array
-   * may be the same as or a subset of the array returned by
-   * {@link #getAllParameters()}
-   * <p>
-   * Parameters in this array are selected by the following rules:
-   * <ul>
-   * <li>If no parameters are annotated with {@link CacheKey} or {@link
-   * CacheValue}
-   * then all parameters are included</li>
-   * <li>If a {@link CacheValue} annotation exists and no {@link CacheKey} then
-   * all
-   * parameters except the one annotated with {@link CacheValue} are included</li>
-   * <li>If one or more {@link CacheKey} annotations exist only those parameters
-   * with the {@link CacheKey} annotation are included</li>
-   * </ul>
-   *
-   * @return An array of all parameters to be used in cache key generation
-   */
-  CacheInvocationParameter[] getKeyParameters();
+    /**
+     * Returns a clone of the array of all method parameters to be used by the
+     * {@link
+     * CacheKeyGenerator} in creating a {@link GeneratedCacheKey}. The returned array
+     * may be the same as or a subset of the array returned by
+     * {@link #getAllParameters()}
+     * <p>
+     * Parameters in this array are selected by the following rules:
+     * <ul>
+     * <li>If no parameters are annotated with {@link CacheKey} or {@link
+     * CacheValue}
+     * then all parameters are included</li>
+     * <li>If a {@link CacheValue} annotation exists and no {@link CacheKey} then
+     * all
+     * parameters except the one annotated with {@link CacheValue} are included</li>
+     * <li>If one or more {@link CacheKey} annotations exist only those parameters
+     * with the {@link CacheKey} annotation are included</li>
+     * </ul>
+     *
+     * @return An array of all parameters to be used in cache key generation
+     */
+    CacheInvocationParameter[] getKeyParameters();
 
-  /**
-   * When a method is annotated with {@link CachePut} this is the parameter
-   * annotated with {@link CacheValue}
-   *
-   * @return The parameter to cache, will never be null for methods annotated with
-   *         {@link CachePut}, will be null for methods not annotated with {@link
-   *         CachePut}
-   */
-  CacheInvocationParameter getValueParameter();
+    /**
+     * When a method is annotated with {@link CachePut} this is the parameter
+     * annotated with {@link CacheValue}
+     *
+     * @return The parameter to cache, will never be null for methods annotated with
+     *         {@link CachePut}, will be null for methods not annotated with {@link
+     *         CachePut}
+     */
+    CacheInvocationParameter getValueParameter();
 }

@@ -30,26 +30,28 @@ import java.util.List;
  */
 public class CacheRemoveEntryMethodDetails extends StaticCacheKeyInvocationContext<CacheRemove> {
 
-  /**
-   * @param cacheMethodDetails
-   * @param cacheResolver
-   * @param cacheKeyGenerator  The key generator to use
-   * @param allParameters      All parameter details
-   * @param keyParameters      Parameter details to use for key generation
-   */
-  public CacheRemoveEntryMethodDetails(CacheMethodDetails<CacheRemove> cacheMethodDetails,
-                                       CacheResolver cacheResolver, CacheKeyGenerator cacheKeyGenerator,
-                                       List<CacheParameterDetails> allParameters, List<CacheParameterDetails> keyParameters) {
+    /**
+     * @param cacheMethodDetails
+     * @param cacheResolver
+     * @param cacheKeyGenerator  The key generator to use
+     * @param allParameters      All parameter details
+     * @param keyParameters      Parameter details to use for key generation
+     */
+    public CacheRemoveEntryMethodDetails(
+            CacheMethodDetails<CacheRemove> cacheMethodDetails,
+            CacheResolver cacheResolver,
+            CacheKeyGenerator cacheKeyGenerator,
+            List<CacheParameterDetails> allParameters,
+            List<CacheParameterDetails> keyParameters) {
 
-    super(cacheMethodDetails, cacheResolver, cacheKeyGenerator, allParameters, keyParameters);
-  }
+        super(cacheMethodDetails, cacheResolver, cacheKeyGenerator, allParameters, keyParameters);
+    }
 
-
-  /* (non-Javadoc)
-   * @see org.jsr107.ri.interceptor.MethodDetails#getInterceptorType()
-   */
-  @Override
-  public InterceptorType getInterceptorType() {
-    return InterceptorType.CACHE_REMOVE_ENTRY;
-  }
+    /* (non-Javadoc)
+     * @see org.jsr107.ri.interceptor.MethodDetails#getInterceptorType()
+     */
+    @Override
+    public InterceptorType getInterceptorType() {
+        return InterceptorType.CACHE_REMOVE_ENTRY;
+    }
 }

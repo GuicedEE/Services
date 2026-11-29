@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations;
 
 import javax.cache.Cache;
@@ -27,27 +26,27 @@ import java.lang.annotation.Annotation;
  * @since 1.0
  */
 public class DefaultCacheResolver implements CacheResolver {
-  private final Cache<?, ?> cache;
+    private final Cache<?, ?> cache;
 
-  /**
-   * Create a new default cache resolver that always returns the specified cache
-   *
-   * @param cache The cache to return for all calls to {@link #resolveCache(CacheInvocationContext)}
-   */
-  public DefaultCacheResolver(Cache<?, ?> cache) {
-    if (cache == null) {
-      throw new IllegalArgumentException("The Cache can not be null");
+    /**
+     * Create a new default cache resolver that always returns the specified cache
+     *
+     * @param cache The cache to return for all calls to {@link #resolveCache(CacheInvocationContext)}
+     */
+    public DefaultCacheResolver(Cache<?, ?> cache) {
+        if (cache == null) {
+            throw new IllegalArgumentException("The Cache can not be null");
+        }
+
+        this.cache = cache;
     }
 
-    this.cache = cache;
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheResolver#resolveCache(javax.cache.annotation.CacheInvocationContext)
-   */
-  @Override
-  @SuppressWarnings("unchecked")
-  public <K, V> Cache<K, V> resolveCache(CacheInvocationContext<? extends Annotation> cacheInvocationContext) {
-    return (Cache<K, V>) this.cache;
-  }
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheResolver#resolveCache(javax.cache.annotation.CacheInvocationContext)
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    public <K, V> Cache<K, V> resolveCache(CacheInvocationContext<? extends Annotation> cacheInvocationContext) {
+        return (Cache<K, V>) this.cache;
+    }
 }

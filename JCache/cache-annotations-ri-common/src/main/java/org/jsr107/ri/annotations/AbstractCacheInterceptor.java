@@ -14,7 +14,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations;
 
 /**
@@ -25,23 +24,22 @@ package org.jsr107.ri.annotations;
  * @since 1.0
  */
 public abstract class AbstractCacheInterceptor<I> {
-  /**
-   * Proceed with the invocation
-   *
-   * @param invocation The intercepted invocation
-   * @return The value returned by the invocation
-   * @throws Throwable The exception thrown by the invocation, if any
-   */
-  protected abstract Object proceed(I invocation) throws Throwable;
+    /**
+     * Proceed with the invocation
+     *
+     * @param invocation The intercepted invocation
+     * @return The value returned by the invocation
+     * @throws Throwable The exception thrown by the invocation, if any
+     */
+    protected abstract Object proceed(I invocation) throws Throwable;
 
-  /**
-   * Return type for the intercepted method.
-   *
-   * @param invocation The intercepted invocation
-   * @return The intercepted method return type
-   */
-  protected Class<?> getReturnType(I invocation) {
-    return Object.class;
-  }
-
+    /**
+     * Return type for the intercepted method.
+     *
+     * @param invocation The intercepted invocation
+     * @return The intercepted method return type
+     */
+    protected Class<?> getReturnType(I invocation) {
+        return Object.class;
+    }
 }

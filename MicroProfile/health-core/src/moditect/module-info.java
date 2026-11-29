@@ -1,5 +1,4 @@
 module com.guicedee.modules.services.health {
-
     requires java.logging;
 
     exports org.eclipse.microprofile.health;

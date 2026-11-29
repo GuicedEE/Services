@@ -1,8 +1,9 @@
 module com.google.guice.extensions.jmx {
-	exports com.google.inject.tools.jmx;
+    exports com.google.inject.tools.jmx;
 
-	requires com.google.guice;
-	requires java.management;
+    requires com.google.guice;
+    requires java.management;
 
-	opens com.google.inject.tools.jmx to com.google.guice;
+    opens com.google.inject.tools.jmx to
+            com.google.guice;
 }

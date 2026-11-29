@@ -22,36 +22,31 @@ import java.util.concurrent.ThreadFactory;
 /**
  * Factory to create daemon threads that runs as a background process and do not blocks an application shutdown
  */
-public final class DaemonThreadFactory
-		implements ThreadFactory
-{
+public final class DaemonThreadFactory implements ThreadFactory {
 
-	/**
-	 * Name of a new thread
-	 */
-	@jakarta.validation.constraints.NotNull
-	private final String threadName;
+    /**
+     * Name of a new thread
+     */
+    @jakarta.validation.constraints.NotNull
+    private final String threadName;
 
-	/**
-	 * Creates a new {@code DaemonThreadFactory} which creates itself threads with the specified name.
-	 *
-	 * @param threadName
-	 * 		name of a thread to be created
-	 */
-	public DaemonThreadFactory(@jakarta.validation.constraints.NotNull String threadName)
-	{
-		Check.notNull(threadName, "threadName");
-		Check.notEmpty(threadName.trim(), "threadName");
-		this.threadName = threadName;
-	}
+    /**
+     * Creates a new {@code DaemonThreadFactory} which creates itself threads with the specified name.
+     *
+     * @param threadName
+     * 		name of a thread to be created
+     */
+    public DaemonThreadFactory(@jakarta.validation.constraints.NotNull String threadName) {
+        Check.notNull(threadName, "threadName");
+        Check.notEmpty(threadName.trim(), "threadName");
+        this.threadName = threadName;
+    }
 
-	@Override
-	public Thread newThread(@jakarta.validation.constraints.NotNull Runnable runnable)
-	{
-		Thread thread = new Thread(runnable);
-		thread.setName(threadName);
-		thread.setDaemon(true);
-		return thread;
-	}
-
+    @Override
+    public Thread newThread(@jakarta.validation.constraints.NotNull Runnable runnable) {
+        Thread thread = new Thread(runnable);
+        thread.setName(threadName);
+        thread.setDaemon(true);
+        return thread;
+    }
 }

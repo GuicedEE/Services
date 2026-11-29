@@ -23,278 +23,250 @@ import java.util.Collections;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+public final class Device implements Identifiable, Serializable {
 
-public final class Device
-		implements Identifiable, Serializable
-{
+    private static final long serialVersionUID = 1L;
+    private final int hash;
 
-	private static final long serialVersionUID = 1L;
-	private final int hash;
-	@jakarta.validation.constraints.NotNull
-	private final String icon;
-	@jakarta.validation.constraints.NotNull
-	private final Category category;
+    @jakarta.validation.constraints.NotNull
+    private final String icon;
 
-	private final int id;
-	@jakarta.validation.constraints.NotNull
-	private final String infoUrl;
-	@jakarta.validation.constraints.NotNull
-	private final String name;
-	@jakarta.validation.constraints.NotNull
-	private final SortedSet<DevicePattern> patterns;
+    @jakarta.validation.constraints.NotNull
+    private final Category category;
 
-	public Device(@jakarta.validation.constraints.NotNull String name,
-	              int id, @jakarta.validation.constraints.NotNull Category category, @jakarta.validation.constraints.NotNull String icon,
-	              @jakarta.validation.constraints.NotNull String infoUrl, @jakarta.validation.constraints.NotNull SortedSet<DevicePattern> patterns)
-	{
-		this.category = category;
-		this.icon = Check.notNull(icon, "icon");
-		this.id = Check.notNegative(id, "id");
-		this.infoUrl = Check.notNull(infoUrl, "infoUrl");
-		this.name = Check.notNull(name, "name");
-		this.patterns = Collections.unmodifiableSortedSet(new TreeSet<>(Check.notNull(patterns, "patterns")));
-		hash = buildHashCode(category, icon, id, infoUrl, name, patterns);
-	}
+    private final int id;
 
-	private static int buildHashCode(@jakarta.validation.constraints.NotNull Category category, @jakarta.validation.constraints.NotNull String icon, int id,
-	                                 @jakarta.validation.constraints.NotNull String infoUrl, @jakarta.validation.constraints.NotNull String name, @jakarta.validation.constraints.NotNull SortedSet<DevicePattern> patterns)
-	{
-		int prime = 31;
-		int result = 1;
-		result = prime * result + category.hashCode();
-		result = prime * result + icon.hashCode();
-		result = prime * result + id;
-		result = prime * result + infoUrl.hashCode();
-		result = prime * result + name.hashCode();
-		result = prime * result + patterns.hashCode();
-		return result;
-	}
+    @jakarta.validation.constraints.NotNull
+    private final String infoUrl;
 
-	@jakarta.validation.constraints.NotNull
-	public Category getCategory()
-	{
-		return category;
-	}
+    @jakarta.validation.constraints.NotNull
+    private final String name;
 
-	@jakarta.validation.constraints.NotNull
-	public String getIcon()
-	{
-		return icon;
-	}
+    @jakarta.validation.constraints.NotNull
+    private final SortedSet<DevicePattern> patterns;
 
-	@Override
+    public Device(
+            @jakarta.validation.constraints.NotNull String name,
+            int id,
+            @jakarta.validation.constraints.NotNull Category category,
+            @jakarta.validation.constraints.NotNull String icon,
+            @jakarta.validation.constraints.NotNull String infoUrl,
+            @jakarta.validation.constraints.NotNull SortedSet<DevicePattern> patterns) {
+        this.category = category;
+        this.icon = Check.notNull(icon, "icon");
+        this.id = Check.notNegative(id, "id");
+        this.infoUrl = Check.notNull(infoUrl, "infoUrl");
+        this.name = Check.notNull(name, "name");
+        this.patterns = Collections.unmodifiableSortedSet(new TreeSet<>(Check.notNull(patterns, "patterns")));
+        hash = buildHashCode(category, icon, id, infoUrl, name, patterns);
+    }
 
-	public int getId()
-	{
-		return id;
-	}
+    private static int buildHashCode(
+            @jakarta.validation.constraints.NotNull Category category,
+            @jakarta.validation.constraints.NotNull String icon,
+            int id,
+            @jakarta.validation.constraints.NotNull String infoUrl,
+            @jakarta.validation.constraints.NotNull String name,
+            @jakarta.validation.constraints.NotNull SortedSet<DevicePattern> patterns) {
+        int prime = 31;
+        int result = 1;
+        result = prime * result + category.hashCode();
+        result = prime * result + icon.hashCode();
+        result = prime * result + id;
+        result = prime * result + infoUrl.hashCode();
+        result = prime * result + name.hashCode();
+        result = prime * result + patterns.hashCode();
+        return result;
+    }
 
-	@jakarta.validation.constraints.NotNull
-	public String getInfoUrl()
-	{
-		return infoUrl;
-	}
+    @jakarta.validation.constraints.NotNull
+    public Category getCategory() {
+        return category;
+    }
 
-	@jakarta.validation.constraints.NotNull
-	public String getName()
-	{
-		return name;
-	}
+    @jakarta.validation.constraints.NotNull
+    public String getIcon() {
+        return icon;
+    }
 
-	@jakarta.validation.constraints.NotNull
-	public SortedSet<DevicePattern> getPatterns()
-	{
-		return patterns;
-	}
+    @Override
+    public int getId() {
+        return id;
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return hash;
-	}
+    @jakarta.validation.constraints.NotNull
+    public String getInfoUrl() {
+        return infoUrl;
+    }
 
-	@Override
-	public boolean equals(Object obj)
-	{
-		if (this == obj)
-		{
-			return true;
-		}
-		if (obj == null)
-		{
-			return false;
-		}
-		if (getClass() != obj.getClass())
-		{
-			return false;
-		}
-		Device other = (Device) obj;
-		if (category != other.category)
-		{
-			return false;
-		}
-		if (!icon.equals(other.icon))
-		{
-			return false;
-		}
-		if (id != other.id)
-		{
-			return false;
-		}
-		if (!infoUrl.equals(other.infoUrl))
-		{
-			return false;
-		}
-		if (!name.equals(other.name))
-		{
-			return false;
-		}
-		return patterns.equals(other.patterns);
-	}
+    @jakarta.validation.constraints.NotNull
+    public String getName() {
+        return name;
+    }
 
-	@Override
-	public String toString()
-	{
-		return "Device [icon=" + icon + ", id=" + id + ", infoUrl=" + infoUrl + ", name=" + name + ", patterns=" + patterns + "]";
-	}
+    @jakarta.validation.constraints.NotNull
+    public SortedSet<DevicePattern> getPatterns() {
+        return patterns;
+    }
 
+    @Override
+    public int hashCode() {
+        return hash;
+    }
 
-	public static final class Builder
-	{
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        Device other = (Device) obj;
+        if (category != other.category) {
+            return false;
+        }
+        if (!icon.equals(other.icon)) {
+            return false;
+        }
+        if (id != other.id) {
+            return false;
+        }
+        if (!infoUrl.equals(other.infoUrl)) {
+            return false;
+        }
+        if (!name.equals(other.name)) {
+            return false;
+        }
+        return patterns.equals(other.patterns);
+    }
 
-		private static final String EMPTY = "";
+    @Override
+    public String toString() {
+        return "Device [icon=" + icon + ", id=" + id + ", infoUrl=" + infoUrl + ", name=" + name + ", patterns="
+                + patterns + "]";
+    }
 
-		@jakarta.validation.constraints.NotNull
-		private String icon = EMPTY;
+    public static final class Builder {
 
-		private int id = Integer.MIN_VALUE;
+        private static final String EMPTY = "";
 
-		@jakarta.validation.constraints.NotNull
-		private String infoUrl = EMPTY;
+        @jakarta.validation.constraints.NotNull
+        private String icon = EMPTY;
 
-		private String name;
+        private int id = Integer.MIN_VALUE;
 
-		@jakarta.validation.constraints.NotNull
-		private SortedSet<DevicePattern> patterns = new TreeSet<>();
+        @jakarta.validation.constraints.NotNull
+        private String infoUrl = EMPTY;
 
-		public Builder()
-		{
-			// default constructor
-		}
+        private String name;
 
-		/**
-		 * Creates a new instance of a builder with the data of the passed builder.
-		 *
-		 * @param builder
-		 * 		builder containing the data to be copied
-		 * 		<p>
-		 * 		<p>
-		 * 		if the given argument is {@code null}
-		 */
-		private Builder(@jakarta.validation.constraints.NotNull Builder builder)
-		{
-			Check.notNull(builder, "builder");
+        @jakarta.validation.constraints.NotNull
+        private SortedSet<DevicePattern> patterns = new TreeSet<>();
 
-			icon = builder.icon;
-			id = builder.id;
-			infoUrl = builder.infoUrl;
-			name = builder.name;
-		}
+        public Builder() {
+            // default constructor
+        }
 
-		public Builder(@jakarta.validation.constraints.NotNull Device device)
-		{
-			Check.notNull(device, "device");
-			icon = Check.notNull(device.getIcon(), "device.getIcon()");
-			id = Check.notNegative(device.getId(), "device.getId()");
-			infoUrl = Check.notNull(device.getInfoUrl(), "device.getInfoUrl()");
-			name = Check.notNull(device.getName(), "device.getName()");
-			patterns = new TreeSet<>(Check.notNull(device.getPatterns(), "device.getPatterns()"));
-		}
+        /**
+         * Creates a new instance of a builder with the data of the passed builder.
+         *
+         * @param builder
+         * 		builder containing the data to be copied
+         * 		<p>
+         * 		<p>
+         * 		if the given argument is {@code null}
+         */
+        private Builder(@jakarta.validation.constraints.NotNull Builder builder) {
+            Check.notNull(builder, "builder");
 
-		@jakarta.validation.constraints.NotNull
-		public Device build()
-		{
-			return new Device(name, id, Category.evaluate(name), icon, infoUrl, patterns);
-		}
+            icon = builder.icon;
+            id = builder.id;
+            infoUrl = builder.infoUrl;
+            name = builder.name;
+        }
 
-		/**
-		 * Creates a copy (with all its data) of the current builder.
-		 *
-		 * @return a new instance of the current builder, never {@code null}
-		 */
-		@jakarta.validation.constraints.NotNull
-		public Builder copy()
-		{
-			return new Builder(this);
-		}
+        public Builder(@jakarta.validation.constraints.NotNull Device device) {
+            Check.notNull(device, "device");
+            icon = Check.notNull(device.getIcon(), "device.getIcon()");
+            id = Check.notNegative(device.getId(), "device.getId()");
+            infoUrl = Check.notNull(device.getInfoUrl(), "device.getInfoUrl()");
+            name = Check.notNull(device.getName(), "device.getName()");
+            patterns = new TreeSet<>(Check.notNull(device.getPatterns(), "device.getPatterns()"));
+        }
 
-		public String getIcon()
-		{
-			return icon;
-		}
+        @jakarta.validation.constraints.NotNull
+        public Device build() {
+            return new Device(name, id, Category.evaluate(name), icon, infoUrl, patterns);
+        }
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setIcon(@jakarta.validation.constraints.NotNull String icon)
-		{
-			this.icon = Check.notNull(icon, "icon");
-			return this;
-		}
+        /**
+         * Creates a copy (with all its data) of the current builder.
+         *
+         * @return a new instance of the current builder, never {@code null}
+         */
+        @jakarta.validation.constraints.NotNull
+        public Builder copy() {
+            return new Builder(this);
+        }
 
-		public int getId()
-		{
-			return id;
-		}
+        public String getIcon() {
+            return icon;
+        }
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setId(@jakarta.validation.constraints.NotNull String id)
-		{
-			setId(Integer.parseInt(Check.notEmpty(id, "id")));
-			return this;
-		}
+        @jakarta.validation.constraints.NotNull
+        public Builder setIcon(@jakarta.validation.constraints.NotNull String icon) {
+            this.icon = Check.notNull(icon, "icon");
+            return this;
+        }
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setId(int id)
-		{
-			this.id = Check.notNegative(id, "id");
-			return this;
-		}
+        public int getId() {
+            return id;
+        }
 
-		public String getInfoUrl()
-		{
-			return infoUrl;
-		}
+        @jakarta.validation.constraints.NotNull
+        public Builder setId(@jakarta.validation.constraints.NotNull String id) {
+            setId(Integer.parseInt(Check.notEmpty(id, "id")));
+            return this;
+        }
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setInfoUrl(@jakarta.validation.constraints.NotNull String infoUrl)
-		{
-			this.infoUrl = Check.notNull(infoUrl, "infoUrl");
-			return this;
-		}
+        @jakarta.validation.constraints.NotNull
+        public Builder setId(int id) {
+            this.id = Check.notNegative(id, "id");
+            return this;
+        }
 
-		public String getName()
-		{
-			return name;
-		}
+        public String getInfoUrl() {
+            return infoUrl;
+        }
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setName(@jakarta.validation.constraints.NotNull String name)
-		{
-			this.name = Check.notNull(name, "name");
-			return this;
-		}
+        @jakarta.validation.constraints.NotNull
+        public Builder setInfoUrl(@jakarta.validation.constraints.NotNull String infoUrl) {
+            this.infoUrl = Check.notNull(infoUrl, "infoUrl");
+            return this;
+        }
 
-		public SortedSet<DevicePattern> getPatterns()
-		{
-			return patterns;
-		}
+        public String getName() {
+            return name;
+        }
 
-		@jakarta.validation.constraints.NotNull
-		public Builder setPatterns(@jakarta.validation.constraints.NotNull SortedSet<DevicePattern> patterns)
-		{
-			this.patterns = new TreeSet<>(Check.notNull(patterns, "patterns"));
-			return this;
-		}
+        @jakarta.validation.constraints.NotNull
+        public Builder setName(@jakarta.validation.constraints.NotNull String name) {
+            this.name = Check.notNull(name, "name");
+            return this;
+        }
 
-	}
+        public SortedSet<DevicePattern> getPatterns() {
+            return patterns;
+        }
 
+        @jakarta.validation.constraints.NotNull
+        public Builder setPatterns(@jakarta.validation.constraints.NotNull SortedSet<DevicePattern> patterns) {
+            this.patterns = new TreeSet<>(Check.notNull(patterns, "patterns"));
+            return this;
+        }
+    }
 }

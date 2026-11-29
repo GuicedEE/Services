@@ -26,85 +26,70 @@ import java.util.logging.Level;
  *
  * @author André Rouél
  */
-public final class Closeables
-{
+public final class Closeables {
 
-	private static final java.util.logging.Logger LOG = java.util.logging.Logger.getLogger(Closeables.class.toString());
+    private static final java.util.logging.Logger LOG = java.util.logging.Logger.getLogger(Closeables.class.toString());
 
-	/**
-	 * <strong>Attention:</strong> This class is not intended to create objects from it.
-	 */
-	private Closeables()
-	{
-		// This class is not intended to create objects from it.
-	}
+    /**
+     * <strong>Attention:</strong> This class is not intended to create objects from it.
+     */
+    private Closeables() {
+        // This class is not intended to create objects from it.
+    }
 
-	/**
-	 * Closes a {@link Closeable} and swallows an occurring {@link IOException} if argument {@code swallowIOException}
-	 * is {@code true}, otherwise the {@code IOException} will be thrown.
-	 * <p>
-	 * This method does nothing if a null reference is passed as {@code closeable}.
-	 *
-	 * @param closeable
-	 * 		the {@code Closeable} object to be closed, or {@code null}
-	 * @param swallowIOException
-	 * 		{@code true} if an occurring {@code IOException} should be swallowed and logged or {@code false} to
-	 * 		throw it
-	 *
-	 * @throws IOException
-	 * 		if the given {@code closeable} cannot be closed
-	 */
-	public static void close(Closeable closeable, boolean swallowIOException) throws IOException
-	{
-		if (closeable != null)
-		{
-			try
-			{
-				closeable.close();
-			}
-			catch (IOException e)
-			{
-				if (!swallowIOException)
-				{
-					throw e;
-				}
-				LOG.log(Level.WARNING, e.getLocalizedMessage(), e);
-			}
-		}
-	}
+    /**
+     * Closes a {@link Closeable} and swallows an occurring {@link IOException} if argument {@code swallowIOException}
+     * is {@code true}, otherwise the {@code IOException} will be thrown.
+     * <p>
+     * This method does nothing if a null reference is passed as {@code closeable}.
+     *
+     * @param closeable
+     * 		the {@code Closeable} object to be closed, or {@code null}
+     * @param swallowIOException
+     * 		{@code true} if an occurring {@code IOException} should be swallowed and logged or {@code false} to
+     * 		throw it
+     *
+     * @throws IOException
+     * 		if the given {@code closeable} cannot be closed
+     */
+    public static void close(Closeable closeable, boolean swallowIOException) throws IOException {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException e) {
+                if (!swallowIOException) {
+                    throw e;
+                }
+                LOG.log(Level.WARNING, e.getLocalizedMessage(), e);
+            }
+        }
+    }
 
-	/**
-	 * Closes a {@link Closeable} and swallows an occurring {@link IOException} if argument {@code swallowIOException}
-	 * is {@code true}, otherwise the {@code IOException} will be converted into a runtime exception.
-	 * <p>
-	 * This method does nothing if a null reference is passed as {@code closeable}.
-	 *
-	 * @param closeable
-	 * 		the {@code Closeable} object to be closed, or {@code null}
-	 * @param swallowIOException
-	 * 		{@code true} if an occurring {@code IOException} should be swallowed and logged or {@code false} to
-	 * 		throw a {@code CannotCloseException}
-	 *
-	 * @throws CannotCloseException
-	 * 		if the given {@code closeable} cannot be closed
-	 */
-	public static void closeAndConvert(Closeable closeable, boolean swallowIOException)
-	{
-		if (closeable != null)
-		{
-			try
-			{
-				closeable.close();
-			}
-			catch (IOException e)
-			{
-				if (!swallowIOException)
-				{
-					throw new CannotCloseException(e.getLocalizedMessage(), e);
-				}
-				LOG.log(Level.WARNING, e.getLocalizedMessage(), e);
-			}
-		}
-	}
-
+    /**
+     * Closes a {@link Closeable} and swallows an occurring {@link IOException} if argument {@code swallowIOException}
+     * is {@code true}, otherwise the {@code IOException} will be converted into a runtime exception.
+     * <p>
+     * This method does nothing if a null reference is passed as {@code closeable}.
+     *
+     * @param closeable
+     * 		the {@code Closeable} object to be closed, or {@code null}
+     * @param swallowIOException
+     * 		{@code true} if an occurring {@code IOException} should be swallowed and logged or {@code false} to
+     * 		throw a {@code CannotCloseException}
+     *
+     * @throws CannotCloseException
+     * 		if the given {@code closeable} cannot be closed
+     */
+    public static void closeAndConvert(Closeable closeable, boolean swallowIOException) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException e) {
+                if (!swallowIOException) {
+                    throw new CannotCloseException(e.getLocalizedMessage(), e);
+                }
+                LOG.log(Level.WARNING, e.getLocalizedMessage(), e);
+            }
+        }
+    }
 }

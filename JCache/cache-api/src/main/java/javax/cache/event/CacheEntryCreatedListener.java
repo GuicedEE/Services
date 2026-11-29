@@ -32,13 +32,11 @@ package javax.cache.event;
  */
 public interface CacheEntryCreatedListener<K, V> extends CacheEntryListener<K, V> {
 
-  /**
-   * Called after one or more entries have been created.
-   *
-   * @param events The entries just created.
-   * @throws CacheEntryListenerException if there is problem executing the listener
-   */
-  void onCreated(Iterable<CacheEntryEvent<? extends K, ? extends V>> events)
-      throws CacheEntryListenerException;
-
+    /**
+     * Called after one or more entries have been created.
+     *
+     * @param events The entries just created.
+     * @throws CacheEntryListenerException if there is problem executing the listener
+     */
+    void onCreated(Iterable<CacheEntryEvent<? extends K, ? extends V>> events) throws CacheEntryListenerException;
 }

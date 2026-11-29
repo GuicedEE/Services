@@ -15,9 +15,9 @@
  * limitations under the License.
  */
 /**
- This package contains expiry policies
-
- @author Greg Luck
- @since 1.0
+ * This package contains expiry policies
+ *
+ * @author Greg Luck
+ * @since 1.0
  */
 package javax.cache.expiry;

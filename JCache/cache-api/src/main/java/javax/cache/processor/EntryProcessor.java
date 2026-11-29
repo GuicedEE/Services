@@ -21,7 +21,6 @@ import javax.cache.event.CacheEntryListener;
 import javax.cache.expiry.ExpiryPolicy;
 import javax.cache.integration.CacheWriter;
 
-
 /**
  * An invocable function that allows applications to perform compound operations
  * on a {@link javax.cache.Cache.Entry} atomically, according to the defined
@@ -38,7 +37,7 @@ import javax.cache.integration.CacheWriter;
  * <p>
  * Implementations may execute {@link EntryProcessor}s in situ, thus avoiding
  * locking, round-trips and expensive network transfers.
- * 
+ *
  * <strong>Effect of {@link MutableEntry} operations</strong>
  * {@link javax.cache.Cache.Entry} access, via a call to
  * {@link javax.cache.Cache.Entry#getValue()}, will behave as if
@@ -62,7 +61,7 @@ import javax.cache.integration.CacheWriter;
  * As implementations may choose to execute {@link EntryProcessor}s remotely,
  * {@link EntryProcessor}s, together with specified parameters and return
  * values, may be required to implement {@link java.io.Serializable}.
- * 
+ *
  * <strong>Effect of multiple {@link MutableEntry} operations performed by one {@link
  * EntryProcessor}</strong>
  * Only the net effect of multiple operations has visibility outside of the Entry
@@ -89,7 +88,7 @@ import javax.cache.integration.CacheWriter;
  * the Entry Processor.<br>
  * ExpiryPolicy: The first get and the second put only are visible to the
  * ExpiryPolicy.<br>
- * 
+ *
  * <strong>Example 2</strong>
  * In this example, an {@link EntryProcessor} calls:
  * <ol>
@@ -111,7 +110,7 @@ import javax.cache.integration.CacheWriter;
  * the Entry Processor.<br>
  * ExpiryPolicy: The first get and the second put only are visible to the
  * ExpiryPolicy.<br>
- * 
+ *
  * <strong>Example 3</strong>
  * In this example, an {@link EntryProcessor} calls:
  * <ol>
@@ -143,14 +142,13 @@ import javax.cache.integration.CacheWriter;
  */
 public interface EntryProcessor<K, V, T> {
 
-  /**
-   * Process an entry.
-   *
-   * @param entry     the entry
-   * @param arguments a number of arguments to the process.
-   * @return the user-defined result of the processing, if any.
-   * @throws EntryProcessorException if there is a failure in entry processing.
-   */
-  T process(MutableEntry<K, V> entry, Object... arguments)
-      throws EntryProcessorException;
+    /**
+     * Process an entry.
+     *
+     * @param entry     the entry
+     * @param arguments a number of arguments to the process.
+     * @return the user-defined result of the processing, if any.
+     * @throws EntryProcessorException if there is a failure in entry processing.
+     */
+    T process(MutableEntry<K, V> entry, Object... arguments) throws EntryProcessorException;
 }

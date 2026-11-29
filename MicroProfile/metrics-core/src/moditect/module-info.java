@@ -1,31 +1,36 @@
 module com.codahale.metrics {
-	requires org.slf4j;
-	requires tools.jackson.databind;
-	
-	exports com.codahale.metrics;
-	exports com.codahale.metrics.graphite;
+    requires org.slf4j;
+    requires tools.jackson.databind;
 
+    exports com.codahale.metrics;
+    exports com.codahale.metrics.graphite;
+    exports org.eclipse.microprofile.metrics.annotation;
 
-	exports org.eclipse.microprofile.metrics.annotation;
-	opens org.eclipse.microprofile.metrics.annotation to tools.jackson.databind,com.guicedee.guicedinjection;
-	opens org.eclipse.microprofile.metrics to tools.jackson.databind,com.guicedee.guicedinjection;
-	exports org.eclipse.microprofile.metrics;
+    opens org.eclipse.microprofile.metrics.annotation to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens org.eclipse.microprofile.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
 
+    exports org.eclipse.microprofile.metrics;
 
+    /*	exports io.smallrye.metrics.base;
+    exports io.smallrye.metrics.elementdesc.adapter;
+    exports io.smallrye.metrics.elementdesc.adapter.cdi;
+    exports io.smallrye.metrics.exporters;
+    exports io.smallrye.metrics.jaxrs;
+    exports io.smallrye.metrics.legacyapi;
+    exports io.smallrye.metrics.legacyapi.interceptors;
+    exports io.smallrye.metrics.micrometer;
+    exports io.smallrye.metrics.setup;*/
 
-/*	exports io.smallrye.metrics.base;
-	exports io.smallrye.metrics.elementdesc.adapter;
-	exports io.smallrye.metrics.elementdesc.adapter.cdi;
-	exports io.smallrye.metrics.exporters;
-	exports io.smallrye.metrics.jaxrs;
-	exports io.smallrye.metrics.legacyapi;
-	exports io.smallrye.metrics.legacyapi.interceptors;
-	exports io.smallrye.metrics.micrometer;
-	exports io.smallrye.metrics.setup;*/
-
-	opens com.codahale.metrics to tools.jackson.databind,com.guicedee.guicedinjection;
-	opens com.codahale.metrics.graphite to tools.jackson.databind,com.guicedee.guicedinjection;
-
+    opens com.codahale.metrics to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
+    opens com.codahale.metrics.graphite to
+            tools.jackson.databind,
+            com.guicedee.guicedinjection;
 
 /*
 
@@ -39,5 +44,5 @@ module com.codahale.metrics {
 
 */
 
-	//provides jakarta.enterprise.inject.spi.Extension with com.codahale.metrics.MetricsExtension;
+// provides jakarta.enterprise.inject.spi.Extension with com.codahale.metrics.MetricsExtension;
 }

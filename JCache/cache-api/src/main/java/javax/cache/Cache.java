@@ -178,8 +178,7 @@ public interface Cache<K, V> extends Iterable<Cache.Entry<K, V>>, Closeable {
      *                               types are incompatible with those that have been
      *                               configured for the {@link Cache}
      */
-    void loadAll(Set<? extends K> keys, boolean replaceExistingValues,
-                 CompletionListener completionListener);
+    void loadAll(Set<? extends K> keys, boolean replaceExistingValues, CompletionListener completionListener);
 
     /**
      * Associates the specified value with the specified key in the cache.
@@ -579,7 +578,7 @@ public interface Cache<K, V> extends Iterable<Cache.Entry<K, V>>, Closeable {
 
     /**
      * Invokes an {@link EntryProcessor} against the {@link Entry} specified by
-     * the provided key. 
+     * the provided key.
      *
      * @param <T>            the type of the return value
      * @param key            the key to the entry
@@ -600,9 +599,7 @@ public interface Cache<K, V> extends Iterable<Cache.Entry<K, V>>, Closeable {
      *                                 wrapped in an {@link EntryProcessorException}.
      * @see EntryProcessor
      */
-    <T> T invoke(K key,
-                 EntryProcessor<K, V, T> entryProcessor,
-                 Object... arguments) throws EntryProcessorException;
+    <T> T invoke(K key, EntryProcessor<K, V, T> entryProcessor, Object... arguments) throws EntryProcessorException;
 
     /**
      * Invokes an {@link EntryProcessor} against the set of {@link Entry}s
@@ -637,10 +634,8 @@ public interface Cache<K, V> extends Iterable<Cache.Entry<K, V>>, Closeable {
      *                               configured for the {@link Cache}
      * @see EntryProcessor
      */
-    <T> Map<K, EntryProcessorResult<T>> invokeAll(Set<? extends K> keys,
-                                                  EntryProcessor<K, V, T>
-                                                          entryProcessor,
-                                                  Object... arguments);
+    <T> Map<K, EntryProcessorResult<T>> invokeAll(
+            Set<? extends K> keys, EntryProcessor<K, V, T> entryProcessor, Object... arguments);
 
     /**
      * Return the name of the cache.
@@ -743,8 +738,7 @@ public interface Cache<K, V> extends Iterable<Cache.Entry<K, V>>, Closeable {
      * @throws IllegalStateException    if the cache is {@link #isClosed()}
      * @see CacheEntryListener
      */
-    void registerCacheEntryListener(
-            CacheEntryListenerConfiguration<K, V> cacheEntryListenerConfiguration);
+    void registerCacheEntryListener(CacheEntryListenerConfiguration<K, V> cacheEntryListenerConfiguration);
 
     /**
      * Deregisters a listener, using the
@@ -760,8 +754,7 @@ public interface Cache<K, V> extends Iterable<Cache.Entry<K, V>>, Closeable {
      *         listener
      * @throws IllegalStateException if the cache is {@link #isClosed()}
      */
-    void deregisterCacheEntryListener(CacheEntryListenerConfiguration<K, V>
-                                              cacheEntryListenerConfiguration);
+    void deregisterCacheEntryListener(CacheEntryListenerConfiguration<K, V> cacheEntryListenerConfiguration);
 
     /**
      * {@inheritDoc}

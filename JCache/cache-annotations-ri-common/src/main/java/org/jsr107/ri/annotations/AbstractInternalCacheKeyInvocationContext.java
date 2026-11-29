@@ -21,7 +21,6 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.List;
 
-
 /**
  * Provides caching specific context about an intercepted method invocation.
  * <p>
@@ -37,98 +36,93 @@ import java.util.List;
  * @since 1.0
  */
 public abstract class AbstractInternalCacheKeyInvocationContext<I, A extends Annotation>
-    extends AbstractInternalCacheInvocationContext<I, A>
-    implements InternalCacheKeyInvocationContext<A> {
+        extends AbstractInternalCacheInvocationContext<I, A> implements InternalCacheKeyInvocationContext<A> {
 
-  private final StaticCacheKeyInvocationContext<A> staticCacheKeyInvocationContext;
-  private final CacheInvocationParameter[] keyParameters;
-  private final CacheInvocationParameter valueParameter;
+    private final StaticCacheKeyInvocationContext<A> staticCacheKeyInvocationContext;
+    private final CacheInvocationParameter[] keyParameters;
+    private final CacheInvocationParameter valueParameter;
 
-  /**
-   * Create a AbstractInternalCacheInvocationContext
-   *
-   * @param staticCacheKeyInvocationContext
-   *                   The pre-processed method details data
-   * @param invocation The current invocation context
-   */
-  public AbstractInternalCacheKeyInvocationContext(StaticCacheKeyInvocationContext<A> staticCacheKeyInvocationContext,
-                                                   I invocation) {
+    /**
+     * Create a AbstractInternalCacheInvocationContext
+     *
+     * @param staticCacheKeyInvocationContext
+     *                   The pre-processed method details data
+     * @param invocation The current invocation context
+     */
+    public AbstractInternalCacheKeyInvocationContext(
+            StaticCacheKeyInvocationContext<A> staticCacheKeyInvocationContext, I invocation) {
 
-    super(staticCacheKeyInvocationContext, invocation);
+        super(staticCacheKeyInvocationContext, invocation);
 
-    this.staticCacheKeyInvocationContext = staticCacheKeyInvocationContext;
+        this.staticCacheKeyInvocationContext = staticCacheKeyInvocationContext;
 
-    final CacheInvocationParameter[] allParameters = this.getAllParameters();
+        final CacheInvocationParameter[] allParameters = this.getAllParameters();
 
-    //Build array of key CacheParameterDetails from CacheParameterDetails List
-    final List<CacheParameterDetails> keyParameterDetails = staticCacheKeyInvocationContext.getKeyParameters();
-    this.keyParameters = new CacheInvocationParameter[keyParameterDetails.size()];
-    int pIdx = 0;
-    for (final CacheParameterDetails parameterDetails : keyParameterDetails) {
-      final int parameterPosition = parameterDetails.getParameterPosition();
-      this.keyParameters[pIdx++] = allParameters[parameterPosition];
+        // Build array of key CacheParameterDetails from CacheParameterDetails List
+        final List<CacheParameterDetails> keyParameterDetails = staticCacheKeyInvocationContext.getKeyParameters();
+        this.keyParameters = new CacheInvocationParameter[keyParameterDetails.size()];
+        int pIdx = 0;
+        for (final CacheParameterDetails parameterDetails : keyParameterDetails) {
+            final int parameterPosition = parameterDetails.getParameterPosition();
+            this.keyParameters[pIdx++] = allParameters[parameterPosition];
+        }
+
+        // If this is for a CachePut get the CacheInvocationParameter for the CacheValue
+        if (staticCacheKeyInvocationContext.getInterceptorType() == InterceptorType.CACHE_PUT) {
+            final CachePutMethodDetails cachePutMethodDetails = (CachePutMethodDetails) staticCacheKeyInvocationContext;
+            final CacheParameterDetails cacheValueParameter = cachePutMethodDetails.getCacheValueParameter();
+            final int parameterPosition = cacheValueParameter.getParameterPosition();
+            this.valueParameter = allParameters[parameterPosition];
+        } else {
+            this.valueParameter = null;
+        }
     }
 
-    //If this is for a CachePut get the CacheInvocationParameter for the CacheValue
-    if (staticCacheKeyInvocationContext.getInterceptorType() == InterceptorType.CACHE_PUT) {
-      final CachePutMethodDetails cachePutMethodDetails = (CachePutMethodDetails) staticCacheKeyInvocationContext;
-      final CacheParameterDetails cacheValueParameter = cachePutMethodDetails.getCacheValueParameter();
-      final int parameterPosition = cacheValueParameter.getParameterPosition();
-      this.valueParameter = allParameters[parameterPosition];
-    } else {
-      this.valueParameter = null;
+    /* (non-Javadoc)
+     * @see org.jsr107.ri.annotations.InternalCacheKeyInvocationContext#getStaticCacheKeyInvocationContext()
+     */
+    @Override
+    public StaticCacheKeyInvocationContext<A> getStaticCacheKeyInvocationContext() {
+        return this.staticCacheKeyInvocationContext;
     }
-  }
 
+    /* (non-Javadoc)
+     * @see org.jsr107.ri.annotations.AbstractInternalCacheInvocationContext#getParameters(java.lang.Object)
+     */
+    @Override
+    protected Object[] getParameters(I invocation) {
+        return null;
+    }
 
-  /* (non-Javadoc)
-   * @see org.jsr107.ri.annotations.InternalCacheKeyInvocationContext#getStaticCacheKeyInvocationContext()
-   */
-  @Override
-  public StaticCacheKeyInvocationContext<A> getStaticCacheKeyInvocationContext() {
-    return this.staticCacheKeyInvocationContext;
-  }
+    /* (non-Javadoc)
+     * @see org.jsr107.ri.annotations.AbstractInternalCacheInvocationContext#getMethod(java.lang.Object)
+     */
+    @Override
+    protected Method getMethod(I invocation) {
+        return null;
+    }
 
-  /* (non-Javadoc)
-   * @see org.jsr107.ri.annotations.AbstractInternalCacheInvocationContext#getParameters(java.lang.Object)
-   */
-  @Override
-  protected Object[] getParameters(I invocation) {
-    return null;
-  }
+    /* (non-Javadoc)
+     * @see org.jsr107.ri.annotations.AbstractInternalCacheInvocationContext#getTarget(java.lang.Object)
+     */
+    @Override
+    protected Object getTarget(I invocation) {
+        return null;
+    }
 
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheKeyInvocationContext#getKeyParameters()
+     */
+    @Override
+    public CacheInvocationParameter[] getKeyParameters() {
+        return this.keyParameters.clone();
+    }
 
-  /* (non-Javadoc)
-   * @see org.jsr107.ri.annotations.AbstractInternalCacheInvocationContext#getMethod(java.lang.Object)
-   */
-  @Override
-  protected Method getMethod(I invocation) {
-    return null;
-  }
-
-
-  /* (non-Javadoc)
-   * @see org.jsr107.ri.annotations.AbstractInternalCacheInvocationContext#getTarget(java.lang.Object)
-   */
-  @Override
-  protected Object getTarget(I invocation) {
-    return null;
-  }
-
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheKeyInvocationContext#getKeyParameters()
-   */
-  @Override
-  public CacheInvocationParameter[] getKeyParameters() {
-    return this.keyParameters.clone();
-  }
-
-  /* (non-Javadoc)
-   * @see javax.cache.annotation.CacheKeyInvocationContext#getValueParameter()
-   */
-  @Override
-  public CacheInvocationParameter getValueParameter() {
-    return this.valueParameter;
-  }
+    /* (non-Javadoc)
+     * @see javax.cache.annotation.CacheKeyInvocationContext#getValueParameter()
+     */
+    @Override
+    public CacheInvocationParameter getValueParameter() {
+        return this.valueParameter;
+    }
 }

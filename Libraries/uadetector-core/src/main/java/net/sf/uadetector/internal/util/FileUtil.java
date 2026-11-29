@@ -23,39 +23,34 @@ import java.nio.charset.Charset;
  *
  * @author André Rouél
  */
-public final class FileUtil
-{
+public final class FileUtil {
 
-	/**
-	 * <strong>Attention:</strong> This class is not intended to create objects from it.
-	 */
-	private FileUtil()
-	{
-		// This class is not intended to create objects from it.
-	}
+    /**
+     * <strong>Attention:</strong> This class is not intended to create objects from it.
+     */
+    private FileUtil() {
+        // This class is not intended to create objects from it.
+    }
 
-	/**
-	 * Checks if the given file is empty.
-	 *
-	 * @param file
-	 * 		the file that could be empty
-	 *
-	 * @return {@code true} when the file is accessible and empty otherwise {@code false}
-	 *
-	 * @throws IOException
-	 * 		if an I/O error occurs
-	 */
-	public static boolean isEmpty(File file, Charset charset) throws IOException
-	{
-		boolean empty;
-		try (FileInputStream fis = new FileInputStream(file);
-		     InputStreamReader isr = new InputStreamReader(fis, charset);
-		     BufferedReader reader = new BufferedReader(isr))
-		{
-			String line = reader.readLine();
-			empty = line == null;
-		}
-		return empty;
-	}
-
+    /**
+     * Checks if the given file is empty.
+     *
+     * @param file
+     * 		the file that could be empty
+     *
+     * @return {@code true} when the file is accessible and empty otherwise {@code false}
+     *
+     * @throws IOException
+     * 		if an I/O error occurs
+     */
+    public static boolean isEmpty(File file, Charset charset) throws IOException {
+        boolean empty;
+        try (FileInputStream fis = new FileInputStream(file);
+                InputStreamReader isr = new InputStreamReader(fis, charset);
+                BufferedReader reader = new BufferedReader(isr)) {
+            String line = reader.readLine();
+            empty = line == null;
+        }
+        return empty;
+    }
 }

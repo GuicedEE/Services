@@ -18,10 +18,18 @@ class AggregatedClassLoaderTest {
     private static final String RESOURCE = "guicedee-test/nonexistent-aggregate-resource";
     private ClassLoader originalTccl;
 
-    @BeforeEach void rememberTccl() { originalTccl = Thread.currentThread().getContextClassLoader(); }
-    @AfterEach void restoreTccl() { Thread.currentThread().setContextClassLoader(originalTccl); }
+    @BeforeEach
+    void rememberTccl() {
+        originalTccl = Thread.currentThread().getContextClassLoader();
+    }
 
-    @Test void repeatedDelegateIsEnumeratedOnceForEveryPrecedence() throws Exception {
+    @AfterEach
+    void restoreTccl() {
+        Thread.currentThread().setContextClassLoader(originalTccl);
+    }
+
+    @Test
+    void repeatedDelegateIsEnumeratedOnceForEveryPrecedence() throws Exception {
         for (var precedence : TcclLookupPrecedence.values()) {
             var delegate = new ResourceLoader("shared");
             Thread.currentThread().setContextClassLoader(delegate);
@@ -31,17 +39,23 @@ class AggregatedClassLoaderTest {
         }
     }
 
-    @Test void resourceOrderFollowsTcclPrecedenceAndDuplicateUrlsAreRemoved() throws Exception {
+    @Test
+    void resourceOrderFollowsTcclPrecedenceAndDuplicateUrlsAreRemoved() throws Exception {
         var first = new ResourceLoader("common", "first");
         var second = new ResourceLoader("common", "second");
         Thread.currentThread().setContextClassLoader(second);
-        assertEquals(List.of(url("common"), url("second"), url("first")),
-                Collections.list(loader(TcclLookupPrecedence.BEFORE, first, second).getResources(RESOURCE)));
-        assertEquals(List.of(url("common"), url("first"), url("second")),
-                Collections.list(loader(TcclLookupPrecedence.AFTER, first, second).getResources(RESOURCE)));
+        assertEquals(
+                List.of(url("common"), url("second"), url("first")),
+                Collections.list(
+                        loader(TcclLookupPrecedence.BEFORE, first, second).getResources(RESOURCE)));
+        assertEquals(
+                List.of(url("common"), url("first"), url("second")),
+                Collections.list(
+                        loader(TcclLookupPrecedence.AFTER, first, second).getResources(RESOURCE)));
     }
 
-    @Test void changedTcclIsDiscoveredAndNeverModeIgnoresIt() throws Exception {
+    @Test
+    void changedTcclIsDiscoveredAndNeverModeIgnoresIt() throws Exception {
         var first = new ResourceLoader("first");
         var second = new ResourceLoader("second");
         var aggregate = loader(TcclLookupPrecedence.AFTER);
@@ -49,34 +63,40 @@ class AggregatedClassLoaderTest {
         assertEquals(first.urls, Collections.list(aggregate.getResources(RESOURCE)));
         Thread.currentThread().setContextClassLoader(second);
         assertEquals(second.urls, Collections.list(aggregate.getResources(RESOURCE)));
-        assertTrue(Collections.list(loader(TcclLookupPrecedence.NEVER).getResources(RESOURCE)).isEmpty());
+        assertTrue(Collections.list(loader(TcclLookupPrecedence.NEVER).getResources(RESOURCE))
+                .isEmpty());
         assertEquals(1, first.resourceCalls);
         assertEquals(1, second.resourceCalls);
     }
 
-    @Test void classResolutionPreservesBeforeAndAfterOrder() throws Exception {
+    @Test
+    void classResolutionPreservesBeforeAndAfterOrder() throws Exception {
         for (var precedence : List.of(TcclLookupPrecedence.BEFORE, TcclLookupPrecedence.AFTER)) {
             var supplied = new ResourceLoader("supplied");
             var context = new ResourceLoader("context");
             Thread.currentThread().setContextClassLoader(context);
-            assertSame(AggregatedClassLoaderTest.class,
+            assertSame(
+                    AggregatedClassLoaderTest.class,
                     loader(precedence, supplied).loadClass(AggregatedClassLoaderTest.class.getName()));
             assertEquals(precedence == TcclLookupPrecedence.BEFORE ? 1 : 0, context.classCalls);
             assertEquals(precedence == TcclLookupPrecedence.AFTER ? 1 : 0, supplied.classCalls);
         }
     }
 
-    @Test void failedLookupVisitsEachDelegateOnceAndKeepsFailureCauses() throws Exception {
+    @Test
+    void failedLookupVisitsEachDelegateOnceAndKeepsFailureCauses() throws Exception {
         var delegate = new ResourceLoader("missing");
         Thread.currentThread().setContextClassLoader(delegate);
-        var failure = assertThrows(ClassNotFoundException.class,
+        var failure = assertThrows(
+                ClassNotFoundException.class,
                 () -> loader(TcclLookupPrecedence.AFTER, delegate).loadClass("guicedee.test.MissingType"));
         assertEquals(1, delegate.classCalls);
         assertEquals(2, failure.getSuppressed().length, "Supplied loader and system loader each explain failure");
         assertTrue(failure.getSuppressed()[0].getMessage().contains("missing"));
     }
 
-    @Test void systemLoaderIsNotRepeatedWhenAlsoSuppliedAndContextLoader() {
+    @Test
+    void systemLoaderIsNotRepeatedWhenAlsoSuppliedAndContextLoader() {
         var system = ClassLoader.getSystemClassLoader();
         Thread.currentThread().setContextClassLoader(system);
         for (var precedence : TcclLookupPrecedence.values()) {
@@ -90,7 +110,9 @@ class AggregatedClassLoaderTest {
         return new AggregatedClassLoader(new LinkedHashSet<>(List.of(delegates)), precedence);
     }
 
-    private static URL url(String name) throws Exception { return URI.create("file:/" + name).toURL(); }
+    private static URL url(String name) throws Exception {
+        return URI.create("file:/" + name).toURL();
+    }
 
     private static final class ResourceLoader extends ClassLoader {
         private final List<URL> urls;
@@ -104,12 +126,14 @@ class AggregatedClassLoaderTest {
             urls = List.copyOf(entries);
         }
 
-        @Override public Enumeration<URL> getResources(String name) {
+        @Override
+        public Enumeration<URL> getResources(String name) {
             resourceCalls++;
             return Collections.enumeration(urls);
         }
 
-        @Override public Class<?> loadClass(String name) throws ClassNotFoundException {
+        @Override
+        public Class<?> loadClass(String name) throws ClassNotFoundException {
             classCalls++;
             if (AggregatedClassLoaderTest.class.getName().equals(name)) return AggregatedClassLoaderTest.class;
             throw new ClassNotFoundException(urls.getFirst() + ": " + name);

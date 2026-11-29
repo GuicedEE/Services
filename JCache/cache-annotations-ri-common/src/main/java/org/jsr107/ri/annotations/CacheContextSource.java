@@ -14,12 +14,10 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-
 package org.jsr107.ri.annotations;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
-
 
 /**
  * Defines the API for looking up information about an invocation.
@@ -30,34 +28,34 @@ import java.lang.reflect.Method;
  */
 public interface CacheContextSource<I> {
 
-  /**
-   * Get information about an invocation annotated {@link javax.cache.annotation.CacheResult},
-   * {@link javax.cache.annotation.CachePut}, or {@link javax.cache.annotation.CacheRemove}
-   *
-   * @param invocation The intercepted invocation
-   * @return Information about the invocation
-   */
-  InternalCacheKeyInvocationContext<? extends Annotation> getCacheKeyInvocationContext(I invocation);
+    /**
+     * Get information about an invocation annotated {@link javax.cache.annotation.CacheResult},
+     * {@link javax.cache.annotation.CachePut}, or {@link javax.cache.annotation.CacheRemove}
+     *
+     * @param invocation The intercepted invocation
+     * @return Information about the invocation
+     */
+    InternalCacheKeyInvocationContext<? extends Annotation> getCacheKeyInvocationContext(I invocation);
 
-  /**
-   * Get information about an invocation annotated {@link javax.cache.annotation.CacheResult},
-   * {@link javax.cache.annotation.CachePut}, {@link javax.cache.annotation.CacheRemove},
-   * or {@link javax.cache.annotation.CacheRemoveAll}
-   *
-   * @param invocation The intercepted invocation
-   * @return Information about the invocation
-   */
-  InternalCacheInvocationContext<? extends Annotation> getCacheInvocationContext(I invocation);
+    /**
+     * Get information about an invocation annotated {@link javax.cache.annotation.CacheResult},
+     * {@link javax.cache.annotation.CachePut}, {@link javax.cache.annotation.CacheRemove},
+     * or {@link javax.cache.annotation.CacheRemoveAll}
+     *
+     * @param invocation The intercepted invocation
+     * @return Information about the invocation
+     */
+    InternalCacheInvocationContext<? extends Annotation> getCacheInvocationContext(I invocation);
 
-  /**
-   * Get static information about a method annotated with {@link javax.cache.annotation.CacheResult},
-   * {@link javax.cache.annotation.CachePut}, {@link javax.cache.annotation.CacheRemove},
-   * or {@link javax.cache.annotation.CacheRemoveAll}
-   *
-   * @param method      The annotated method
-   * @param targetClass The Class that will be targeted with invocations
-   * @return Static information about the annotated method
-   */
-  StaticCacheInvocationContext<? extends Annotation> getMethodDetails(Method method, Class<? extends Object> targetClass);
-
+    /**
+     * Get static information about a method annotated with {@link javax.cache.annotation.CacheResult},
+     * {@link javax.cache.annotation.CachePut}, {@link javax.cache.annotation.CacheRemove},
+     * or {@link javax.cache.annotation.CacheRemoveAll}
+     *
+     * @param method      The annotated method
+     * @param targetClass The Class that will be targeted with invocations
+     * @return Static information about the annotated method
+     */
+    StaticCacheInvocationContext<? extends Annotation> getMethodDetails(
+            Method method, Class<? extends Object> targetClass);
 }
