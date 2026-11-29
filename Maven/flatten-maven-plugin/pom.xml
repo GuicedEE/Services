@@ -238,6 +238,34 @@
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <forceCreation>true</forceCreation>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.moditect</groupId>
+        <artifactId>moditect-maven-plugin</artifactId>
+        <version>1.3.0.Final</version>
+        <executions>
+          <execution>
+            <id>add-module-info</id>
+            <goals>
+              <goal>add-module-info</goal>
+            </goals>
+            <phase>package</phase>
+            <configuration>
+              <overwriteExistingFiles>true</overwriteExistingFiles>
+              <jvmVersion>base</jvmVersion>
+              <module>
+                <moduleInfoFile>${project.basedir}/src/main/jpms/module-info.java</moduleInfoFile>
+              </module>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-plugin-plugin</artifactId>
         <configuration>
           <helpPackageName>com.guicedee.maven.flatten_maven_plugin</helpPackageName>

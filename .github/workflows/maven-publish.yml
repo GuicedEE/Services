@@ -28,6 +28,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      snapshot-projects: ${{ steps.snapshot-projects.outputs.paths }}
       aop: ${{ steps.filter.outputs.aop }}
       bcrypt: ${{ steps.filter.outputs.bcrypt }}
       guice-core: ${{ steps.filter.outputs.guice-core }}
@@ -91,6 +92,7 @@ jobs:
         uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3
         id: filter
         with:
+          base: ${{ github.ref }}
           filters: |
             aop:
               - 'Google/aop/**'
@@ -203,36 +205,100 @@ jobs:
               - 'MicroProfile/health-core/**'
             telemetry-core:
               - 'MicroProfile/telemetry-core/**'
+            JNI/jna-platform-bridge:
+              - 'JNI/jna-platform-bridge/**'
+            Libraries/bson:
+              - 'Libraries/bson/**'
+            Libraries/bson-record-codec:
+              - 'Libraries/bson-record-codec/**'
+            Libraries/commercetools:
+              - 'Libraries/commercetools/**'
+            Libraries/firebase-admin:
+              - 'Libraries/firebase-admin/**'
+            Libraries/graphql-java:
+              - 'Libraries/graphql-java/**'
+            Libraries/java-dataloader:
+              - 'Libraries/java-dataloader/**'
+            Libraries/keycloak:
+              - 'Libraries/keycloak/**'
+            Libraries/mongodb-driver-core:
+              - 'Libraries/mongodb-driver-core/**'
+            Libraries/mongodb-driver-reactivestreams:
+              - 'Libraries/mongodb-driver-reactivestreams/**'
+            Libraries/oauth2-oidc-sdk:
+              - 'Libraries/oauth2-oidc-sdk/**'
+            Libraries/okio:
+              - 'Libraries/okio/**'
+            Libraries/reactive-streams:
+              - 'Libraries/reactive-streams/**'
+            Libraries/reactor-core:
+              - 'Libraries/reactor-core/**'
+            Libraries/zstd-jni:
+              - 'Libraries/zstd-jni/**'
+            Maven/flatten-maven-plugin:
+              - 'Maven/flatten-maven-plugin/**'
+            MicroProfile/fault-tolerance-core:
+              - 'MicroProfile/fault-tolerance-core/**'
+            MicroProfile/jwt-auth-api:
+              - 'MicroProfile/jwt-auth-api/**'
+            Vert.x/vertx-hazelcast:
+              - 'Vert.x/vertx-hazelcast/**'
+            Vert.x/vertx-kafka:
+              - 'Vert.x/vertx-kafka/**'
+
+      - name: Select additional snapshot projects
+        id: snapshot-projects
+        env:
+          CHANGED_FILTERS: ${{ steps.filter.outputs.changes }}
+        run: |
+          paths=$(jq -c '[.[] | select(contains("/"))]' <<< "$CHANGED_FILTERS")
+          echo "paths=$paths" >> "$GITHUB_OUTPUT"
+
+  snapshot-projects:
+    needs: detect-changes
+    if: ${{ github.event_name == 'push' && needs.detect-changes.outputs.snapshot-projects != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        path: ${{ fromJSON(needs.detect-changes.outputs.snapshot-projects) }}
+    uses: GuicedEE/Workflows/.github/workflows/bom.yml@master
+    with:
+      baseDir: ${{ format('{0}/', matrix.path) }}
+      name: ${{ matrix.path }}
+      snapshotOnly: true
+    secrets: inherit
 
   # ==========================================================================================================================================
   # Service builds â€“ only run when changed
   # ==========================================================================================================================================
   AOP:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.aop == 'true' }}
     with:
       baseDir: 'Google/aop/'
       name: 'AOP Alliance'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   BCrypt:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.bcrypt == 'true' }}
     with:
       baseDir: 'Libraries/bcrypt/'
       name: 'BCrypt'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Guice:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - AOP
-    if: ${{ !cancelled() && (needs.AOP.result == 'success' || needs.AOP.result == 'skipped') && (github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.guice-core == 'true' || needs.detect-changes.outputs.aop == 'true') }}
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && (needs.AOP.result == 'success' || needs.AOP.result == 'skipped') }}
     with:
       repository: 'GuicedEE/guice-core'
       baseDir: './'
@@ -241,7 +307,7 @@ jobs:
     secrets: inherit
 
   Guice-AssistedInject:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Guice
@@ -249,11 +315,12 @@ jobs:
     with:
       baseDir: 'Google/guice-assistedinject/'
       name: 'Guice Assisted Inject'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Guice-Grapher:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Guice
@@ -262,11 +329,12 @@ jobs:
     with:
       baseDir: 'Google/guice-grapher/'
       name: 'Guice Grapher'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Guice-JMX:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Guice
@@ -274,11 +342,12 @@ jobs:
     with:
       baseDir: 'Google/guice-jmx/'
       name: 'Guice JMX'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Guice-JNDI:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Guice
@@ -286,21 +355,23 @@ jobs:
     with:
       baseDir: 'Google/guice-jndi/'
       name: 'Guice JNDI'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Commons-Collections:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.commons-collections == 'true' }}
     with:
       baseDir: 'Apache/Commons/commons-collections/'
       name: 'Commons Collections'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Commons-BeanUtils:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Commons-Collections
@@ -308,41 +379,45 @@ jobs:
     with:
       baseDir: 'Apache/Commons/commons-beanutils/'
       name: 'Commons Bean Utilities'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Commons-CSV:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.commons-csv == 'true' }}
     with:
       baseDir: 'Apache/Commons/commons-csv/'
       name: 'Commons CSV'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Commons-FileUpload:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.commons-fileupload == 'true' }}
     with:
       baseDir: 'Apache/Commons/commons-fileupload/'
       name: 'Commons File Upload'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Commons-Math:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.commons-math == 'true' }}
     with:
       baseDir: 'Apache/Commons/commons-math/'
       name: 'Commons Math'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Apache-POI:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Commons-Math
@@ -351,11 +426,12 @@ jobs:
     with:
       baseDir: 'Apache/POI/apache-poi/'
       name: 'Apache POI'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Apache-POI-OOXML:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Apache-POI
@@ -363,71 +439,78 @@ jobs:
     with:
       baseDir: 'Apache/POI/apache-poi-ooxml/'
       name: 'Apache POI OOXML'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Jandex:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.jandex == 'true' }}
     with:
       baseDir: 'Libraries/jandex/'
       name: 'Jandex'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JavAssist:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.javassist == 'true' }}
     with:
       baseDir: 'Libraries/javassist/'
       name: 'JavAssist'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JSON:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.json == 'true' }}
     with:
       baseDir: 'Libraries/json/'
       name: 'json'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Mapstruct:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.mapstruct == 'true' }}
     with:
       baseDir: 'Libraries/mapstruct/'
       name: 'mapstruct'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JACC:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.jacc == 'true' }}
     with:
       baseDir: 'Jakarta/jakarta-security-jacc/'
       name: 'JACC'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   UA-Detector:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.uadetector-core == 'true' }}
     with:
       baseDir: 'Libraries/uadetector-core/'
       name: 'UA Detector Core'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   UA-Detector-Resources:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - UA-Detector
@@ -435,21 +518,23 @@ jobs:
     with:
       baseDir: 'Libraries/uadetector-resources/'
       name: 'UA Detector Resources'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JNA-Platform:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.jna-platform == 'true' }}
     with:
       baseDir: 'JNI/jna-platform/'
       name: 'JNA Platform'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Azure-Identity:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JNA-Platform
@@ -457,11 +542,12 @@ jobs:
     with:
       baseDir: 'Database/msal4j/'
       name: 'Microsoft Azure Identity'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   MSSQL-JDBC:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Azure-Identity
@@ -469,21 +555,23 @@ jobs:
     with:
       baseDir: 'Database/mssql-jdbc/'
       name: 'SQL Server JDBC'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Postgres-SQL:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.postgresql == 'true' }}
     with:
       baseDir: 'Database/postgresql/'
       name: 'Postgres SQL'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JavaNRSerialPort:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JNA-Platform
@@ -491,21 +579,23 @@ jobs:
     with:
       baseDir: 'JNI/nrjavaserial/'
       name: 'Java NR Serial Port'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JCache:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.cache-api == 'true' }}
     with:
       baseDir: 'JCache/cache-api/'
       name: 'JCache JSR-107'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JCache-Annotations-Common:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JCache
@@ -513,11 +603,12 @@ jobs:
     with:
       baseDir: 'JCache/cache-annotations-ri-common/'
       name: 'JCache Common Annotations'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   JCache-Annotations-Guice:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JCache-Annotations-Common
@@ -525,31 +616,34 @@ jobs:
     with:
       baseDir: 'JCache/cache-annotations-ri-guice/'
       name: 'JCache Guice'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   OpenPDF:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.openpdf == 'true' }}
     with:
       baseDir: 'Libraries/openpdf/'
       name: 'Open PDF'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Metrics:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.metrics-core == 'true' }}
     with:
       baseDir: 'MicroProfile/metrics-core/'
       name: 'MicroProfile Metrics'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   OpenAPI:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JavAssist
@@ -557,21 +651,23 @@ jobs:
     with:
       baseDir: 'Libraries/swagger/'
       name: 'Open API'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   CXF-Core:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.cxf-core == 'true' }}
     with:
       baseDir: 'Apache/CXF/apache-cxf/'
       name: 'CXF'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   CXF-Security:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - CXF-Core
@@ -579,11 +675,12 @@ jobs:
     with:
       baseDir: 'Apache/CXF/apache-cxf-rt-security/'
       name: 'CXF Security'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   CXF-Http-Transport:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - CXF-Core
@@ -592,11 +689,12 @@ jobs:
     with:
       baseDir: 'Apache/CXF/apache-cxf-rt-transports-http/'
       name: 'CXF Http Transport'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   CXF-Rest:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - CXF-Http-Transport
@@ -604,11 +702,12 @@ jobs:
     with:
       baseDir: 'Apache/CXF/apache-cxf-rest/'
       name: 'CXF Rest'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   CXF-Rest-OpenAPI:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - CXF-Rest
@@ -617,21 +716,23 @@ jobs:
     with:
       baseDir: 'Apache/CXF/apache-cxf-rest-openapi/'
       name: 'CXF OpenAPI'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   RabbitMQ:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.rabbitmq-client == 'true' }}
     with:
       baseDir: 'Libraries/rabbitmq-client/'
       name: 'RabbitMQ AMQP Client'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Hibernate-Core:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Jandex
@@ -639,21 +740,23 @@ jobs:
     with:
       baseDir: 'Hibernate/hibernate-core/'
       name: 'Hibernate Core'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Hibernate-Validator:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.hibernate-validator == 'true' }}
     with:
       baseDir: 'Hibernate/hibernate-validator/'
       name: 'Hibernate Validator'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Hibernate-Reactive:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Hibernate-Core
@@ -661,11 +764,12 @@ jobs:
     with:
       baseDir: 'Hibernate/hibernate-reactive/'
       name: 'Hibernate Reactive'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Hibernate-JCache:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JCache-Annotations-Guice
@@ -674,21 +778,23 @@ jobs:
     with:
       baseDir: 'Hibernate/hibernate-jcache/'
       name: 'Hibernate JCache'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Kafka-Client:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.kafka-client == 'true' }}
     with:
       baseDir: 'Libraries/kafka-client/'
       name: 'Kafka Client'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   TestContainers:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JNA-Platform
@@ -696,21 +802,23 @@ jobs:
     with:
       baseDir: 'Libraries/testcontainers/'
       name: 'Test Containers'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Scram:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.scram == 'true' }}
     with:
       baseDir: 'Libraries/scram/'
       name: 'Scram'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Hazelcast:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JCache
@@ -719,11 +827,12 @@ jobs:
     with:
       baseDir: 'JCache/hazelcast/'
       name: 'Hazelcast'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   Hazelcast-Hibernate:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - Hazelcast
@@ -732,31 +841,34 @@ jobs:
     with:
       baseDir: 'JCache/hazelcast-hibernate/'
       name: 'Hazelcast Hibernate'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   MicroProfileConfig:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.config-core == 'true' }}
     with:
       baseDir: 'MicroProfile/config-core/'
       name: 'MicroProfile Config'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   VertxMutiny:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.vertx-mutiny == 'true' }}
     with:
       baseDir: 'Vert.x/vertx-mutiny/'
       name: 'Vert.x Mutiny'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   VertxRabbit:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - RabbitMQ
@@ -764,21 +876,23 @@ jobs:
     with:
       baseDir: 'Vert.x/vertx-rabbitmq/'
       name: 'Vert.x RabbitMQ'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   VertxCassandra:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.vertx-cassandra == 'true' }}
     with:
       baseDir: 'Vert.x/vertx-cassandra/'
       name: 'Vert.x Cassandra'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   EhCache:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs:
       - detect-changes
       - JCache
@@ -786,45 +900,49 @@ jobs:
     with:
       baseDir: 'JCache/ehcache/'
       name: 'EhCache'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   CloudEvents:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.cloudevents == 'true' }}
     with:
       baseDir: 'Libraries/cloudevents/'
       name: 'CloudEvents'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   IBM-MQ:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     if: false
     with:
       baseDir: 'Libraries/ibm-mq/'
       name: 'IBM MQ Jakarta Client'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   MicroProfileHealth:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.health-core == 'true' }}
     with:
       baseDir: 'MicroProfile/health-core/'
       name: 'MicroProfile Health'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
 
   MicroProfileTelemetry:
-    uses: GuicedEE/Workflows/.github/workflows/projects.yml@445d698fbcf74c4b67294dbfbaf5d1cd18e0ed1d # reviewed master
+    uses: GuicedEE/Workflows/.github/workflows/projects.yml@master
     needs: detect-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.detect-changes.outputs.telemetry-core == 'true' }}
     with:
       baseDir: 'MicroProfile/telemetry-core/'
       name: 'MicroProfile Telemetry'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
-
