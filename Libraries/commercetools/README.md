@@ -7,7 +7,7 @@ Module: `commercetools.sdk.java.api` (the upstream API module name).
 
 Bundles the Java API, GraphQL request/response models, RMF base and HTTP client.
 Versioner manages the upstream SDK version through StandaloneBOM; consumers use
-the GuicedEE BOM. This is the SDK GraphQL client, not a GraphQL server engine.
+the Guiced BOM. This is the SDK GraphQL client, not a GraphQL server engine.
 
 Supporting libraries are relocated to avoid application split packages.
 Javassist is excluded from the bundle and supplied by the existing modular
@@ -15,7 +15,7 @@ Javassist is excluded from the bundle and supplied by the existing modular
 The async HTTP client retains its package name because its configuration
 resources use that namespace. ServiceLoader declarations are explicit.
 
-Build Versioner, StandaloneBOM and GuicedEE BOM before installing the shade.
+Build Versioner, StandaloneBOM and Guiced BOM before installing the shade.
 Use `-Dmaven.jar.forceCreation=true`. Publication and a separate repository
 have not been provisioned.
 

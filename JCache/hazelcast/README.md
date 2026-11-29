@@ -17,11 +17,11 @@ the APIs are not generally binary compatible.
 the packaged named module, with no upstream Hazelcast JAR and no Jackson 2 runtime on its
 module path. The integration tests check classes, bytecode, embedded version metadata,
 Jet JSON round-trips, and JSON-value replication between two cluster members.
-Run the GuicedEE Hazelcast consumer tests after installing the rebuilt wrapper locally.
+Run the Guiced Hazelcast consumer tests after installing the rebuilt wrapper locally.
 
 ## Cloud logging
 
-GuicedEE Client and Inject use Log4j JSON Template Layout with its `JsonLayout.json`
+Guiced Client and Inject use Log4j JSON Template Layout with its `JsonLayout.json`
 compatibility template. This removes the legacy JsonLayout dependency on Jackson 2.
 Output is compact newline-delimited JSON; exceptions follow the template's flat stack-trace
 representation. The website backend and its jlink module no longer request Jackson 2 databind.

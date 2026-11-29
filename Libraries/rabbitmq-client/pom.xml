@@ -130,26 +130,6 @@
                             <version>${javadoc.opentelemetry-sdk-trace.version}</version>
                         </additionalDependency>
                         <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-sdk-trace</artifactId>
-                            <version>${javadoc.opentelemetry-sdk-trace.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-api</artifactId>
-                            <version>${javadoc.opentelemetry-api.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-sdk</artifactId>
-                            <version>${javadoc.opentelemetry-sdk.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-sdk-trace</artifactId>
-                            <version>${javadoc.opentelemetry-sdk-trace.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
                             <groupId>com.google.auto.value</groupId>
                             <artifactId>auto-value-annotations</artifactId>
                             <version>${javadoc.auto-value-annotations.version}</version>
@@ -189,7 +169,7 @@
                                  JacksonJsonRpcMapper) import com.fasterxml.jackson.databind.ObjectMapper and
                                  com.fasterxml.jackson.core.TreeNode - i.e. Jackson 2. The Jackson 3 migration renamed
                                  this groupId to tools.jackson.core, which is wrong here: that is a third-party
-                                 library's dependency, not GuicedEE's own Jackson usage, and Jackson 3 exposes
+                                 library's dependency, not Guiced's own Jackson usage, and Jackson 3 exposes
                                  tools.jackson.* packages instead.
                                  All three are listed explicitly because javadoc's additionalDependencies are NOT
                                  resolved transitively - databind alone does not bring in core/annotations.

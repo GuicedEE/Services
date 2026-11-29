@@ -1,4 +1,3 @@
-
 package org.aopalliance.aop;
 
 /**
@@ -8,5 +7,4 @@ package org.aopalliance.aop;
  *
  * @author daniel lee
  */
-public interface Advice {
-}
+public interface Advice {}

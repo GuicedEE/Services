@@ -1,8 +1,8 @@
-# GuicedEE Inject Client
+# Guiced Inject Client
 
 ## Overview
 
-The GuicedEE Inject Client is a powerful dependency injection framework built on top of Google Guice. It provides a comprehensive set of tools for managing dependencies, scoping, and lifecycle events in Java applications. The framework uses the Service Provider Interface (SPI) pattern extensively to allow for modular and extensible components, and employs the Curiously Recurring Template Pattern (CRTP) for type-safe fluent interfaces.
+The Guiced Inject Client is a powerful dependency injection framework built on top of Google Guice. It provides a comprehensive set of tools for managing dependencies, scoping, and lifecycle events in Java applications. The framework uses the Service Provider Interface (SPI) pattern extensively to allow for modular and extensible components, and employs the Curiously Recurring Template Pattern (CRTP) for type-safe fluent interfaces.
 
 ## Core Concepts
 
@@ -329,7 +329,7 @@ try {
 
 ### Adding to pom.xml
 
-To use GuicedEE Inject Client in your project, add the following dependency to your pom.xml:
+To use Guiced Inject Client in your project, add the following dependency to your pom.xml:
 
 ```xml
 <dependency>
@@ -339,7 +339,7 @@ To use GuicedEE Inject Client in your project, add the following dependency to y
 </dependency>
 ```
 
-For dependency management, you can import the GuicedEE BOM:
+For dependency management, you can import the Guiced BOM:
 
 ```xml
 <dependencyManagement>
@@ -379,7 +379,7 @@ module your.module.name {
 
 ### Transitive Dependencies
 
-The GuicedEE Inject Client module includes several transitive dependencies that are automatically available to consuming modules:
+The Guiced Inject Client module includes several transitive dependencies that are automatically available to consuming modules:
 
 1. **com.google.guice**: The core Google Guice dependency injection framework
 2. **io.github.classgraph**: Used for classpath scanning and service discovery
@@ -388,7 +388,7 @@ The GuicedEE Inject Client module includes several transitive dependencies that 
 
 ### Non-Required Transitive Dependencies
 
-The following dependencies are included in the GuicedEE Inject Client but are not required to be explicitly included in consuming modules:
+The following dependencies are included in the Guiced Inject Client but are not required to be explicitly included in consuming modules:
 
 1. **org.apache.commons.lang3**: Provides utility classes for common operations
 2. **org.apache.logging.log4j**: Logging framework
@@ -402,4 +402,4 @@ If your application requires direct access to these libraries, you may need to a
 
 ## Conclusion
 
-The GuicedEE Inject Client provides a powerful and flexible dependency injection framework built on top of Google Guice. By leveraging SPI for extensibility and CRTP for type safety, it offers a robust solution for managing dependencies in Java applications. The framework's lifecycle hooks, scoping mechanisms, and service discovery capabilities make it suitable for a wide range of applications, from simple command-line tools to complex enterprise systems.
+The Guiced Inject Client provides a powerful and flexible dependency injection framework built on top of Google Guice. By leveraging SPI for extensibility and CRTP for type safety, it offers a robust solution for managing dependencies in Java applications. The framework's lifecycle hooks, scoping mechanisms, and service discovery capabilities make it suitable for a wide range of applications, from simple command-line tools to complex enterprise systems.

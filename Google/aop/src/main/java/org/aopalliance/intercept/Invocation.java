@@ -1,4 +1,3 @@
-
 package org.aopalliance.intercept;
 
 /**
@@ -9,12 +8,11 @@ package org.aopalliance.intercept;
  */
 public interface Invocation extends Joinpoint {
 
-   /**
-    * 获取以对象数组形式传入的参数.
-    * 可以通过改变这个数组中的元素值来修改参数.
-    *
-    * @return 调用参数
-    */
-   Object[] getArguments();
-
+    /**
+     * 获取以对象数组形式传入的参数.
+     * 可以通过改变这个数组中的元素值来修改参数.
+     *
+     * @return 调用参数
+     */
+    Object[] getArguments();
 }

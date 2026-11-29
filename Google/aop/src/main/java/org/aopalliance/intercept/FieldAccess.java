@@ -1,4 +1,3 @@
-
 package org.aopalliance.intercept;
 
 import java.lang.reflect.Field;
@@ -11,10 +10,10 @@ import java.lang.reflect.Field;
 public interface FieldAccess extends Joinpoint {
 
     /** READ访问类型(看{@link #getAccessType()}).   */
-    int READ   =  0;
+    int READ = 0;
 
     /** WRITE访问类型 (看{@link #getAccessType()}). */
-    int WRITE  =  1;
+    int WRITE = 1;
 
     /**
      * 获取正在被访问的域.
@@ -38,6 +37,4 @@ public interface FieldAccess extends Joinpoint {
      * @return FieldAccess.READ || FieldAccess.WRITE
      */
     int getAccessType();
-
 }
-

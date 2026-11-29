@@ -1,4 +1,4 @@
-# Vert.x Mutiny — GuicedEE Modular Repackage
+# Vert.x Mutiny — Guiced Modular Repackage
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 
@@ -14,7 +14,7 @@ This module shades the SmallRye Mutiny Vert.x core, web, SQL client, and other b
 
 The `compile` phase runs Java compilation, JAR creation, shading, and Moditect in
 that order. This supplies the named `io.vertx.mutiny` module to reactor consumers
-such as GuicedEE Cerial before they compile. The wrapper's `target/classes`
+such as Guiced Cerial before they compile. The wrapper's `target/classes`
 directory alone does not contain the complete module.
 
 JAR creation is forced on each build so shading always starts from the compiled

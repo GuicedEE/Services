@@ -3,7 +3,7 @@
 ## Supported code
 
 Security fixes are applied to the current default branch. Consumers should use
-the latest applicable GuicedEE service release and review the upstream library's
+the latest applicable Guiced service release and review the upstream library's
 security advisories, including dependencies bundled in shaded artifacts.
 
 ## Reporting a vulnerability

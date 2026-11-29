@@ -114,13 +114,6 @@
                         </additionalDependency>
                     </additionalDependencies>
                 </configuration>
-                <dependencies>
-                    <dependency>
-                        <groupId>jakarta.annotation</groupId>
-                        <artifactId>jakarta.annotation-api</artifactId>
-                        <version>${jakarta.annotation.version}</version>
-                    </dependency>
-                </dependencies>
             </plugin>
         </plugins>
     </build>

@@ -7,4 +7,4 @@ resources. Versioner/StandaloneBOM manages upstream `com.github.luben:zstd-jni`.
 The 1.5.7-20 descriptor incorrectly exports a META-INF versioned package and fails
 jlink. This wrapper replaces only the descriptor and packaging metadata, retaining
 multi-release behavior and byte-identical native resources. Consumers use
-`guiced.net.services:zstd-jni` through the GuicedEE BOM.
+`guiced.net.services:zstd-jni` through the Guiced BOM.

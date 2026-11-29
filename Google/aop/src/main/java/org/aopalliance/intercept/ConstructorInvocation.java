@@ -19,6 +19,4 @@ public interface ConstructorInvocation extends Invocation {
      * @return 正被调用的构造器.
      */
     Constructor getConstructor();
-
 }
-

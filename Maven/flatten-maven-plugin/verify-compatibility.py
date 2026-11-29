@@ -1,4 +1,4 @@
-"""Compare upstream 1.8.0 / GuicedEE output on representative Maven 4 fixtures."""
+"""Compare upstream 1.8.0 / Guiced output on representative Maven 4 fixtures."""
 from pathlib import Path
 import argparse, json, subprocess, xml.etree.ElementTree as ET
 

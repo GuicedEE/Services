@@ -1,4 +1,4 @@
-# 🧰 GuicedEE Services
+# 🧰 Guiced Services
 
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
@@ -6,9 +6,9 @@
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
 ![Modular](https://img.shields.io/badge/Modular-Level3-green)
 
-A collection of popular third-party libraries repackaged with full **JPMS `module-info.java`** descriptors so they can participate in [GuicedEE](https://github.com/GuicedEE) Level 3 modularization.
+A collection of popular third-party libraries repackaged with full **JPMS `module-info.java`** descriptors so they can participate in [Guiced](https://github.com/GuicedEE) Level 3 modularization.
 
-Each service module provides proper `exports`, `requires`, `opens`, and `provides` directives, allowing libraries that ship as automatic or unnamed modules to work seamlessly on the module path alongside the rest of the GuicedEE ecosystem.
+Each service module provides proper `exports`, `requires`, `opens`, and `provides` directives, allowing libraries that ship as automatic or unnamed modules to work seamlessly on the module path alongside the rest of the Guiced ecosystem.
 
 ## Service wrappers in 2.7.0-SNAPSHOT
 
@@ -63,4 +63,4 @@ PRs welcome — especially for adding `module-info.java` descriptors to librarie
 
 ## License
 
-GuicedEE wrapper code is available under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), except where a module or source file specifies other terms. Bundled libraries, native binaries, and data retain their upstream terms. Consult each artifact's POM and the license and notice files in its JAR, including files under `META-INF/guicedee/`.
+Guiced wrapper code is available under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), except where a module or source file specifies other terms. Bundled libraries, native binaries, and data retain their upstream terms. Consult each artifact's POM and the license and notice files in its JAR, including files under `META-INF/guicedee/`.

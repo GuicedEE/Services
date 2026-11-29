@@ -168,26 +168,6 @@
                             <version>${javadoc.opentelemetry-sdk-trace.version}</version>
                         </additionalDependency>
                         <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-sdk-trace</artifactId>
-                            <version>${javadoc.opentelemetry-sdk-trace.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-api</artifactId>
-                            <version>${javadoc.opentelemetry-api.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-sdk</artifactId>
-                            <version>${javadoc.opentelemetry-sdk.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-sdk-trace</artifactId>
-                            <version>${javadoc.opentelemetry-sdk-trace.version}</version>
-                        </additionalDependency>
-                        <additionalDependency>
                             <groupId>com.google.auto.value</groupId>
                             <artifactId>auto-value-annotations</artifactId>
                             <version>${javadoc.auto-value-annotations.version}</version>

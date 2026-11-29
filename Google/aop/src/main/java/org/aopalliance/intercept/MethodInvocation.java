@@ -9,8 +9,7 @@ import java.lang.reflect.Method;
  * @author daniel lee
  * @see MethodInterceptor
  */
-public interface MethodInvocation extends Invocation
-{
+public interface MethodInvocation extends Invocation {
 
     /**
      * 获取正被调用的方法.
@@ -21,6 +20,4 @@ public interface MethodInvocation extends Invocation
      * @return 正被调用的方法.
      */
     Method getMethod();
-
 }
-

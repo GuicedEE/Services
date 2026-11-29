@@ -1,6 +1,5 @@
 package org.aopalliance.intercept;
 
-
 import org.aopalliance.aop.Advice;
 
 /**
@@ -49,5 +48,4 @@ import org.aopalliance.aop.Advice;
  * @author daniel lee
  * @see Joinpoint
  */
-public interface Interceptor extends Advice {
-}
+public interface Interceptor extends Advice {}

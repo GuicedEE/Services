@@ -1,6 +1,6 @@
 /*
  * Adapted from commercetools JVM SDK 20.4.0 (Apache-2.0).
- * GuicedEE modification: share identical Reflections scans within one mapper
+ * Guiced modification: share identical Reflections scans within one mapper
  * construction. Public SDK behavior and service loading remain unchanged.
  * Upstream: https://github.com/commercetools/commercetools-sdk-java-v2/tree/20.4.0
  */

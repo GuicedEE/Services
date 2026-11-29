@@ -1,10 +1,10 @@
-# GuicedEE Flatten Maven Plugin
+# Guiced Flatten Maven Plugin
 
 Source: https://github.com/mojohaus/flatten-maven-plugin, tag `1.8.0`, commit `1b211937fc61b40e1c38a59fb882c0910032b089` (Apache-2.0; upstream license and notices retained).
 
 Development coordinates: `guiced.net.maven:flatten-maven-plugin:2.7.0-SNAPSHOT`.
 
-This build tool intentionally uses the independent upstream MojoHaus parent. It must be installed before the GuicedEE BOM/parent reactor and must not inherit or import those projects.
+This build tool intentionally uses the independent upstream MojoHaus parent. It must be installed before the Guiced BOM/parent reactor and must not inherit or import those projects.
 
 The patch adapts legacy model validation for models already accepted by Maven 4. The original flatten modes, dependency transformations, profile handling and 4.0.0 consumer output remain upstream code. It does not enable Maven 4 native consumer-POM generation. Native-only model features must be covered before claiming compatibility beyond the tested fixtures; this is not a new Maven model builder.
 

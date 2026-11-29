@@ -157,13 +157,6 @@
                         </additionalDependency>
                     </additionalDependencies>
                 </configuration>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.jboss.logging</groupId>
-                        <artifactId>jboss-logging-annotations</artifactId>
-                        <version>${javadoc.jboss.logging.tools.version}</version>
-                    </dependency>
-                </dependencies>
             </plugin>
         </plugins>
     </build>

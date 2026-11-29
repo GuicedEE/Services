@@ -8,7 +8,7 @@
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>com.ibm.mq.jakarta.client</artifactId>
-    <name>GuicedEE IBM MQ client relocation</name>
+    <name>Guiced IBM MQ client relocation</name>
     <description>Redirects the former wrapper coordinate to the original IBM Jakarta Messaging client.</description>
     <packaging>pom</packaging>
     <url>https://guicedee.com</url>

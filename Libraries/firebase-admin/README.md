@@ -4,7 +4,7 @@ Prepared for the upcoming **2.6.0** release. See the [release notes](../../../RE
 
 `guiced.net.services:firebase-admin` exposes the named module
 `firebase.admin`. Upstream Firebase Admin is managed in StandaloneBOM through
-Versioner's `firebase.version`; consumers use the GuicedEE BOM.
+Versioner's `firebase.version`; consumers use the Guiced BOM.
 
 The Google SDK dependency closure is bundled so Firestore, Auth and API-common
 packages share one module. Supporting libraries are relocated beneath

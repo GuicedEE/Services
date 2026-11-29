@@ -16,7 +16,7 @@ import org.hibernate.type.descriptor.java.JavaType;
 
 
 /**
- * GuicedEE entity instantiator used when Hibernate enables its reflection optimizer.
+ * Guiced entity instantiator used when Hibernate enables its reflection optimizer.
  */
 public class EntityInstantiatorPojoOptimized extends AbstractEntityInstantiatorPojo
 {

@@ -20,7 +20,7 @@ import static org.hibernate.internal.CoreMessageLogger.CORE_LOGGER;
 import static org.hibernate.internal.util.ReflectHelper.getDefaultConstructor;
 
 /**
- * Support for instantiating entity values as POJO representations through GuicedEE.
+ * Support for instantiating entity values as POJO representations through Guiced.
  */
 public class EntityInstantiatorPojoStandard extends AbstractEntityInstantiatorPojo
 {

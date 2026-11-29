@@ -32,7 +32,7 @@
   <version>2.7.0-SNAPSHOT</version>
   <packaging>maven-plugin</packaging>
 
-  <name>GuicedEE Flatten Maven Plugin</name>
+  <name>Guiced Flatten Maven Plugin</name>
 
   <description>Plugin to generate flattened POM (reduced and resolved information required for consumers of maven repositories)
     and to use (install, sign, deploy) it instead of original pom.xml.</description>
@@ -54,7 +54,7 @@
       <id>GedMarc</id>
       <name>Marc Magon</name>
       <email>marc.magon@gmail.com</email>
-      <organization>GuicedEE</organization>
+      <organization>Guiced</organization>
       <organizationUrl>https://guicedee.com</organizationUrl>
     </developer>
     <developer>

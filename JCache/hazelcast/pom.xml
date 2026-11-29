@@ -294,6 +294,9 @@
                         </goals>
                         <configuration>
                             <target>
+                                <!-- Resolve bundled HikariCP from the Hazelcast binary during Javadoc.
+                                     Its extracted sources reference optional metrics adapters. -->
+                                <delete dir="${project.build.directory}/source-output/com/hazelcast/shaded/com/zaxxer/hikari"/>
                                 <!-- Hazelcast sources use jakarta.annotation.CheckReturnValue which
                                      doesn't exist in jakarta.annotation-api 3.0.x. Create a stub. -->
                                 <mkdir dir="target/source-output/jakarta/annotation" />

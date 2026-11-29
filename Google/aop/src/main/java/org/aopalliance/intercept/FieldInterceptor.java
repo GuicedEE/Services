@@ -49,5 +49,4 @@ public interface FieldInterceptor extends Interceptor {
      * @throws Throwable 如果拦截器或目标对象抛出异常.
      */
     Object set(FieldAccess fieldWrite) throws Throwable;
-
 }

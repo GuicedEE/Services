@@ -13,6 +13,12 @@
     <name>kafka-client</name>
     <version>2.7.0-SNAPSHOT</version>
 
+    <properties>
+        <!-- Match the Jackson 2 API used by the upstream Kafka sources. -->
+        <kafka.javadoc.jackson.version>2.21.7</kafka.javadoc.jackson.version>
+        <kafka.javadoc.commons-net.version>3.13.0</kafka.javadoc.commons-net.version>
+    </properties>
+
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
@@ -81,9 +87,19 @@
                 <configuration>
                     <additionalDependencies>
                         <additionalDependency>
-                            <groupId>io.opentelemetry</groupId>
-                            <artifactId>opentelemetry-api</artifactId>
-                            <version>${opentelemetry.version}</version>
+                            <groupId>com.fasterxml.jackson.core</groupId>
+                            <artifactId>jackson-core</artifactId>
+                            <version>${kafka.javadoc.jackson.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>com.fasterxml.jackson.core</groupId>
+                            <artifactId>jackson-databind</artifactId>
+                            <version>${kafka.javadoc.jackson.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>commons-net</groupId>
+                            <artifactId>commons-net</artifactId>
+                            <version>${kafka.javadoc.commons-net.version}</version>
                         </additionalDependency>
                         <additionalDependency>
                             <groupId>io.opentelemetry.proto</groupId>
@@ -97,18 +113,6 @@
                         </additionalDependency>
                     </additionalDependencies>
                 </configuration>
-                <dependencies>
-                    <dependency>
-                        <groupId>io.opentelemetry</groupId>
-                        <artifactId>opentelemetry-api</artifactId>
-                        <version>${opentelemetry.version}</version>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.opentelemetry.proto</groupId>
-                        <artifactId>opentelemetry-proto</artifactId>
-                        <version>${javadoc.opentelemetry-proto.version}</version>
-                    </dependency>
-                </dependencies>
             </plugin>
         </plugins>
     </build>

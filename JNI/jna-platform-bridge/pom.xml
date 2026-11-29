@@ -13,7 +13,7 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>JNA Platform JPMS Bridge</name>
-    <description>Provides the JPMS name required by Azure Identity while using GuicedEE's shaded JNA implementation.</description>
+    <description>Provides the JPMS name required by Azure Identity while using Guiced's shaded JNA implementation.</description>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>
@@ -47,7 +47,7 @@
                         <goals><goal>jar</goal></goals>
                         <configuration>
                             <classifier>javadoc</classifier>
-                            <classesDirectory>${project.basedir}/src/main/javadoc</classesDirectory>
+                            <classesDirectory>${project.basedir}/src/main/module-docs</classesDirectory>
                             <includes><include>**/*.html</include></includes>
                         </configuration>
                     </execution>

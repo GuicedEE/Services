@@ -5,14 +5,14 @@ Verified against the resolved dependency tree and JAR contents.
 | Library | Current status | Modularization finding |
 |---|---|---|
 | Bouncy Castle | External | Provider, PKIX, TLS and utility modules; native names preserved |
-| Javassist | External | Existing GuicedEE modular wrapper |
+| Javassist | External | Existing Guiced modular wrapper |
 | Zstd JNI | External | New descriptor-correcting wrapper; upstream 1.5.7-20 fails jlink |
 | Netty and native epoll/kqueue transports | External | Explicit modules; linked SPI/scanner capability checks passed |
 | SLF4J | External | Uses the application Log4j SLF4J provider |
 | Jackson core/databind/annotations | External | Jackson 3 core/databind only; shared Jackson annotations module retained |
 | Commons IO/Lang, Failsafe, Java Money/Moneta | External | Explicit modules; Moneta also requires external OkHttp and modular Okio wrapper |
 | AsyncHttpClient, Completable Futures, Reflections, netty-reactive-streams | Bundled | Resolved upstream JARs are automatic modules; cannot simply externalize for jlink |
-| Reactive Streams | External | Existing GuicedEE modular Reactive Streams wrapper |
+| Reactive Streams | External | Existing Guiced modular Reactive Streams wrapper |
 | Brotli, LZ4, Conscrypt | Adapters only | Implementations are absent; no bundled implementation to remove |
 | Snappy | Netty codec | This is Netty's own Java codec, not bundled snappy-java |
 

@@ -282,6 +282,17 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>javadoc</id>
+                        <configuration>
+                            <!-- The shaded upstream sources contain mechanically relocated Jackson 2 code.
+                                 Document the Jackson 3 implementations maintained in this module. -->
+                            <sourcepath>${project.build.sourceDirectory}</sourcepath>
+                            <overview>${project.basedir}/src/main/module-docs/overview.html</overview>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
 
         </plugins>

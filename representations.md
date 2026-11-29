@@ -1,8 +1,8 @@
-# Representations in GuicedEE
+# Representations in Guiced
 
 ## Overview
 
-Representations in GuicedEE are domain-driven interfaces that provide a way to produce object representations of a specified type. They follow the Curiously Recurring Template Pattern (CRTP) to enable type-safe, fluent interfaces for converting between domain objects and various representation formats.
+Representations in Guiced are domain-driven interfaces that provide a way to produce object representations of a specified type. They follow the Curiously Recurring Template Pattern (CRTP) to enable type-safe, fluent interfaces for converting between domain objects and various representation formats.
 
 The project currently supports three representation types:
 - JSON Representation

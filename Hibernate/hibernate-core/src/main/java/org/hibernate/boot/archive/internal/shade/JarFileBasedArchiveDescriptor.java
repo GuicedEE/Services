@@ -21,7 +21,7 @@ import java.util.Objects;
 
 
 /**
- * An ArchiveDescriptor implementation that obtains archive entries from the GuicedEE ClassGraph scan.
+ * An ArchiveDescriptor implementation that obtains archive entries from the Guiced ClassGraph scan.
  *
  * @author Steve Ebersole
  * @author Marc Magon
@@ -46,12 +46,12 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor
     }
 
     /**
-     * Constructs a JarFileBasedArchiveDescriptor using an existing GuicedEE context.
+     * Constructs a JarFileBasedArchiveDescriptor using an existing Guiced context.
      *
      * @param archiveDescriptorFactory The factory creating this
      * @param archiveUrl               The URL to the archive
      * @param entry                    The prefix for entries within the archive URL
-     * @param guiceContext             The GuicedEE context that owns the ClassGraph scan
+     * @param guiceContext             The Guiced context that owns the ClassGraph scan
      */
     public JarFileBasedArchiveDescriptor(
             ArchiveDescriptorFactory archiveDescriptorFactory,

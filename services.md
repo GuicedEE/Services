@@ -1,10 +1,10 @@
-# Junie Rules for GuicedEE Services
+# Junie Rules for Guiced Services
 
 ## Introduction
-This rules file provides guidance for consuming and applying the JPMS modular libraries produced by the GuicedEE Services project. It defines how Junie should use these artifacts instead of their original counterparts.
+This rules file provides guidance for consuming and applying the JPMS modular libraries produced by the Guiced Services project. It defines how Junie should use these artifacts instead of their original counterparts.
 
 ## Project Purpose
-GuicedEE Services creates Java Platform Module System (JPMS) compatible versions of popular libraries by:
+Guiced Services creates Java Platform Module System (JPMS) compatible versions of popular libraries by:
 1. Shading the original libraries using Maven Shade Plugin
 2. Adding proper module-info.java descriptors
 3. Ensuring compatibility with the module system
@@ -15,7 +15,7 @@ GuicedEE Services creates Java Platform Module System (JPMS) compatible versions
 ### Library Transformations
 The project transforms original libraries into JPMS-compatible versions with the following pattern:
 
-| Original Coordinates | GuicedEE Coordinates | Module Name | Notes |
+| Original Coordinates | Guiced Coordinates | Module Name | Notes |
 |----------------------|----------------------|-------------| ------ |
 | ~~com.fazecast:jSerialComm~~ | ~~com.guicedee.modules.services:jserialcomm~~ | ~~io.jserialcomm~~ | Removed as of 2.11.2 - now properly modularized |
 | org.javassist:javassist | guiced.net.services:javassist | javassist |
@@ -28,7 +28,7 @@ The project transforms original libraries into JPMS-compatible versions with the
 ### Usage Examples
 
 #### Maven Dependency Example
-For most libraries, use the GuicedEE modular version instead of the original:
+For most libraries, use the Guiced modular version instead of the original:
 
 Original library (not recommended for most libraries):
 ```xml
@@ -39,7 +39,7 @@ Original library (not recommended for most libraries):
 </dependency>
 ```
 
-GuicedEE modular version (recommended for most libraries):
+Guiced modular version (recommended for most libraries):
 ```xml
 <dependency>
     <groupId>guiced.net.services</groupId>
@@ -58,10 +58,10 @@ GuicedEE modular version (recommended for most libraries):
 ```
 
 #### Module Requires Example
-For most libraries, use the GuicedEE module name:
+For most libraries, use the Guiced module name:
 
 ```java
-// For most libraries, use the GuicedEE module name
+// For most libraries, use the Guiced module name
 module your.module {
     requires org.some.library.module;
 }
@@ -84,7 +84,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### Apache
 - **CXF**: apache-cxf, apache-cxf-rest, apache-cxf-rt-security, apache-cxf-rt-transports-http, apache-cxf-rest-openapi
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.apache.cxf:cxf-core | guiced.net.services:org.apache.cxf | org.apache.cxf |
 | org.apache.cxf:cxf-rt-rs-client | guiced.net.services:cxf-rt-frontend-jaxrs | org.apache.cxf.rest |
@@ -94,7 +94,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 - **Commons**: commons-beanutils, commons-collections, commons-csv, commons-fileupload, commons-math
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | commons-beanutils:commons-beanutils | guiced.net.services:commons-beanutils | org.apache.commons.beanutils |
 | org.apache.commons:commons-collections4 | guiced.net.services:commons-collections4 | org.apache.commons.collections4 |
@@ -104,7 +104,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 - **POI**: apache-poi, apache-poi-ooxml
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.apache.poi:poi | guiced.net.services:apache-poi | org.apache.poi |
 | org.apache.poi:poi-ooxml | guiced.net.services:apache-poi-ooxml | org.apache.poi.ooxml |
@@ -112,7 +112,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### Database
 - **Database Drivers**: postgresql, mssql-jdbc, msal4j
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.postgresql:postgresql | guiced.net.services:postgresql | org.postgresql |
 | com.microsoft.sqlserver:mssql-jdbc | guiced.net.services:mssql-jdbc | com.microsoft.sqlserver.jdbc |
@@ -121,7 +121,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### Google
 - **Core**: aop, guava, guice-assistedinject, guice-core, guice-grapher, guice-jmx, guice-jndi, guice-persist, guice-servlet
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | com.google.inject.extensions:guice-assistedinject | guiced.net.services:guice-assistedinject | com.google.inject.assistedinject |
 | com.google.inject:guice | guiced.net.services:guice | com.google.inject |
@@ -136,7 +136,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### Hibernate
 - **ORM**: hibernate-core, hibernate-jcache, hibernate-reactive, hibernate-validator
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.hibernate:hibernate-core | guiced.net.services:hibernate-core | org.hibernate.core |
 | org.hibernate:hibernate-jcache | guiced.net.services:hibernate-jcache | org.hibernate.jcache |
@@ -146,14 +146,14 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### JBoss
 - **Logging**: jboss-logmanager
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.jboss.logmanager:jboss-logmanager | com.guicedee.modules.services:jboss-logmanager | org.jboss.logmanager |
 
 #### JCache
 - **Caching**: cache-annotations-ri-common, cache-annotations-ri-guice, cache-api, hazelcast, hazelcast-hibernate
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.jsr107.ri:cache-annotations-ri-common | guiced.net.services:cache-annotations-ri-common | org.jsr107.ri.annotations.common |
 | org.jsr107.ri:cache-annotations-ri-guice | guiced.net.services:cache-annotations-ri-guice | org.jsr107.ri.annotations.guice |
@@ -164,7 +164,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### JNI
 - **Native Interface**: jna-platform, nrjavaserial
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | net.java.dev.jna:jna-platform | guiced.net.services:jna-platform | com.sun.jna.platform |
 | com.neuronrobotics:nrjavaserial | guiced.net.services:nrjavaserial | com.neuronrobotics.nrjavaserial |
@@ -172,21 +172,21 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### Jakarta
 - **Security**: jakarta-security-jacc
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | jakarta.security.jacc:jakarta.security.jacc-api | guiced.net.services:javax.security.jacc | jakarta.security.jacc.api |
 
 #### Libraries
 - **Transaction Management**: BitronixTransactionManager
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.codehaus.btm:btm | com.guicedee.modules.services:btm | org.codehaus.btm |
 
 - **Utility Libraries**: bcrypt, jandex, javassist, json, kafka-client, mapstruct, scram, uadetector-core, uadetector-resources
 - **Security APIs**: keycloak-api, oauth2-oidc-sdk
 
-| Original Coordinates | GuicedEE Coordinates | Module Name | Notes |
+| Original Coordinates | Guiced Coordinates | Module Name | Notes |
 |----------------------|----------------------|-------------| ------ |
 | at.favre.lib:bcrypt | guiced.net.services:bcrypt | at.favre.lib.bcrypt | |
 | ~~com.fazecast:jSerialComm~~ | ~~com.guicedee.modules.services:jserialcomm~~ | ~~io.jserialcomm~~ | Removed as of 2.11.2 - now properly modularized as `com.fazecast.jSerialComm` |
@@ -202,7 +202,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 - **Integration Libraries**: cloudevents, ibm-mq, rabbitmq-client
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | io.cloudevents:cloudevents-core | guiced.net.services:cloudevents | io.cloudevents |
 | com.ibm.mq:com.ibm.mq.jakarta.client | Former wrapper coordinate redirects to IBM’s original artifact | com.ibm.mq.jakarta (automatic module) |
@@ -211,20 +211,20 @@ These are shaded versions of third-party libraries with added module-info.java d
 
 - **Testing Libraries**: testcontainers
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.testcontainers:testcontainers | guiced.net.services:testcontainers | org.testcontainers |
 
 - **Document Processing**: openpdf, swagger
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | com.github.librepdf:openpdf | guiced.net.services:openpdf | com.lowagie.text |
 | io.swagger:swagger-core | guiced.net.services:swagger | io.swagger |
 
 - **GraphQL**: graphql-java, java-dataloader
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | com.graphql-java:graphql-java | guiced.net.services:graphql-java | com.graphqljava |
 | com.graphql-java:java-dataloader | guiced.net.services:java-dataloader | org.dataloader |
@@ -232,7 +232,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### MicroProfile
 - **Configuration**: config-core, metrics-core
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | org.eclipse.microprofile.config:microprofile-config-api | guiced.net.services:config-core | org.eclipse.microprofile.config |
 | org.eclipse.microprofile.metrics:microprofile-metrics-api | guiced.net.services:metrics-core | org.eclipse.microprofile.metrics |
@@ -249,7 +249,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 #### Vert.x
 - **Reactive**: vertx-mutiny, vertx-pg-client, vertx-rabbitmq, vertx-cassandra
 
-| Original Coordinates | GuicedEE Coordinates | Module Name |
+| Original Coordinates | Guiced Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | io.smallrye.reactive:smallrye-mutiny-vertx-core | guiced.net.services:vertx-mutiny | io.smallrye.mutiny.vertx.core |
 | io.vertx:vertx-pg-client | io.vertx:vertx-pg-client | io.vertx.pgclient |
@@ -276,9 +276,9 @@ The project provides proper JPMS modules through:
 
 ## Exclusions
 - **Excluded Components**: `guiced.net:client` should not be used with Junie.
-  - Note: guice-inject-client provides the interfaces and SPIs for GuicedEE to develop libraries that are loosely coupled.
+  - Note: guice-inject-client provides the interfaces and SPIs for Guiced to develop libraries that are loosely coupled.
   - It contains core interfaces like IGuiceModule, IGuiceProvider, IGuicePreStartup, IGuicePostStartup, etc.
-  - These interfaces enable the plugin architecture and dependency injection framework of GuicedEE.
+  - These interfaces enable the plugin architecture and dependency injection framework of Guiced.
 
 ## Implementation Notes
 1. All libraries maintain the same package structure as their original counterparts

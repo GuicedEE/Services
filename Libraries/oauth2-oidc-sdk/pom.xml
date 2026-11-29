@@ -12,7 +12,7 @@
     <version>2.7.0-SNAPSHOT</version>
     <description>
         A JPMS modularized shade of oauth2-oidc-sdk (com.nimbusds:oauth2-oidc-sdk) exposing the
-        oauth2.oidc.sdk module for GuicedEE and jlink. Includes content-type, lang-tag,
+        oauth2.oidc.sdk module for Guiced and jlink. Includes content-type, lang-tag,
         JSON Smart and Accessors Smart; reuses the native Nimbus JOSE/JWT and ASM modules.
     </description>
     <url>https://guicedee.com</url>

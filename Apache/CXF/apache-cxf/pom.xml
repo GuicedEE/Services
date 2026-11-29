@@ -243,7 +243,51 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <configuration>
+                    <sourceFileExcludes>
+                        <!-- The JDK owns this package. WSDL4J's sources include a legacy QName copy. -->
+                        <exclude>javax/xml/namespace/**</exclude>
+                    </sourceFileExcludes>
                     <additionalDependencies>
+                        <additionalDependency>
+                            <groupId>jakarta.servlet</groupId>
+                            <artifactId>jakarta.servlet-api</artifactId>
+                            <version>${jakarta.servlet.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.apache.cxf</groupId>
+                            <artifactId>cxf-rt-transports-http</artifactId>
+                            <version>${cxf.core.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.apache.cxf</groupId>
+                            <artifactId>cxf-rt-transports-local</artifactId>
+                            <version>${cxf.core.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.apache.cxf</groupId>
+                            <artifactId>cxf-tools-common</artifactId>
+                            <version>${cxf.core.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.apache.cxf</groupId>
+                            <artifactId>cxf-tools-validator</artifactId>
+                            <version>${cxf.core.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.apache.ws.commons.axiom</groupId>
+                            <artifactId>axiom-api</artifactId>
+                            <version>${axiom.api.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.glassfish.jaxb</groupId>
+                            <artifactId>jaxb-xjc</artifactId>
+                            <version>${jakarta.xml.jaxb.glassfish.api.version}</version>
+                        </additionalDependency>
+                        <additionalDependency>
+                            <groupId>org.springframework</groupId>
+                            <artifactId>spring-webmvc</artifactId>
+                            <version>${spring.version}</version>
+                        </additionalDependency>
                         <additionalDependency>
                             <groupId>org.springframework</groupId>
                             <artifactId>spring-beans</artifactId>

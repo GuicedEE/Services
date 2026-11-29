@@ -1,4 +1,4 @@
-name: Build GuicedEE Modular Services
+name: Build Guiced Modular Services
 on:
   workflow_dispatch:
     inputs:

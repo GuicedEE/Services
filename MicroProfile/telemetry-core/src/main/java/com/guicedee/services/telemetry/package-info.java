@@ -1,7 +1,7 @@
 /**
- * OpenTelemetry shaded core library for GuicedEE.
+ * OpenTelemetry shaded core library for Guiced.
  * <p>
  * Provides the OpenTelemetry API, SDK, exporters, and Vert.x integration
- * repackaged as a single module for use within the GuicedEE framework.
+ * repackaged as a single module for use within the Guiced framework.
  */
 package com.guicedee.services.telemetry;
