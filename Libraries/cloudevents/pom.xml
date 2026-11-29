@@ -122,14 +122,14 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>tests-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>

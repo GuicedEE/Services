@@ -101,7 +101,7 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>apache-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>

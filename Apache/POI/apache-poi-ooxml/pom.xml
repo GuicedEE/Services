@@ -256,7 +256,7 @@ limitations under the License.
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>apache-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
@@ -264,7 +264,7 @@ limitations under the License.
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
