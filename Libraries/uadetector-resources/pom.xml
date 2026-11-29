@@ -4,11 +4,11 @@
     <parent>
         <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>uadetector-resources</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
     <name>net.sf.uadetector.resources</name>
     <description>This package contains a verified version of the data file from http://user-agent-string.info. During
         the verification process the data are
@@ -17,6 +17,19 @@
         having to release a new implementation.
     </description>
     <packaging>jar</packaging>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>Creative Commons Attribution 3.0 Unported (UAS data)</name>
+            <url>https://creativecommons.org/licenses/by/3.0/</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>

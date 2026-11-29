@@ -4,15 +4,28 @@
     <parent>
         <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>nrjavaserial</artifactId>
     <!--<version>${nrjavaserial.version}</version>-->
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>nrjavaserial</name>
     <url>https://guicedee.com</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>GNU Lesser General Public License 2.1 or later with RXTX linking exception (RXTX sources)</name>
+            <url>https://github.com/NeuronRobotics/nrjavaserial</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>

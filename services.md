@@ -205,7 +205,7 @@ These are shaded versions of third-party libraries with added module-info.java d
 | Original Coordinates | GuicedEE Coordinates | Module Name |
 |----------------------|----------------------|-------------|
 | io.cloudevents:cloudevents-core | guiced.net.services:cloudevents | io.cloudevents |
-| com.ibm.mq:com.ibm.mq.jakarta.client | guiced.net.services:com.ibm.mq.jakarta.client | com.ibm.mq.jakarta |
+| com.ibm.mq:com.ibm.mq.jakarta.client | Former wrapper coordinate redirects to IBM’s original artifact | com.ibm.mq.jakarta (automatic module) |
 | com.rabbitmq:amqp-client | guiced.net.services:amqp-client | com.rabbitmq.client |
 | org.apache.kafka:kafka-client | guiced.net.services:kafka-client | org.apache.kafka.clients |
 

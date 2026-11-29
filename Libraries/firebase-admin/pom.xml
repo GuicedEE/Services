@@ -4,12 +4,12 @@
     <parent>
         <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>firebase-admin</artifactId>
     <name>firebase.admin</name>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>
@@ -34,6 +34,22 @@
                             <goal>shade</goal>
                         </goals>
                         <configuration>
+                            <filters combine.children="append">
+                                <filter>
+                                    <artifact>com.fasterxml.woodstox:woodstox-core</artifact>
+                                    <excludes>
+                                        <!-- Keep StAX parsing. The optional MSV schema providers embed ISO RELAX. -->
+                                        <exclude>com/ctc/wstx/msv/**</exclude>
+                                        <exclude>com/ctc/wstx/shaded/msv*/**</exclude>
+                                        <exclude>META-INF/maven/com.sun.xml.bind.jaxb/isorelax/**</exclude>
+                                        <exclude>META-INF/maven/net.java.dev.msv/**</exclude>
+                                        <exclude>META-INF/services/com.ctc.wstx.shaded.msv.*</exclude>
+                                        <exclude>META-INF/services/org.codehaus.stax2.validation.XMLValidationSchemaFactory</exclude>
+                                        <exclude>META-INF/services/org.codehaus.stax2.validation.XMLValidationSchemaFactory.relaxng</exclude>
+                                        <exclude>META-INF/services/org.codehaus.stax2.validation.XMLValidationSchemaFactory.w3c</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
                             <relocations combine.self="override">
                                 <relocation>
                                     <pattern>io</pattern>

@@ -2,7 +2,7 @@
 
 Source: https://github.com/mojohaus/flatten-maven-plugin, tag `1.8.0`, commit `1b211937fc61b40e1c38a59fb882c0910032b089` (Apache-2.0; upstream license and notices retained).
 
-Coordinates: `guiced.net.maven:flatten-maven-plugin:2.0`.
+Development coordinates: `guiced.net.maven:flatten-maven-plugin:2.7.0-SNAPSHOT`.
 
 This build tool intentionally uses the independent upstream MojoHaus parent. It must be installed before the GuicedEE BOM/parent reactor and must not inherit or import those projects.
 

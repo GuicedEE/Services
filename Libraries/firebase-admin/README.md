@@ -30,3 +30,5 @@ SDK source projects are excluded from the documentation scope. Generated shaded
 source archives, extracted sources and old API pages are cleared at initialize
 to prevent stale relocations or pages from surviving incremental builds.
 Javadoc failures remain fatal; no skip flag is required.
+
+The bundled Woodstox supports StAX parsing and DTD validation. Relax NG and XML Schema validation providers are omitted because their embedded ISO RELAX artifact does not declare its license.

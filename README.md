@@ -10,9 +10,9 @@ A collection of popular third-party libraries repackaged with full **JPMS `modul
 
 Each service module provides proper `exports`, `requires`, `opens`, and `provides` directives, allowing libraries that ship as automatic or unnamed modules to work seamlessly on the module path alongside the rest of the GuicedEE ecosystem.
 
-## Upcoming in 2.6.0
+## Service wrappers in 2.7.0-SNAPSHOT
 
-New wrappers are prepared for the next release; they are not yet announced as published 2.6.0 artifacts. All use `com.guicedee.modules.services` and BOM-managed versions.
+These wrappers use `guiced.net.services` and versions managed by `guiced.net:bom:2.7.0-SNAPSHOT`.
 
 | Artifact | JPMS module | Documentation |
 |---|---|---|
@@ -61,6 +61,6 @@ module my.app {
 
 PRs welcome — especially for adding `module-info.java` descriptors to libraries that don't yet have them.
 
-## 📄 License
+## License
 
-[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+GuicedEE wrapper code is available under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), except where a module or source file specifies other terms. Bundled libraries, native binaries, and data retain their upstream terms. Consult each artifact's POM and the license and notice files in its JAR, including files under `META-INF/guicedee/`.

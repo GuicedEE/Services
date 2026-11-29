@@ -4,12 +4,12 @@
     <parent>
         <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>graphql-java</artifactId>
     <name>com.graphqljava</name>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
     <description>
         A JPMS modularized shade of GraphQL-Java (com.graphql-java:graphql-java) exposing the
         com.graphqljava module for a clean GuicedEE / jlink pipeline. ANTLR remains relocated
@@ -22,8 +22,13 @@
     <url>https://guicedee.com</url>
     <licenses>
         <license>
-            <name>The Apache Software License, Version 2.0</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>BSD 3-Clause License (ANTLR runtime)</name>
+            <url>https://opensource.org/license/bsd-3-clause</url>
             <distribution>repo</distribution>
         </license>
     </licenses>

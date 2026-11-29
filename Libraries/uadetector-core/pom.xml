@@ -4,16 +4,29 @@
     <parent>
         <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>uadetector-core</artifactId>
     <name>net.sf.uadetector.core</name>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
     <description>The UADetector core library includes the API and implementation to read the detection information and
         the functions to identify User-Agents, but not the database (also known as UAS data). The UAS data can be found
         in the resources module.
     </description>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>Creative Commons Attribution-ShareAlike 3.0 Unported (NaturalOrderComparator)</name>
+            <url>https://creativecommons.org/licenses/by-sa/3.0/</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>

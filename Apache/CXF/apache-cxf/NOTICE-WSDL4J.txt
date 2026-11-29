@@ -1,0 +1,2 @@
+This artifact includes WSDL4J 1.6.3 under the Common Public License 1.0.
+The upstream source is available at https://sourceforge.net/projects/wsdl4j/files/WSDL4J/1.6.3/.

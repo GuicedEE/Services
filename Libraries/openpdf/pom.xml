@@ -4,14 +4,42 @@
     <parent>
         <groupId>guiced.net</groupId>
         <artifactId>parent</artifactId>
-        <version>2.6.0</version>
+        <version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.services</groupId>
     <artifactId>openpdf</artifactId>
     <!--<version>${openpdf.version}</version>-->
     <packaging>jar</packaging>
     <name>OpenPDF</name>
-    <version>2.6.0</version>
+    <version>2.7.0-SNAPSHOT</version>
+
+    <licenses>
+        <license>
+            <name>Mozilla Public License 2.0 (OpenPDF option)</name>
+            <url>https://www.mozilla.org/MPL/2.0/</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>GNU Lesser General Public License 2.1 or later (OpenPDF option)</name>
+            <url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>Mozilla Public License 1.1 (juniversalchardet option)</name>
+            <url>https://www.mozilla.org/MPL/1.1/</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>GNU General Public License 2.0 or later (juniversalchardet option)</name>
+            <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>GNU Lesser General Public License 2.1 or later (juniversalchardet option)</name>
+            <url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>
