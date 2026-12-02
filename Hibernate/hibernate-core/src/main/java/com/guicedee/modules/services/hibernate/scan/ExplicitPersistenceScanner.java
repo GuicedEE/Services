@@ -172,7 +172,7 @@ final class ExplicitPersistenceScanner implements org.hibernate.boot.archive.sca
     private static URL resourceAt(URL location, String path) {
         try {
             String base = location.toExternalForm();
-            if (base.matches("resource:/[0-9]+/?")) {
+            if ("resource".equals(location.getProtocol()) && location.getPath().matches("/[0-9]+/?")) {
                 // GraalVM's resource URL handler separates the archive root ID from the path with !/.
                 base = base.replaceFirst("/?$", "!/");
             } else if (base.endsWith(".jar") || base.endsWith(".zip")) base = "jar:" + base + "!/";
