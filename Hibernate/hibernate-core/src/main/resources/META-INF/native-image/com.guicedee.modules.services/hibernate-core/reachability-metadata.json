@@ -194,6 +194,20 @@
       "condition": {
         "typeReached": "org.hibernate.accessor.spi.AccessorConfiguration"
       }
+    },
+    {
+      "type": "java.lang.Module",
+      "methods": [
+        {
+          "name": "addReads",
+          "parameterTypes": [
+            "java.lang.Module"
+          ]
+        }
+      ],
+      "condition": {
+        "typeReached": "org.hibernate.accessor.spi.AccessorConfiguration"
+      }
     }
   ],
   "resources": [

@@ -362,6 +362,17 @@
           ]
         }
       ]
+    },
+    {
+      "type": "org.hibernate.tool.schema.internal.SchemaManagementLogging_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
     }
   ]
 }
