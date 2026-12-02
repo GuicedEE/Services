@@ -1,7 +1,7 @@
 {
   "reflection": [
     {
-      "type": "org.hibernate.reactive.persister.collection.impl.ReactiveOneToManyPersister",
+      "type": "org.hibernate.reactive.persister.collection.internal.ReactiveOneToManyPersister",
       "methods": [
         {
           "name": "<init>",
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "type": "org.hibernate.reactive.persister.entity.impl.ReactiveSingleTableEntityPersister",
+      "type": "org.hibernate.reactive.persister.entity.internal.ReactiveSingleTableEntityPersister",
       "methods": [
         {
           "name": "<init>",

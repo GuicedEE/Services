@@ -65,7 +65,7 @@ class EntityInstantiatorTest {
     }
 
     @SuppressWarnings("unchecked")
-    private static EntityInstantiator instantiator(boolean optimized, Class<?> type, IGuiceContext context) {
+    private static EntityInstantiator instantiator(Class<?> type, IGuiceContext context) {
         var mapping = org.mockito.Mockito.mock(RootClass.class);
         org.mockito.Mockito.doReturn(type).when(mapping).getMappedClass();
         JavaType<?> javaType = (JavaType<?>) Proxy.newProxyInstance(
@@ -87,30 +87,26 @@ class EntityInstantiatorTest {
                     case "getBytecodeEnhancementMetadata" -> enhancement;
                     default -> throw new AssertionError(method.getName());
                 });
-        return optimized
-                ? new EntityInstantiatorPojoOptimized(persister, mapping, javaType, null, context)
-                : new EntityInstantiatorPojoStandard(persister, mapping, javaType, context);
+        return new EntityInstantiatorPojoStandard(persister, mapping, javaType, context);
     }
 
     @Test
-    void bothInstantiatorsRetainBindingOverridesAndMemberInjection() {
+    void instantiatorRetainsBindingOverridesAndMemberInjection() {
         var dependency = new Dependency();
         var injector = Guice.createInjector(binder -> {
             binder.bind(Dependency.class).toInstance(dependency);
             binder.bind(Entity.class).to(Replacement.class);
         });
-        for (boolean optimized : new boolean[] {false, true}) {
-            var calls = new AtomicInteger();
-            var factory = instantiator(optimized, Entity.class, context(injector, calls));
-            assertEquals(0, calls.get());
-            var first = (Entity) factory.instantiate();
-            var second = (Entity) factory.instantiate();
-            assertInstanceOf(Replacement.class, first);
-            assertSame(dependency, first.dependency);
-            assertSame(dependency, second.dependency);
-            assertNotSame(first, second);
-            assertEquals(1, calls.get());
-        }
+        var calls = new AtomicInteger();
+        var factory = instantiator(Entity.class, context(injector, calls));
+        assertEquals(0, calls.get());
+        var first = (Entity) factory.instantiate();
+        var second = (Entity) factory.instantiate();
+        assertInstanceOf(Replacement.class, first);
+        assertSame(dependency, first.dependency);
+        assertSame(dependency, second.dependency);
+        assertNotSame(first, second);
+        assertEquals(1, calls.get());
     }
 
     @Test
@@ -120,43 +116,39 @@ class EntityInstantiatorTest {
             provisions.incrementAndGet();
             return new Entity();
         }));
-        var factory = instantiator(false, Entity.class, context(injector, new AtomicInteger()));
+        var factory = instantiator(Entity.class, context(injector, new AtomicInteger()));
         assertNotSame(factory.instantiate(), factory.instantiate());
         assertEquals(2, provisions.get());
         var scoped = Guice.createInjector(binder -> binder.bind(Entity.class).in(Scopes.SINGLETON));
-        factory = instantiator(true, Entity.class, context(scoped, new AtomicInteger()));
+        factory = instantiator(Entity.class, context(scoped, new AtomicInteger()));
         assertSame(factory.instantiate(), factory.instantiate());
     }
 
     @Test
     void enhancementInterceptorsRemainSeparateForEachInstance() {
-        for (boolean optimized : new boolean[] {false, true}) {
-            var factory = instantiator(optimized, Enhanced.class, context(Guice.createInjector(), new AtomicInteger()));
-            var first = (Enhanced) factory.instantiate();
-            var second = (Enhanced) factory.instantiate();
-            assertInstanceOf(LazyAttributeLoadingInterceptor.class, first.$$_hibernate_getInterceptor());
-            assertNotSame(first.$$_hibernate_getInterceptor(), second.$$_hibernate_getInterceptor());
-            assertNotNull(first.dependency);
-        }
+        var factory = instantiator(Enhanced.class, context(Guice.createInjector(), new AtomicInteger()));
+        var first = (Enhanced) factory.instantiate();
+        var second = (Enhanced) factory.instantiate();
+        assertInstanceOf(LazyAttributeLoadingInterceptor.class, first.$$_hibernate_getInterceptor());
+        assertNotSame(first.$$_hibernate_getInterceptor(), second.$$_hibernate_getInterceptor());
+        assertNotNull(first.dependency);
     }
 
     @Test
     void invalidTypesDoNotResolveProviders() {
         var calls = new AtomicInteger();
         var context = context(Guice.createInjector(), calls);
-        for (boolean optimized : new boolean[] {false, true}) {
-            var factory = instantiator(optimized, AbstractEntity.class, context);
-            assertThrows(InstantiationException.class, factory::instantiate);
-        }
-        var factory = instantiator(false, NoDefault.class, context);
+        var factory = instantiator(AbstractEntity.class, context);
         assertThrows(InstantiationException.class, factory::instantiate);
+        var withoutConstructor = instantiator(NoDefault.class, context);
+        assertThrows(InstantiationException.class, withoutConstructor::instantiate);
         assertEquals(0, calls.get());
     }
 
     @Test
     void concurrentFirstUseResolvesOneProvider() throws Exception {
         var calls = new AtomicInteger();
-        var factory = instantiator(false, Entity.class, context(Guice.createInjector(), calls));
+        var factory = instantiator(Entity.class, context(Guice.createInjector(), calls));
         try (var executor = Executors.newFixedThreadPool(8)) {
             var results = new java.util.ArrayList<java.util.concurrent.Future<Object>>();
             for (int i = 0; i < 40; i++) results.add(executor.submit(factory::instantiate));
@@ -169,9 +161,8 @@ class EntityInstantiatorTest {
 
     @Test
     void bindingsAreNotSharedBetweenFactories() {
-        var first = instantiator(false, Entity.class, context(Guice.createInjector(), new AtomicInteger()));
+        var first = instantiator(Entity.class, context(Guice.createInjector(), new AtomicInteger()));
         var second = instantiator(
-                false,
                 Entity.class,
                 context(
                         Guice.createInjector(binder -> binder.bind(Entity.class).to(Replacement.class)),

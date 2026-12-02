@@ -85,8 +85,12 @@
                         <configuration>
                             <relocations combine.children="append">
                                 <relocation>
-                                    <pattern>org.hibernate.reactive.provider.impl.shade</pattern>
-                                    <shadedPattern>org.hibernate.reactive.provider.impl</shadedPattern>
+                                    <pattern>org.hibernate.reactive.loader.ast.internal.shade</pattern>
+                                    <shadedPattern>org.hibernate.reactive.loader.ast.internal</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>org.hibernate.reactive.provider.internal.shade</pattern>
+                                    <shadedPattern>org.hibernate.reactive.provider.internal</shadedPattern>
                                 </relocation>
                             </relocations>
                             <artifactSet>
@@ -138,8 +142,8 @@
                         </goals>
                         <configuration>
                             <target>
-                                <delete file="target/source-output/org/hibernate/reactive/event/impl/DefaultReactiveLockEventListener.java" failonerror="false" />
-                                <delete file="target/source-output/org/hibernate/reactive/event/impl/DefaultReactiveRefreshEventListener.java" failonerror="false" />
+                                <delete file="target/source-output/org/hibernate/reactive/event/internal/DefaultReactiveLockEventListener.java" failonerror="false" />
+                                <delete file="target/source-output/org/hibernate/reactive/event/internal/DefaultReactiveRefreshEventListener.java" failonerror="false" />
                             </target>
                         </configuration>
                     </execution>

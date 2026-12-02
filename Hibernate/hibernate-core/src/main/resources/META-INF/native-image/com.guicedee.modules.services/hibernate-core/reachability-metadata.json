@@ -172,13 +172,28 @@
       ]
     },
     {
-      "type": "jakarta.persistence.spi.PersistenceUnitTransactionType",
+      "type": "jakarta.persistence.PersistenceUnitTransactionType",
       "methods": [
         {
           "name": "values",
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "type": "java.lang.reflect.AccessibleObject",
+      "methods": [
+        {
+          "name": "setAccessible",
+          "parameterTypes": [
+            "java.lang.reflect.AccessibleObject[]",
+            "boolean"
+          ]
+        }
+      ],
+      "condition": {
+        "typeReached": "org.hibernate.accessor.spi.AccessorConfiguration"
+      }
     }
   ],
   "resources": [
@@ -193,6 +208,10 @@
     {
       "module": "org.hibernate.orm.core",
       "glob": "org/hibernate/xsd/cfg/configuration-3.2.0.xsd"
+    },
+    {
+      "module": "org.hibernate.orm.core",
+      "glob": "org/hibernate/xsd/cfg/configuration-8.0.xsd"
     }
   ]
 }

@@ -265,7 +265,7 @@
       ]
     },
     {
-      "type": "org.hibernate.query.hql.HqlLogging_$logger",
+      "type": "org.hibernate.query.hql.internal.HqlLogging_$logger",
       "methods": [
         {
           "name": "<init>",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "type": "org.hibernate.sql.results.LoadingLogger_$logger",
+      "type": "org.hibernate.sql.results.internal.LoadingLogger_$logger",
       "methods": [
         {
           "name": "<init>",
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "type": "org.hibernate.sql.results.ResultsLogger_$logger",
+      "type": "org.hibernate.sql.results.internal.ResultsLogger_$logger",
       "methods": [
         {
           "name": "<init>",

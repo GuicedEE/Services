@@ -1,7 +1,11 @@
 {
   "reflection": [
     {
-      "type": "org.hibernate.reactive.logging.impl.Log_$logger",
+      "type": "org.hibernate.query.sql.internal.NativeQueryImpl",
+      "fields": [{"name": "parameterOccurrences"}]
+    },
+    {
+      "type": "org.hibernate.reactive.logging.internal.Log_$logger",
       "methods": [
         {
           "name": "<init>",

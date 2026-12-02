@@ -1,6 +1,7 @@
 module org.hibernate.validator {
     requires transitive jakarta.validation;
     requires org.jboss.logging;
+    requires org.hibernate.accessor;
     requires transitive java.xml;
     requires com.fasterxml.classmate;
     requires static jakarta.persistence;
@@ -10,6 +11,7 @@ module org.hibernate.validator {
     requires java.compiler;
 
     exports org.hibernate.validator;
+    exports org.hibernate.validator.spi.bean;
     exports org.hibernate.validator.spi.cfg;
     exports org.hibernate.validator.spi.group;
     exports org.hibernate.validator.spi.resourceloading;
@@ -34,6 +36,7 @@ module org.hibernate.validator {
     exports org.hibernate.validator.internal.util.logging to
             org.jboss.logging;
 
+    uses org.hibernate.validator.spi.bean.BeanConfigurer;
     uses org.hibernate.validator.spi.cfg.ConstraintMappingContributor;
     uses org.hibernate.validator.spi.group.DefaultGroupSequenceProvider;
     uses org.hibernate.validator.spi.resourceloading.ResourceBundleLocator;

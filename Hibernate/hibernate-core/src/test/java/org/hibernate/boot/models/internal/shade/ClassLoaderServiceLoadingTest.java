@@ -75,7 +75,7 @@ class ClassLoaderServiceLoadingTest {
             var loading = new ClassLoaderServiceLoading(service);
             assertSame(String[].class, loading.classForName("[Ljava.lang.String;"));
             assertSame(int[].class, loading.classForName("[I"));
-            assertThrows(ClassLoadingException.class, () -> loading.classForName("missing.MetadataType"));
+            assertThrows(org.hibernate.models.UnknownClassException.class, () -> loading.classForName("missing.MetadataType"));
             assertNull(loading.findClassForName("missing.MetadataType"));
         } finally {
             service.stop();

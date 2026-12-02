@@ -1,7 +1,7 @@
 {
   "reflection": [
     {
-      "type": "org.hibernate.boot.archive.scan.internal.ScannerLogger_$logger",
+      "type": "org.hibernate.boot.scan.internal.ScannerLogger_$logger",
       "methods": [
         {
           "name": "<init>",

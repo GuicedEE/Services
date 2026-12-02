@@ -11,6 +11,7 @@ import org.hibernate.boot.registry.classloading.internal.ClassLoaderServiceImpl;
 import org.hibernate.boot.registry.classloading.spi.ClassLoaderService;
 import org.hibernate.boot.registry.classloading.spi.ClassLoadingException;
 import org.hibernate.models.spi.ClassLoading;
+import org.hibernate.models.UnknownClassException;
 
 /**
  * Loads metadata types without running static initializers. Instantiation and
@@ -28,8 +29,8 @@ public class ClassLoaderServiceLoading implements ClassLoading {
 
     @Override
     public <T> Class<T> classForName(String name) {
-        if (!standardLoader) return classLoaderService.classForName(name);
         try {
+            if (!standardLoader) return classLoaderService.classForName(name);
             return classLoaderService.workWithClassLoader(loader -> {
                 try {
                     @SuppressWarnings("unchecked")
@@ -40,17 +41,34 @@ public class ClassLoaderServiceLoading implements ClassLoading {
                 }
             });
         } catch (ClassLoadingException failure) {
+            if (isMissingClass(failure.getCause())) throw new UnknownClassException(failure.getMessage(), failure);
             throw failure;
         } catch (Exception | LinkageError failure) {
             throw new ClassLoadingException("Unable to load class [" + name + "]", failure);
         }
     }
 
+    private static boolean isMissingClass(Throwable failure) {
+        if ( !(failure instanceof ClassNotFoundException) ) {
+            return false;
+        }
+        if ( failure.getCause() != null && !isMissingClass( failure.getCause() ) ) {
+            return false;
+        }
+        // The aggregated loader retains failures from individual loaders as suppressed exceptions.
+        for ( var suppressed : failure.getSuppressed() ) {
+            if ( !isMissingClass( suppressed ) ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @Override
     public <T> Class<T> findClassForName(String name) {
         try {
             return classForName(name);
-        } catch (ClassLoadingException missing) {
+        } catch (UnknownClassException | ClassLoadingException missing) {
             return null;
         }
     }

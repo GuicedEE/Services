@@ -21,7 +21,7 @@ import org.hibernate.engine.spi.LoadQueryInfluencers;
 import org.hibernate.engine.spi.SharedSessionContractImplementor;
 import org.hibernate.loader.ast.spi.CascadingFetchProfile;
 import org.hibernate.metamodel.mapping.EntityMappingType;
-import org.hibernate.sql.ast.spi.SqlAliasBaseManager;
+import org.hibernate.sql.ast.spi.creation.SqlAliasBaseManager;
 import org.hibernate.sql.exec.spi.JdbcParametersList;
 
 /**
@@ -89,8 +89,7 @@ public class SingleIdEntityLoaderStandardImpl<T> extends SingleIdEntityLoaderSup
             // properly restrict the SQL/JDBC results.  For this reason it has higher
             // precedence than even "internal" fetch profiles.
             return loadPlanCreator.apply(lockOptions, influencers);
-        } else if (influencers.getTemporalIdentifier() != null
-                && getLoadable().getEntityPersister().getAuditMapping() != null) {
+        } else if (influencers.getTemporalIdentifier() != null) {
             // Audit context requires a fresh plan that excludes @Audited.Excluded
             // columns (which don't exist in the audit table)
             return loadPlanCreator.apply(lockOptions, influencers);

@@ -122,7 +122,7 @@
       ]
     },
     {
-      "type": "org.hibernate.metamodel.mapping.MappingModelCreationLogging_$logger",
+      "type": "org.hibernate.metamodel.mapping.internal.MappingModelCreationLogging_$logger",
       "methods": [
         {
           "name": "<init>",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "type": "org.hibernate.query.QueryLogging_$logger",
+      "type": "org.hibernate.query.internal.QueryLogging_$logger",
       "methods": [
         {
           "name": "<init>",
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "type": "org.hibernate.sql.ast.tree.SqlAstTreeLogger_$logger",
+      "type": "org.hibernate.sql.ast.internal.SqlAstTreeLogger_$logger",
       "methods": [
         {
           "name": "<init>",

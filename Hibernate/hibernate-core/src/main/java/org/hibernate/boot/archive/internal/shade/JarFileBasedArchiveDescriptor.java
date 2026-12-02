@@ -8,7 +8,13 @@ package org.hibernate.boot.archive.internal.shade;
 
 import com.guicedee.client.IGuiceContext;
 import io.github.classgraph.Resource;
+import com.guicedee.modules.services.hibernate.scan.ExplicitPersistenceScanner;
 import org.hibernate.boot.archive.spi.*;
+import org.hibernate.boot.archive.internal.AbstractArchiveDescriptor;
+import org.hibernate.boot.archive.internal.ArchiveHelper;
+import org.hibernate.boot.archive.internal.NestedJarDescriptor;
+import java.net.MalformedURLException;
+import java.util.function.Consumer;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -58,16 +64,14 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor {
     }
 
     @Override
-    public void visitArchive(ArchiveContext context) {
+    public void visitClassEntries(Consumer<ArchiveEntry> consumer) {
         for (Resource resource : getArchiveResources()) {
             final String name = normalizePathName(resource.getPathRelativeToContainer());
-            if (getEntryBasePrefix() != null && !name.startsWith(getEntryBasePrefix())) {
+            if (!name.endsWith(".class") || (getEntryBasePrefix() != null && !name.startsWith(getEntryBasePrefix()))) {
                 continue;
             }
 
-            final ArchiveEntry entry = toArchiveEntry(resource, name);
-            final ArchiveEntryHandler entryHandler = context.obtainArchiveEntryHandler(entry);
-            entryHandler.handleEntry(entry, context);
+            consumer.accept(toArchiveEntry(resource, name));
         }
     }
 
@@ -127,6 +131,11 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor {
 
         return new ArchiveEntry() {
             @Override
+            public URI getUri() {
+                return resource.getURI();
+            }
+
+            @Override
             public String getName() {
                 return name;
             }
@@ -141,5 +150,21 @@ public class JarFileBasedArchiveDescriptor extends AbstractArchiveDescriptor {
                 return inputStreamAccess;
             }
         };
+    }
+
+    @Override
+    public ArchiveDescriptor resolveJarFileReference(String reference) {
+        String path = getEntryBasePrefix() == null ? reference : getEntryBasePrefix() + reference;
+        URI entry = ExplicitPersistenceScanner.resourceAt(getArchiveUrl(), path);
+        if (entry != null) {
+            try {
+                return new NestedJarDescriptor(entry.toURL());
+            } catch (MalformedURLException failure) {
+                throw new ArchiveException("Invalid nested jar reference " + reference, failure);
+            }
+        }
+        ArchiveDescriptor archive = ArchiveHelper.standardJarFileReferenceResolution(reference, archiveDescriptorFactory);
+        if (archive == null) throw new ArchiveException("Unable to resolve <jar-file/> reference " + reference);
+        return archive;
     }
 }

@@ -8,6 +8,7 @@ package org.hibernate.metamodel.internal.shade;
 
 import com.guicedee.client.IGuiceContext;
 import org.hibernate.InstantiationException;
+import org.hibernate.accessor.AccessorFactory;
 import org.hibernate.PropertyNotFoundException;
 import org.hibernate.mapping.PersistentClass;
 import org.hibernate.metamodel.internal.AbstractEntityInstantiatorPojo;
@@ -27,7 +28,7 @@ public class EntityInstantiatorPojoStandard extends AbstractEntityInstantiatorPo
     private final GuiceEntityProvider entityProvider;
 
     public EntityInstantiatorPojoStandard(
-            EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType) {
+            EntityPersister persister, PersistentClass persistentClass, JavaType<?> javaType, AccessorFactory accessorFactory) {
         this(persister, persistentClass, javaType, IGuiceContext.instance());
     }
 

@@ -1,4 +1,4 @@
-package org.hibernate.reactive.provider.impl.shade;
+package org.hibernate.reactive.provider.internal.shade;
 
 import jakarta.persistence.PersistenceException;
 import java.util.HashMap;
@@ -6,7 +6,7 @@ import org.hibernate.boot.spi.MetadataImplementor;
 import org.hibernate.boot.spi.SessionFactoryBuilderImplementor;
 import org.hibernate.boot.spi.SessionFactoryOptions;
 import org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl;
-import org.hibernate.reactive.session.impl.ReactiveSessionFactoryImpl;
+import org.hibernate.reactive.session.internal.ReactiveSessionFactoryImpl;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

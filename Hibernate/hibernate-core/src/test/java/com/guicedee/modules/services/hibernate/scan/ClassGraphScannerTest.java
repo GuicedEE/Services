@@ -5,10 +5,6 @@ import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ScanResult;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import org.hibernate.boot.archive.scan.spi.ClassDescriptor;
-import org.hibernate.boot.archive.scan.spi.ScanEnvironment;
-import org.hibernate.boot.archive.scan.spi.ScanOptions;
-import org.hibernate.boot.archive.scan.spi.ScanParameters;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -47,9 +43,8 @@ class ClassGraphScannerTest {
                     new Class<?>[] {IGuiceContext.class},
                     (proxy, method, arguments) -> "getScanResult".equals(method.getName()) ? scan : null);
             var result = new ClassGraphScanner(context)
-                    .scan(environment(archive.toUri().toURL()), options(), new ScanParameters() {});
-            assertTrue(result.getLocatedClasses().stream()
-                    .anyMatch(descriptor -> descriptor.getName().equals(TestEntity.class.getName())));
+                    .scan(archive.toUri().toURL());
+            assertTrue(result.discoveredClasses().contains(TestEntity.class.getName()));
         }
     }
 
@@ -71,12 +66,10 @@ class ClassGraphScannerTest {
                     .getClassInfo(TestEntity.class.getName())
                     .getClasspathElementURI()
                     .toURL();
-            org.hibernate.boot.archive.scan.spi.ScanResult result =
-                    new ClassGraphScanner(context).scan(environment(rootUrl), options(), new ScanParameters() {});
+            var result =
+                    new ClassGraphScanner(context).scan(rootUrl);
 
-            assertTrue(result.getLocatedClasses().stream()
-                    .anyMatch(descriptor -> descriptor.getName().equals(TestEntity.class.getName())
-                            && descriptor.getCategorization() == ClassDescriptor.Categorization.MODEL));
+            assertTrue(result.discoveredClasses().contains(TestEntity.class.getName()));
         }
     }
 
@@ -98,55 +91,11 @@ class ClassGraphScannerTest {
                     .getClassInfo(ClassGraphScannerTest.class.getName())
                     .getClasspathElementURI()
                     .toURL();
-            org.hibernate.boot.archive.scan.spi.ScanResult result =
-                    new ClassGraphScanner(context).scan(environment(rootUrl), options(), new ScanParameters() {});
+            var result =
+                    new ClassGraphScanner(context).scan(rootUrl);
 
-            assertTrue(result.getLocatedPackages().stream()
-                    .anyMatch(descriptor -> descriptor.getName().equals(ClassGraphScannerTest.class.getPackageName())));
+            assertTrue(result.discoveredPackages().contains(getClass().getPackageName()));
         }
-    }
-
-    private static ScanEnvironment environment(URL rootUrl) {
-        return new ScanEnvironment() {
-            @Override
-            public URL getRootUrl() {
-                return rootUrl;
-            }
-
-            @Override
-            public List<URL> getNonRootUrls() {
-                return List.of();
-            }
-
-            @Override
-            public List<String> getExplicitlyListedClassNames() {
-                return List.of();
-            }
-
-            @Override
-            public List<String> getExplicitlyListedMappingFiles() {
-                return List.of();
-            }
-        };
-    }
-
-    private static ScanOptions options() {
-        return new ScanOptions() {
-            @Override
-            public boolean canDetectUnlistedClassesInRoot() {
-                return true;
-            }
-
-            @Override
-            public boolean canDetectUnlistedClassesInNonRoot() {
-                return false;
-            }
-
-            @Override
-            public boolean canDetectHibernateMappingFiles() {
-                return false;
-            }
-        };
     }
 
     @Entity

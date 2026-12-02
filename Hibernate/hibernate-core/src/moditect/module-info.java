@@ -19,6 +19,8 @@ module org.hibernate.orm.core {
     //	requires javassist;
     requires static antlr;
     requires java.desktop;
+    requires org.hibernate.accessor;
+    requires org.hibernate.accessor.bytebuddy;
     requires net.bytebuddy;
 
     //	requires java.management;
@@ -52,7 +54,6 @@ module org.hibernate.orm.core {
     // 6.4
     uses org.hibernate.bytecode.spi.BytecodeProvider;
     uses org.hibernate.boot.model.TypeContributor;
-    uses org.hibernate.boot.model.IdGeneratorStrategyInterpreter;
 
     opens org.hibernate.internal to
             org.jboss.logging;
@@ -77,12 +78,6 @@ module org.hibernate.orm.core {
             org.jboss.logging,
             org.hibernate.reactive;
     exports org.hibernate.metamodel.mapping to
-            org.jboss.logging,
-            org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree to
-            org.jboss.logging;
-
-    opens org.hibernate.sql.ast.tree to
             org.jboss.logging,
             org.hibernate.reactive;
 
@@ -137,7 +132,7 @@ module org.hibernate.orm.core {
     // exports org.hibernate.jpa.boot.spi;
     // exports org.hibernate.boot.internal;
     // exports org.hibernate.boot.archive.internal;
-    exports org.hibernate.boot.archive.scan.spi;
+    exports org.hibernate.boot.scan.spi;
     // exports org.hibernate.boot.archive.scan.internal;
     exports org.hibernate.boot.archive.spi;
     // exports org.hibernate.boot.cfgxml.internal;
@@ -206,11 +201,11 @@ module org.hibernate.orm.core {
     // exports org.hibernate.criterion;
     exports org.hibernate.dialect;
     exports org.hibernate.dialect.function;
-    exports org.hibernate.dialect.hint;
-    exports org.hibernate.dialect.identity;
+
+
     exports org.hibernate.dialect.lock;
-    exports org.hibernate.dialect.pagination;
-    exports org.hibernate.dialect.unique;
+
+
 
     //	exports org.hibernate.ejb;
     exports org.hibernate.engine;
@@ -237,7 +232,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.engine.profile;
     exports org.hibernate.engine.query.spi;
     //	exports org.hibernate.engine.query.internal;
-    exports org.hibernate.engine.transaction.spi;
+
     //	exports org.hibernate.engine.transaction.internal.jta;
     exports org.hibernate.engine.transaction.jta.platform.spi;
     exports org.hibernate.engine.transaction.jta.platform.internal;
@@ -340,7 +335,7 @@ module org.hibernate.orm.core {
     // exports org.hibernate.resource.jdbc.internal;
     //	exports org.hibernate.resource.jdbc.spi;
     exports org.hibernate.resource.jdbc;
-    exports org.hibernate.result;
+
     // exports org.hibernate.result.internal;
     // exports org.hibernate.result.spi;
     // exports org.hibernate.secure.internal;
@@ -359,7 +354,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.tool.schema.spi;
     exports org.hibernate.tool.schema.extract.internal;
     exports org.hibernate.tool.schema.extract.spi;*/
-    exports org.hibernate.transform;
+
     /*	exports org.hibernate.tuple;
     exports org.hibernate.tuple.component;
     exports org.hibernate.tuple.entity;*/
@@ -378,6 +373,8 @@ module org.hibernate.orm.core {
 
     opens org.hibernate;
     opens org.hibernate.jpa;
+
+
     opens org.hibernate.xsd.cfg;
     opens org.hibernate.xsd.mapping;
     opens org.hibernate.boot.jaxb.configuration.spi;
@@ -412,22 +409,93 @@ module org.hibernate.orm.core {
     uses org.hibernate.boot.spi.MetadataBuilderInitializer;
     uses org.hibernate.boot.spi.MetadataBuilderFactory;
     uses org.hibernate.engine.jdbc.dialect.spi.DialectResolver;
-    uses org.hibernate.boot.spi.MetadataContributor;
-    uses org.hibernate.boot.spi.AdditionalJaxbMappingProducer;
+
+
     uses org.hibernate.boot.spi.SessionFactoryBuilderFactory;
     uses org.hibernate.service.spi.SessionFactoryServiceContributor;
     uses org.hibernate.boot.model.FunctionContributor;
     uses org.hibernate.boot.spi.MetadataBuilderContributor;
     uses org.hibernate.boot.spi.AdditionalMappingContributor;
-    uses org.hibernate.boot.spi.CriteriaBuilderExtension;
-    uses org.hibernate.event.spi.EventManager;
+
+
     uses org.hibernate.query.criteria.spi.CriteriaBuilderExtension;
+
+    exports org.hibernate.action.queue.internal.support to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi.decompose to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi.decompose.collection to org.hibernate.reactive;
+    exports org.hibernate.action.queue.spi.plan to org.hibernate.reactive;
+    exports org.hibernate.boot.registry.internal to org.hibernate.reactive;
+    exports org.hibernate.cascade.spi to org.hibernate.reactive;
+    exports org.hibernate.context.internal to org.hibernate.reactive;
+    exports org.hibernate.dialect.constraint.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.generated.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.identity.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.jdbc.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.lock.internal to org.hibernate.reactive;
+    exports org.hibernate.dialect.mutation.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.sequence.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.sql.ast.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.temptable.internal to org.hibernate.reactive;
+    exports org.hibernate.dialect.temptable.spi to org.hibernate.reactive;
+    exports org.hibernate.dialect.type.internal to org.hibernate.reactive;
+    exports org.hibernate.engine.creation.internal.options to org.hibernate.reactive;
+    exports org.hibernate.engine.jdbc.env to org.hibernate.reactive;
+    exports org.hibernate.engine.jdbc.proxy to org.hibernate.reactive;
+    exports org.hibernate.event.jpa.spi to org.hibernate.reactive;
+    exports org.hibernate.graph.internal to org.hibernate.reactive;
+    exports org.hibernate.internal.find to org.hibernate.reactive;
+    exports org.hibernate.mapping to org.hibernate.reactive;
+    exports org.hibernate.models.spi to org.hibernate.reactive;
+    exports org.hibernate.procedure.spi to org.hibernate.reactive;
+    exports org.hibernate.query.named.internal to org.hibernate.reactive;
+    exports org.hibernate.query.named.spi to org.hibernate.reactive;
+    exports org.hibernate.query.results.internal.dynamic to org.hibernate.reactive;
+    exports org.hibernate.query.results.spi to org.hibernate.reactive;
+    exports org.hibernate.query.specification to org.hibernate.reactive;
+    exports org.hibernate.query.specification.internal to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.function to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.mutation.internal to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.mutation.internal.cte to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.mutation.internal.temptable to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.sql.spi to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.delete to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.domain to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.from to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.insert to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.select to org.hibernate.reactive;
+    exports org.hibernate.query.sqm.tree.spi.update to org.hibernate.reactive;
+    exports org.hibernate.resource.beans.internal to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.internal.model.builder to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.creation to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.model to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.model.builder to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.cte to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.expression to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.from to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.predicate to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.select to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.translation to org.hibernate.reactive;
+    exports org.hibernate.sql.exec.internal.lock to org.hibernate.reactive;
+    exports org.hibernate.sql.results.caching.internal to org.hibernate.reactive;
+    exports org.hibernate.sql.results.graph.basic to org.hibernate.reactive;
+    exports org.hibernate.sql.results.graph.collection to org.hibernate.reactive;
+    exports org.hibernate.sql.results.graph.embeddable to org.hibernate.reactive;
+    exports org.hibernate.sql.spi to org.hibernate.reactive;
+    exports org.hibernate.sql.spi.mutation to org.hibernate.reactive;
+    exports org.hibernate.sql.spi.mutation.jdbc to org.hibernate.reactive;
+    exports org.hibernate.type.descriptor.converter.spi to org.hibernate.reactive;
+    exports org.hibernate.type.descriptor.sql.internal to org.hibernate.reactive;
+    exports org.hibernate.type.format to org.hibernate.reactive;
+    exports org.hibernate.type.internal to org.hibernate.reactive;
 
     provides jakarta.persistence.spi.PersistenceProvider with
             org.hibernate.jpa.HibernatePersistenceProvider;
     provides org.hibernate.bytecode.spi.BytecodeProvider with
             org.hibernate.bytecode.internal.bytebuddy.BytecodeProviderImpl;
-    provides org.hibernate.boot.archive.scan.spi.ScannerFactory with
+    provides org.hibernate.boot.scan.spi.ScanningProvider with
             com.guicedee.modules.services.hibernate.scan.ClassGraphScannerFactory;
 
     opens org.hibernate.cache.spi.entry;
@@ -468,8 +536,7 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.service to
             org.hibernate.reactive;
-    exports org.hibernate.query.named to
-            org.hibernate.reactive;
+
     exports org.hibernate.internal to
             org.hibernate.reactive,
             org.jboss.logging;
@@ -525,20 +592,16 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.persister.entity.mutation to
             org.hibernate.reactive;
-    exports org.hibernate.sql.model.ast.builder to
-            org.hibernate.reactive;
-    exports org.hibernate.sql.model.ast to
-            org.hibernate.reactive;
-    exports org.hibernate.sql.model.jdbc to
-            org.hibernate.reactive;
+
+
+
     exports org.hibernate.sql.model.internal to
             org.hibernate.reactive;
     exports org.hibernate.loader.ast.internal to
             org.hibernate.reactive;
     exports org.hibernate.sql.exec.spi to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.expression to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.results.graph.entity.internal to
             org.hibernate.reactive;
     exports org.hibernate.sql.results.graph.embeddable.internal to
@@ -547,34 +610,28 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.sql.results.jdbc.internal to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.select to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.exec.internal to
             org.hibernate.reactive;
     exports org.hibernate.sql.results.internal.domain to
             org.hibernate.reactive;
     exports org.hibernate.sql.results.graph.collection.internal to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.results.internal to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.select to
-            org.hibernate.reactive;
+
     exports org.hibernate.query.hql.internal to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.sql to
-            org.hibernate.reactive;
-    exports org.hibernate.sql.ast to
-            org.hibernate.reactive;
+
+
     exports org.hibernate.sql.ast.internal to
             org.hibernate.reactive;
     exports org.hibernate.spi to
             org.hibernate.reactive;
     exports org.hibernate.query.sqm.spi to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.from to
-            org.hibernate.reactive;
+
     exports org.hibernate.sql.results.spi to
             org.hibernate.reactive;
     exports org.hibernate.stat.spi to
@@ -599,6 +656,7 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.engine.jdbc.mutation.group to
             org.hibernate.reactive;
+    opens org.hibernate.query.sql.internal to org.hibernate.reactive;
     exports org.hibernate.query.sql.internal to
             org.hibernate.reactive;
     exports org.hibernate.query.results to
@@ -607,8 +665,7 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.sql.results.graph.internal to
             org.hibernate.reactive;
-    exports org.hibernate.sql.ast.tree.predicate to
-            org.hibernate.reactive;
+
     // exports org.hibernate.reactive.loader.ast.internal to org.hibernate.reactive;
     exports org.hibernate.query.sqm to
             org.hibernate.reactive;
@@ -629,14 +686,10 @@ module org.hibernate.orm.core {
             org.hibernate.reactive;
     exports org.hibernate.internal.util.cache to
             org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.update to
-            org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.delete to
-            org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.from to
-            org.hibernate.reactive;
-    exports org.hibernate.query.sqm.tree.domain to
-            org.hibernate.reactive;
+
+
+
+
     // exports org.hibernate.reactive.loader.ast.internal to org.hibernate.reactive;
 
     exports org.hibernate.engine.creation.internal to
@@ -644,9 +697,9 @@ module org.hibernate.orm.core {
 
     opens org.hibernate.engine.creation.internal to
             org.hibernate.reactive;
-    opens org.hibernate.tuple;
-    opens org.hibernate.tuple.component;
-    opens org.hibernate.tuple.entity;
+
+
+
     opens org.hibernate.dialect to
             org.jboss.logging;
     opens org.hibernate.engine.jdbc.env.internal to
@@ -666,7 +719,7 @@ module org.hibernate.orm.core {
     uses org.hibernate.boot.registry.selector.spi.NamedStrategyContributor;
     uses org.hibernate.resource.beans.container.spi.BeanContainer;
     uses org.hibernate.models.spi.ModelsContextProvider;
-    uses org.hibernate.boot.archive.scan.spi.ScannerFactory;
+    uses org.hibernate.boot.scan.spi.ScanningProvider;
 
     // provides org.hibernate.engine.transaction.jta.platform.spi.JtaPlatformProvider with
     // org.hibernate.service.jta.platform.internal.BitronixJtaPlatform;

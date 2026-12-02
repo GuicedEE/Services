@@ -1,16 +1,16 @@
 package com.guicedee.modules.services.hibernate.scan;
 
 import com.guicedee.client.IGuiceContext;
-import org.hibernate.boot.archive.scan.spi.Scanner;
-import org.hibernate.boot.archive.scan.spi.ScannerFactory;
-import org.hibernate.boot.archive.spi.ArchiveDescriptorFactory;
+import org.hibernate.boot.scan.spi.Scanner;
+import org.hibernate.boot.scan.spi.ScanningProvider;
+import org.hibernate.boot.scan.spi.ScanningContext;
 
 /**
  * Supplies the Guiced Hibernate scanner for SPI and ClassGraph discovery modes.
  */
-public final class ClassGraphScannerFactory implements ScannerFactory {
+public final class ClassGraphScannerFactory implements ScanningProvider {
     @Override
-    public Scanner getScanner(ArchiveDescriptorFactory archiveDescriptorFactory) {
+    public Scanner builderScanner(ScanningContext context) {
         return new ClassGraphScanner(IGuiceContext.instance());
     }
 }

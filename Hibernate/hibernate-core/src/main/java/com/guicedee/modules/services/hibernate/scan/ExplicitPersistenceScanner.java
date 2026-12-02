@@ -1,8 +1,9 @@
 package com.guicedee.modules.services.hibernate.scan;
 
-import org.hibernate.boot.archive.scan.spi.*;
+import org.hibernate.boot.scan.internal.ResultCollector;
+import jakarta.persistence.spi.Discoverable;
 import org.hibernate.boot.archive.spi.ArchiveException;
-import org.hibernate.boot.archive.spi.InputStreamAccess;
+import org.hibernate.boot.archive.internal.NestedJarDescriptor;
 
 import java.io.*;
 import java.net.*;
@@ -12,7 +13,7 @@ import java.nio.file.Path;
 import java.util.*;
 
 /** Reads explicitly registered model metadata and named mapping resources without enumerating archives. */
-final class ExplicitPersistenceScanner implements org.hibernate.boot.archive.scan.spi.Scanner {
+public final class ExplicitPersistenceScanner {
     private final List<Class<?>> registeredClasses;
     private final List<Package> registeredPackages;
 
@@ -21,98 +22,39 @@ final class ExplicitPersistenceScanner implements org.hibernate.boot.archive.sca
         registeredPackages = packages;
     }
 
-    @Override
-    public ScanResult scan(ScanEnvironment environment, ScanOptions options, ScanParameters parameters) {
-        List<URL> locations = locations(environment);
-        Set<URI> unitRoots = new HashSet<>();
-        locations.forEach(location -> unitRoots.add(normalized(location)));
-        URI rootLocation = environment.getRootUrl() == null ? null : normalized(environment.getRootUrl());
-        allowPersistenceUnitModules(unitRoots);
-        Set<ClassDescriptor> classes = new LinkedHashSet<>();
-        Set<PackageDescriptor> packages = new LinkedHashSet<>();
-        Set<MappingFileDescriptor> mappings = new LinkedHashSet<>();
-        Set<String> listed = new HashSet<>(environment.getExplicitlyListedClassNames());
-        boolean detectRoot = options.canDetectUnlistedClassesInRoot();
-        boolean detectNonRoot = options.canDetectUnlistedClassesInNonRoot();
+    void collect(Set<URI> roots, Collection<URL> locations, ResultCollector results) {
         Map<Module, URL> namedModuleLocations = new HashMap<>();
-
-        // Explicit persistence.xml classes are processed by Hibernate itself, including XML-only models.
-        // Discovery registrations supplement that list under the unit's exclude-unlisted-classes rules.
-        for (Class<?> type : new LinkedHashSet<>(registeredClasses)) {
-            boolean explicitlyListed = listed.contains(type.getName());
-            if (!explicitlyListed && !detectRoot && !detectNonRoot) continue;
+        Set<String> packageNames = new LinkedHashSet<>();
+        registeredPackages.forEach(pkg -> packageNames.add(pkg.getName()));
+        for (Class<?> type : registeredClasses) {
             URL origin = type.getModule().isNamed()
                     ? namedModuleLocations.computeIfAbsent(type.getModule(), ignored -> origin(type))
                     : origin(type);
-            URI source = origin == null ? null : normalized(origin);
-            boolean root = Objects.equals(source, rootLocation) && source != null;
-            if (source == null
-                    || !unitRoots.contains(source)
-                    || !(explicitlyListed || (root ? detectRoot : detectNonRoot))) continue;
-            // Do not reflect on unrelated units or excluded application classes. This can
-            // otherwise load annotation types and their dependencies that this unit never uses.
-            ClassDescriptor.Categorization category = category(type);
-            if (category == null) continue;
-            String path = type.getName().replace('.', '/') + ".class";
-            URL resource = type.getResource("/" + path);
-            if (resource == null)
-                throw new ArchiveException("Cannot read registered persistence class " + type.getName());
-            classes.add(
-                    new ClassGraphScanner.ClassDescriptorValue(type.getName(), category, streamAccess(resource, path)));
+            if (origin == null || !roots.contains(normalized(origin))) continue;
+            packageNames.add(type.getPackageName());
+            if (discoverable(type)) results.addClass(type.getName());
+            Module module = type.getModule();
+            if (module.isNamed() && discoverable(module)) results.addModule(module.getName());
         }
-
-        Set<String> packageNames = new LinkedHashSet<>();
-        registeredPackages.forEach(pkg -> packageNames.add(pkg.getName()));
-        registeredClasses.forEach(type -> packageNames.add(type.getPackageName()));
-        Set<String> mappingPaths = new LinkedHashSet<>(environment.getExplicitlyListedMappingFiles());
-        mappingPaths.add("META-INF/orm.xml");
         for (URL location : locations) {
-            boolean root = normalized(location).equals(rootLocation);
             for (String name : packageNames) {
-                if (name.isEmpty() || !(listed.contains(name) || (root ? detectRoot : detectNonRoot))) continue;
-                String path = name.replace('.', '/') + "/package-info.class";
-                URL resource = resourceAt(location, path);
-                if (resource != null)
-                    packages.add(new ClassGraphScanner.PackageDescriptorValue(name, streamAccess(resource, path)));
-            }
-            for (String path : mappingPaths) {
-                if (path.equals("META-INF/orm.xml")
-                        && !root
-                        && environment.getExplicitlyListedMappingFiles().contains(path)) continue;
-                URL resource = resourceAt(location, path);
-                if (resource != null)
-                    mappings.add(new ClassGraphScanner.MappingFileDescriptorValue(path, streamAccess(resource, path)));
+                if (!name.isEmpty() && resourceAt(location, name.replace('.', '/') + "/package-info.class") != null)
+                    results.addPackage(name);
             }
         }
-        return new ClassGraphScanner.ScanResultValue(packages, classes, mappings);
     }
 
-    private static ClassDescriptor.Categorization category(Class<?> type) {
-        boolean converter = false;
-        for (var annotation : type.getDeclaredAnnotations()) {
-            String name = annotation.annotationType().getName();
-            if (name.equals("jakarta.persistence.Entity")
-                    || name.equals("jakarta.persistence.Embeddable")
-                    || name.equals("jakarta.persistence.MappedSuperclass")) return ClassDescriptor.Categorization.MODEL;
-            converter |= name.equals("jakarta.persistence.Converter");
+    private static boolean discoverable(java.lang.reflect.AnnotatedElement element) {
+        for (var annotation : element.getDeclaredAnnotations()) {
+            var type = annotation.annotationType();
+            if (type.isAnnotationPresent(Discoverable.class)
+                    || type.getName().equals("jakarta.data.repository.Repository")) return true;
         }
-        return converter ? ClassDescriptor.Categorization.CONVERTER : null;
-    }
-
-    private static List<URL> locations(ScanEnvironment environment) {
-        // URL equality can perform DNS and treats file:/model.jar and jar:file:/model.jar!/
-        // as different roots. Compare normalized URIs once, keeping the root first.
-        Map<URI, URL> locations = new LinkedHashMap<>();
-        if (environment.getRootUrl() != null)
-            locations.put(normalized(environment.getRootUrl()), environment.getRootUrl());
-        if (environment.getNonRootUrls() != null) {
-            for (URL location : environment.getNonRootUrls()) locations.putIfAbsent(normalized(location), location);
-        }
-        return List.copyOf(locations.values());
+        return false;
     }
 
     /** Hibernate's MethodHandles-based proxy factory needs a read edge as well as the application's opens. */
-    private void allowPersistenceUnitModules(Set<URI> roots) {
+    void allowPersistenceUnitModules(Set<URI> roots) {
         Set<ModuleLayer> layers = new LinkedHashSet<>();
         addLayer(layers, ModuleLayer.boot());
         registeredClasses.forEach(type -> addLayer(layers, type.getModule().getLayer()));
@@ -154,7 +96,7 @@ final class ExplicitPersistenceScanner implements org.hibernate.boot.archive.sca
         return source == null ? null : source.getLocation();
     }
 
-    private static URI normalized(URL url) {
+    static URI normalized(URL url) {
         try {
             return normalized(url.toURI());
         } catch (URISyntaxException invalid) {
@@ -162,22 +104,29 @@ final class ExplicitPersistenceScanner implements org.hibernate.boot.archive.sca
         }
     }
 
-    private static URI normalized(URI uri) {
+    static URI normalized(URI uri) {
         String value = uri.normalize().toString();
         // Hibernate can supply a jar root while a class code source supplies its file URL.
         if (value.startsWith("jar:") && value.endsWith("!/")) value = value.substring(4, value.length() - 2);
         return URI.create(value.endsWith("/") ? value.substring(0, value.length() - 1) : value);
     }
 
-    private static URL resourceAt(URL location, String path) {
+    /** Locate one named resource within a persistence archive, including a referenced nested jar. */
+    public static URI resourceAt(URL location, String path) {
         try {
             String base = location.toExternalForm();
-            if (base.endsWith(".jar") || base.endsWith(".zip")) base = "jar:" + base + "!/";
+            if (base.endsWith(".jar") || base.endsWith(".zip")) {
+                if ("jar".equals(location.getProtocol())) {
+                    var entry = new NestedJarDescriptor(location).findEntry(path);
+                    return entry == null ? null : entry.getUri();
+                }
+                base = "jar:" + base + "!/";
+            }
             else if (!base.endsWith("/")) base += "/";
             URL resource = URI.create(base + new URI(null, null, path, null).getRawPath())
                     .toURL();
             try (InputStream ignored = open(resource)) {
-                return resource;
+                return resource.toURI();
             } catch (FileNotFoundException absent) {
                 return null;
             }
@@ -203,19 +152,4 @@ final class ExplicitPersistenceScanner implements org.hibernate.boot.archive.sca
         return connection.getInputStream();
     }
 
-    private static InputStreamAccess streamAccess(URL resource, String name) {
-        return new InputStreamAccess() {
-            public String getStreamName() {
-                return name;
-            }
-
-            public InputStream accessInputStream() {
-                try {
-                    return open(resource);
-                } catch (IOException failure) {
-                    throw new ArchiveException("Cannot read persistence resource " + resource, failure);
-                }
-            }
-        };
-    }
 }
