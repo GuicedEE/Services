@@ -115,7 +115,10 @@ public final class ExplicitPersistenceScanner {
     public static URI resourceAt(URL location, String path) {
         try {
             String base = location.toExternalForm();
-            if (base.endsWith(".jar") || base.endsWith(".zip")) {
+            if ("resource".equals(location.getProtocol()) && location.getPath().matches("/[0-9]+/?")) {
+                // Native Image numbers resource roots and separates their entries with "!/".
+                base = base.replaceFirst("/?$", "!/");
+            } else if (base.endsWith(".jar") || base.endsWith(".zip")) {
                 if ("jar".equals(location.getProtocol())) {
                     var entry = new NestedJarDescriptor(location).findEntry(path);
                     return entry == null ? null : entry.getUri();
