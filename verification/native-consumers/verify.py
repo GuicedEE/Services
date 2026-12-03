@@ -39,7 +39,10 @@ def run_case(name, output):
     java = Path(os.environ["JAVA_HOME"]) / "bin"
     module = "verification." + name
     descriptor = work / "module-info.java"
-    descriptor.write_text("module " + module + " {\n" + "".join("    requires " + m + ";\n" for m in case["modules"]) + "}\n")
+    directives = ["    requires " + m + ";" for m in case["modules"]]
+    if case.get("openTo"):
+        directives.append("    opens verification to " + ", ".join(case["openTo"]) + ";")
+    descriptor.write_text("module " + module + " {\n" + "\n".join(directives) + "\n}\n")
     classes = work / "classes"
     source = HERE / (case["main"] + ".java")
     subprocess.run([java / "javac", "-proc:none", "--module-path", libs, "-d", classes, descriptor, source], check=True)

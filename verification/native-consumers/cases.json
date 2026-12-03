@@ -1,4 +1,10 @@
 {
+  "extensions": {
+    "artifacts": ["guice-assistedinject", "guice-grapher", "guice-jmx", "guice-jndi"],
+    "modules": ["com.google.guice", "com.google.guice.extensions.assistedinject", "com.google.guice.extensions.grapher", "com.google.guice.extensions.jmx", "com.google.guice.extensions.jndi", "java.naming", "java.management"],
+    "openTo": ["com.google.guice", "com.google.guice.extensions.assistedinject"],
+    "main": "Extensions"
+  },
   "libraries": {
     "artifacts": ["jandex", "javassist", "json", "okio", "reactor-core", "reactive-streams", "oauth2-oidc-sdk", "cloudevents"],
     "modules": ["jandex", "javassist", "org.json", "okio", "reactor.core", "org.reactivestreams", "oauth2.oidc.sdk", "io.cloudevents"],
