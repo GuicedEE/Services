@@ -47,4 +47,6 @@ module org.hibernate.validator {
 
     provides jakarta.validation.spi.ValidationProvider with
             org.hibernate.validator.HibernateValidator;
+    provides jakarta.el.ExpressionFactory with
+            org.glassfish.expressly.ExpressionFactoryImpl;
 }

@@ -56,6 +56,8 @@
             <groupId>org.glassfish.expressly</groupId>
             <artifactId>expressly</artifactId>
             <version>${expressly.version}</version>
+            <!-- Override the BOM's provided scope so the shade includes the EL provider. -->
+            <scope>compile</scope>
             <optional>true</optional>
         </dependency>
         <dependency>
