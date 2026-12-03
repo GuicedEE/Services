@@ -1,4 +1,16 @@
 {
+  "formats": {
+    "artifacts": ["openpdf", "bson-record-codec", "zstd-jni"],
+    "modules": ["com.github.librepdf.openpdf", "org.mongodb.bson.record.codec", "com.github.luben.zstd_jni"],
+    "openTo": ["org.mongodb.bson.record.codec"],
+    "resources": [{"module": "com.github.luben.zstd_jni", "glob": "linux/amd64/libzstd-jni-*.so"}],
+    "main": "Formats"
+  },
+  "agents": {
+    "artifacts": ["uadetector-core", "uadetector-resources"],
+    "modules": ["net.sf.uadetector.core", "net.sf.uadetector.resources"],
+    "main": "BrowserAgents"
+  },
   "extensions": {
     "artifacts": ["guice-assistedinject", "guice-grapher", "guice-jmx", "guice-jndi"],
     "modules": ["com.google.guice", "com.google.guice.extensions.assistedinject", "com.google.guice.extensions.grapher", "com.google.guice.extensions.jmx", "com.google.guice.extensions.jndi", "java.naming", "java.management"],
