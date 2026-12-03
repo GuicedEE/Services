@@ -34,6 +34,17 @@
       ]
     },
     {
+      "type": "org.hibernate.boot.query.internal.BootQueryLogging_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
+    },
+    {
       "type": "org.hibernate.bytecode.enhance.internal.BytecodeEnhancementLogging_$logger",
       "methods": [
         {
@@ -354,6 +365,17 @@
     },
     {
       "type": "org.hibernate.sql.results.graph.embeddable.EmbeddableLoadingLogger_$logger",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.jboss.logging.Logger"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.hibernate.tool.schema.internal.SchemaManagementLogging_$logger",
       "methods": [
         {
           "name": "<init>",
