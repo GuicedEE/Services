@@ -1,5 +1,7 @@
 module com.google.guice.extensions.assistedinject {
     requires com.google.guice;
+    requires jakarta.inject;
+    requires java.logging;
 
     exports com.google.inject.assistedinject;
 
