@@ -1,0 +1,56 @@
+{
+  "extensions": {
+    "artifacts": ["guice-assistedinject", "guice-grapher", "guice-jmx", "guice-jndi"],
+    "modules": ["com.google.guice", "com.google.guice.extensions.assistedinject", "com.google.guice.extensions.grapher", "com.google.guice.extensions.jmx", "com.google.guice.extensions.jndi", "java.naming", "java.management"],
+    "openTo": ["com.google.guice", "com.google.guice.extensions.assistedinject"],
+    "main": "Extensions"
+  },
+  "libraries": {
+    "artifacts": ["jandex", "javassist", "json", "okio", "reactor-core", "reactive-streams", "oauth2-oidc-sdk", "cloudevents"],
+    "modules": ["jandex", "javassist", "org.json", "okio", "reactor.core", "org.reactivestreams", "oauth2.oidc.sdk", "io.cloudevents"],
+    "main": "Libraries"
+  },
+  "postgres": {
+    "artifacts": ["postgresql"],
+    "modules": ["java.sql", "org.postgresql.jdbc"],
+    "main": "Database"
+  },
+  "commons": {
+    "artifacts": [
+      "commons-beanutils",
+      "commons-collections4",
+      "commons-csv",
+      "commons-fileupload",
+      "commons-math3"
+    ],
+    "modules": [
+      "org.apache.commons.beanutils",
+      "org.apache.commons.collections4",
+      "org.apache.commons.csv",
+      "org.apache.commons.fileupload",
+      "org.apache.commons.math3"
+    ],
+    "main": "Commons"
+  },
+  "jakarta": {
+    "artifacts": [
+      "javax.security.jacc",
+      "jakarta.servlet:jakarta.servlet-api:6.1.0"
+    ],
+    "modules": [
+      "jakarta.security.jacc.api"
+    ],
+    "main": "Permissions"
+  },
+  "jna": {
+    "artifacts": [
+      "jna-platform-bridge",
+      "jna-platform"
+    ],
+    "modules": [
+      "com.sun.jna.platform"
+    ],
+    "main": "NativeCall",
+    "resources": [{"module": "com.sun.jna", "glob": "com/sun/jna/linux-x86-64/libjnidispatch.so"}]
+  }
+}
