@@ -54,7 +54,8 @@ def run_case(name, output):
                         "-Dartifact=" + processor, "-DoutputDirectory=" + str(processor_dir)], cwd=work, check=True)
         processor_jar, = processor_dir.glob("*.jar")
         processing = ["-proc:full", "--processor-path", processor_jar]
-    subprocess.run([java / "javac", *processing, "--module-path", libs, "-d", classes, descriptor, source], check=True)
+    subprocess.run([java / "javac", *processing, "--module-path", libs, "-d", classes, descriptor, source,
+                    *(HERE / helper for helper in case.get("sources", []))], check=True)
     jars = sorted(libs.glob("*.jar"))
     if case.get("compileOnly"):
         provider = work / (name + "-provider.jar")
@@ -87,7 +88,7 @@ def run_case(name, output):
                 data.setdefault("resources", []).extend(case["resources"])
                 metadata.write_text(json.dumps(data))
             subprocess.run([java / "native-image", "--no-fallback", "-Ob", "-J-Xmx5g", "--parallelism=4",
-                            "-H:ConfigurationFileDirectories=" + str(trace), "--module-path", modulepath,
+                            *case.get("nativeArgs", []), "-H:ConfigurationFileDirectories=" + str(trace), "--module-path", modulepath,
                             "-m", entry, "-o", binary], cwd=work, check=True)
         result = subprocess.run(command, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
         (work / (mode + ".log")).write_text(result.stdout)

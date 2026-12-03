@@ -41,3 +41,11 @@ Additional modular consumers run with `python3 verify.py CASE --output /tmp/serv
 | `ehcache` | JCache discovers Ehcache and verifies a cache hit, bounded expiry and cache destruction. |
 | `identity` | `python3 with-identity.py /tmp/services-native` serves the MSAL managed identity endpoint on loopback. Both launchers request a synthetic resource and receive the fixture token. |
 | `sqlserver` | With Docker and acceptance of the SQL Server Developer image terms, run `ACCEPT_EULA=Y ./with-sqlserver.sh /tmp/services-native`. The JDBC driver discovers the ephemeral server, inserts and reads a temporary row, and rolls back its table. The fixture removes the container and its volume. |
+
+With Docker, run `./with-orm-cache.sh /tmp/services-native ormcache` for
+Hibernate JCache with Ehcache, or use `hazelcastorm` for the Hazelcast Hibernate
+region factory. Both consumers connect to a disposable PostgreSQL instance,
+enable the reflection accessor and Hibernate's no-op bytecode provider, and
+verify a query result, a cache hit, eviction and repopulation. The Hazelcast
+consumer also verifies expiry in a region with a three-second TTL and shuts
+down its loopback member. The script removes the database container and volume.

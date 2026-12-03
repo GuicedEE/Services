@@ -1,4 +1,18 @@
 {
+  "hazelcastorm": {
+    "nativeArgs": ["--initialize-at-run-time=io.netty"],
+    "artifacts": ["hibernate-core", "hazelcast-hibernate", "postgresql", "jakarta.persistence:jakarta.persistence-api:4.0.0-M8", "jakarta.validation:jakarta.validation-api:3.1.1"],
+    "modules": ["org.hibernate.orm.core", "com.hazelcast.hibernate", "com.hazelcast.all", "org.postgresql.jdbc"],
+    "sources": ["OrmCache.java"],
+    "main": "HazelcastOrm"
+  },
+  "ormcache": {
+    "nativeArgs": ["--initialize-at-run-time=io.netty"],
+    "artifacts": ["hibernate-core", "hibernate-jcache", "ehcache", "postgresql", "cache-api",
+                  "jakarta.persistence:jakarta.persistence-api:4.0.0-M8", "jakarta.validation:jakarta.validation-api:3.1.1"],
+    "modules": ["org.hibernate.orm.core", "org.hibernate.orm.jcache", "com.ehcache", "org.postgresql.jdbc"],
+    "main": "OrmCache"
+  },
   "ehcache": {
     "artifacts": ["ehcache", "cache-api", "org.slf4j:slf4j-api:2.0.20", "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5"],
     "modules": ["com.ehcache", "cache.api"],
