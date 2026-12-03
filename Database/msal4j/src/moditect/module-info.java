@@ -16,10 +16,12 @@ module com.azure.identity {
     requires org.json;
     requires transitive java.naming;
     requires java.sql;
+    requires jdk.unsupported;
     requires org.slf4j;
     requires com.sun.jna;
     requires org.apache.commons.lang3;
 
+    uses com.azure.json.JsonProvider;
     uses com.azure.core.http.HttpClientProvider;
 
     provides com.azure.core.http.HttpClientProvider with

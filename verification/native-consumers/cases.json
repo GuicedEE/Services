@@ -1,4 +1,24 @@
 {
+  "ehcache": {
+    "artifacts": ["ehcache", "cache-api", "org.slf4j:slf4j-api:2.0.20", "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5"],
+    "modules": ["com.ehcache", "cache.api"],
+    "main": "CacheProvider"
+  },
+  "cluster": {
+    "artifacts": ["vertx-hazelcast"],
+    "modules": ["io.vertx.clustermanager.hazelcast", "com.hazelcast.all", "io.vertx.core"],
+    "main": "Cluster"
+  },
+  "identity": {
+    "artifacts": ["azure-identity"],
+    "modules": ["com.azure.identity"],
+    "main": "ManagedIdentity"
+  },
+  "sqlserver": {
+    "artifacts": ["mssql-jdbc"],
+    "modules": ["java.sql", "com.microsoft.sqlserver.jdbc"],
+    "main": "SqlServer"
+  },
   "keycloak": {
     "artifacts": ["keycloak-api", "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0", "tools.jackson.core:jackson-databind:3.3.0"],
     "modules": ["org.keycloak.api"],
