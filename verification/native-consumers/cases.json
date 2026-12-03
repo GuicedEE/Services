@@ -1,4 +1,9 @@
 {
+  "libraries": {
+    "artifacts": ["jandex", "javassist", "json", "okio", "reactor-core", "reactive-streams", "oauth2-oidc-sdk", "cloudevents"],
+    "modules": ["jandex", "javassist", "org.json", "okio", "reactor.core", "org.reactivestreams", "oauth2.oidc.sdk", "io.cloudevents"],
+    "main": "Libraries"
+  },
   "postgres": {
     "artifacts": ["postgresql"],
     "modules": ["java.sql", "org.postgresql.jdbc"],
