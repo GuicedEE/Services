@@ -1,4 +1,10 @@
 {
+  "serial": {
+    "artifacts": ["nrjavaserial"],
+    "modules": ["com.neuronrobotics.nrjavaserial"],
+    "resources": [{"module": "com.neuronrobotics.nrjavaserial", "glob": "native/linux/x86_64/libNRJavaSerial.so"}],
+    "main": "SerialLibrary"
+  },
   "formats": {
     "artifacts": ["openpdf", "bson-record-codec", "zstd-jni"],
     "modules": ["com.github.librepdf.openpdf", "org.mongodb.bson.record.codec", "com.github.luben.zstd_jni"],

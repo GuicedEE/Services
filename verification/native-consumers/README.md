@@ -15,3 +15,12 @@ Each command resolves the runtime dependencies, compiles a named JPMS consumer, 
 The Commons consumer converts a bean value, updates a counted bag, parses a quoted CSV field, round-trips a multipart item and calculates a mean. The Jakarta consumer checks allowed and denied JACC path and HTTP method combinations. The JNA bridge resolves the platform module and loads the embedded Linux x86-64 dispatch library. It compares libc's process ID with Java's and closes the library.
 
 The PostgreSQL fixture downloads a pinned server archive, initializes a new loopback-only cluster with a generated password and shuts down the server on exit. The JDBC consumer discovers the driver, inserts and reads a row, rolls back and verifies that the temporary table disappeared.
+
+On Linux x86-64, the `serial` case calls the RXTX JNI version function from the
+packaged nrjavaserial library. It exercises library loading without opening a
+device. Override `os.arch` to check the unsupported-platform diagnostic:
+
+```sh
+python3 verify.py serial --output /tmp/services-native
+/tmp/services-native/serial-*/serial -Dos.arch=unsupported
+```
