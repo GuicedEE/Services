@@ -1,4 +1,36 @@
 {
+  "keycloak": {
+    "artifacts": ["keycloak-api", "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0", "tools.jackson.core:jackson-databind:3.3.0"],
+    "modules": ["org.keycloak.api"],
+    "compileOnly": true,
+    "main": "RealmName"
+  },
+  "validation": {
+    "artifacts": ["hibernate-validator", "jakarta.validation:jakarta.validation-api:3.1.1"],
+    "modules": ["org.hibernate.validator", "jakarta.validation", "org.hibernate.accessor"],
+    "openTo": ["org.hibernate.validator", "org.hibernate.accessor"],
+    "main": "Validation"
+  },
+  "mapping": {
+    "artifacts": ["mapstruct"],
+    "modules": ["org.mapstruct"],
+    "openTo": ["org.mapstruct"],
+    "processor": "org.mapstruct:mapstruct-processor:1.6.3",
+    "main": "Mapping"
+  },
+  "cxf": {
+    "artifacts": ["cxf-rt-frontend-jaxrs", "cxf-rt-rs-service-description-openapi-v3", "apache-cxf-rt-security",
+                  "apache-cxf-rt-transports-http", "com.google.guava:guava:33.8.0-jre", "tools.jackson.module:jackson-module-jakarta-xmlbind-annotations:3.3.0", "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0"],
+    "modules": ["org.apache.cxf.rest", "org.apache.cxf.rest.openapi", "org.apache.cxf.rt.security",
+                "org.apache.cxf.rt.transports.http", "jakarta.ws.rs", "com.guicedee.modules.services.openapi"],
+    "uses": ["io.swagger.v3.rest.ext.OpenAPIExtension"],
+    "main": "Cxf"
+  },
+  "mutiny": {
+    "artifacts": ["vertx-mutiny", "io.vertx:vertx-core:5.2.3"],
+    "modules": ["io.vertx.mutiny", "io.smallrye.mutiny"],
+    "main": "MutinyRoundTrip"
+  },
   "serial": {
     "artifacts": ["nrjavaserial"],
     "modules": ["com.neuronrobotics.nrjavaserial"],

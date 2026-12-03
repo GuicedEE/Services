@@ -24,3 +24,13 @@ device. Override `os.arch` to check the unsupported-platform diagnostic:
 python3 verify.py serial --output /tmp/services-native
 /tmp/services-native/serial-*/serial -Dos.arch=unsupported
 ```
+
+Additional modular consumers run with `python3 verify.py CASE --output /tmp/services-native`.
+
+| Case | What it exercises |
+| --- | --- |
+| `cxf` | A JAX-RS URI template, CXF’s OpenAPI matrix parameter extension through ServiceLoader, a SHA-256 test vector and authorization header removal. |
+| `mutiny` | Vert.x worker dispatch, mapped results, failure recovery and runtime shutdown through the Mutiny adapter. |
+| `mapping` | MapStruct’s processor generates a real mapper at compile time. The JVM and native executable obtain it through the wrapper and check renamed fields and null handling. |
+| `validation` | Hibernate Validator discovers constraints on a record, rejects a blank code and accepts a populated one. The fixture selects Hibernate’s reflection accessor factory for native compatibility. |
+| `keycloak` | A realm provider compiles against the Keycloak API. The verifier packages the provider, checks the static JPMS dependency and verifies the JAR contents. Keycloak supplies the host implementation. |
