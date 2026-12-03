@@ -1,0 +1,45 @@
+{
+  "postgres": {
+    "artifacts": ["postgresql"],
+    "modules": ["java.sql", "org.postgresql.jdbc"],
+    "main": "Database"
+  },
+  "commons": {
+    "artifacts": [
+      "commons-beanutils",
+      "commons-collections4",
+      "commons-csv",
+      "commons-fileupload",
+      "commons-math3"
+    ],
+    "modules": [
+      "org.apache.commons.beanutils",
+      "org.apache.commons.collections4",
+      "org.apache.commons.csv",
+      "org.apache.commons.fileupload",
+      "org.apache.commons.math3"
+    ],
+    "main": "Commons"
+  },
+  "jakarta": {
+    "artifacts": [
+      "javax.security.jacc",
+      "jakarta.servlet:jakarta.servlet-api:6.1.0"
+    ],
+    "modules": [
+      "jakarta.security.jacc.api"
+    ],
+    "main": "Permissions"
+  },
+  "jna": {
+    "artifacts": [
+      "jna-platform-bridge",
+      "jna-platform"
+    ],
+    "modules": [
+      "com.sun.jna.platform"
+    ],
+    "main": "NativeCall",
+    "resources": [{"module": "com.sun.jna", "glob": "com/sun/jna/linux-x86-64/libjnidispatch.so"}]
+  }
+}
