@@ -181,6 +181,15 @@
       ]
     },
     {
+      "type": "java.lang.Module",
+      "methods": [
+        {
+          "name": "addReads",
+          "parameterTypes": ["java.lang.Module"]
+        }
+      ]
+    },
+    {
       "type": "java.lang.reflect.AccessibleObject",
       "methods": [
         {
@@ -190,10 +199,7 @@
             "boolean"
           ]
         }
-      ],
-      "condition": {
-        "typeReached": "org.hibernate.accessor.spi.AccessorConfiguration"
-      }
+      ]
     }
   ],
   "resources": [
