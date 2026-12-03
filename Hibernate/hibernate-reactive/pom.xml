@@ -123,8 +123,9 @@
                         <id>prepare</id>
                         <phase>verify</phase>
                         <configuration>
-                            <target>
+                            <target combine.self="override">
                                 <echo message="prepare sources for javadoc " />
+                                <delete dir="target/source-output" />
                                 <unzip src="target/${project.artifactId}-${project.version}-sources.jar" dest="target/source-output/" />
                                 <delete file="target/source-output/module-info.java" failonerror="false" />
                             </target>
