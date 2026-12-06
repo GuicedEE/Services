@@ -1,5 +1,6 @@
 module org.apache.cxf.rest {
     requires org.apache.cxf;
+    requires jakarta.servlet;
     requires org.apache.cxf.rt.transports.http;
     requires org.apache.cxf.rt.security;
     requires tools.jackson.jakarta.rs.json;

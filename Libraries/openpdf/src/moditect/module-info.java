@@ -1,5 +1,6 @@
 module com.github.librepdf.openpdf {
     requires static java.desktop;
+    requires java.logging;
     requires jakarta.annotation;
     requires static org.bouncycastle.pkix;
     // requires static org.bouncycastle.provider;

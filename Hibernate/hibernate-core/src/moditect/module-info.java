@@ -164,6 +164,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.boot.xsd;
     // exports org.hibernate.bytecode;
     exports org.hibernate.bytecode.spi;
+    exports org.hibernate.bytecode.internal.none;
     /*	exports org.hibernate.bytecode.internal.bytebuddy;
     exports org.hibernate.bytecode.internal.javassist;*/
     // exports org.hibernate.bytecode.enhance;
@@ -498,6 +499,7 @@ module org.hibernate.orm.core {
     provides org.hibernate.boot.scan.spi.ScanningProvider with
             com.guicedee.modules.services.hibernate.scan.ClassGraphScannerFactory;
 
+    opens org.hibernate.cache.internal to org.graalvm.nativeimage.builder;
     opens org.hibernate.cache.spi.entry;
     //	opens org.hibernate.query.criteria.internal.path;
 

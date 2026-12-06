@@ -39,14 +39,40 @@ def run_case(name, output):
     java = Path(os.environ["JAVA_HOME"]) / "bin"
     module = "verification." + name
     descriptor = work / "module-info.java"
-    directives = ["    requires " + m + ";" for m in case["modules"]]
+    requires = "requires static" if case.get("compileOnly") else "requires"
+    directives = [f"    {requires} {m};" for m in case["modules"]]
+    directives.extend("    uses " + service + ";" for service in case.get("uses", []))
     if case.get("openTo"):
         directives.append("    opens verification to " + ", ".join(case["openTo"]) + ";")
     descriptor.write_text("module " + module + " {\n" + "\n".join(directives) + "\n}\n")
     classes = work / "classes"
     source = HERE / (case["main"] + ".java")
-    subprocess.run([java / "javac", "-proc:none", "--module-path", libs, "-d", classes, descriptor, source], check=True)
+    processing = ["-proc:none"]
+    if processor := case.get("processor"):
+        processor_dir = work / "processor"
+        subprocess.run(["mvn", "-B", "-ntp", "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:copy",
+                        "-Dartifact=" + processor, "-DoutputDirectory=" + str(processor_dir)], cwd=work, check=True)
+        processor_jar, = processor_dir.glob("*.jar")
+        processing = ["-proc:full", "--processor-path", processor_jar]
+    subprocess.run([java / "javac", *processing, "--module-path", libs, "-d", classes, descriptor, source,
+                    *(HERE / helper for helper in case.get("sources", []))], check=True)
     jars = sorted(libs.glob("*.jar"))
+    if case.get("compileOnly"):
+        provider = work / (name + "-provider.jar")
+        subprocess.run([java / "jar", "--create", "--file", provider, "-C", classes, "."], check=True)
+        descriptor_text = subprocess.check_output([java / "jar", "--describe-module", "--file", provider], text=True)
+        if any("requires " + m + " static" not in descriptor_text for m in case["modules"]):
+            raise RuntimeError("Provider lost its compile-only module dependency")
+        contents = subprocess.check_output([java / "jar", "tf", provider], text=True).splitlines()
+        if any(entry.endswith((".jar", ".class")) and entry not in
+               {"module-info.class", "verification/" + case["main"] + ".class"} for entry in contents):
+            raise RuntimeError("Unexpected dependency in the provider JAR")
+        receipt = dict(consumer=name, role="compile-only", sourceSha256=checksum(source),
+                       artifactSha256=checksum(provider), descriptor=descriptor_text,
+                       modules={jar.name: checksum(jar) for jar in jars})
+        (work / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(work / "receipt.json", flush=True)
+        return
     modulepath = os.pathsep.join(map(str, [classes, *jars]))
     entry = module + "/verification." + case["main"]
     trace = work / "metadata"
@@ -62,7 +88,7 @@ def run_case(name, output):
                 data.setdefault("resources", []).extend(case["resources"])
                 metadata.write_text(json.dumps(data))
             subprocess.run([java / "native-image", "--no-fallback", "-Ob", "-J-Xmx5g", "--parallelism=4",
-                            "-H:ConfigurationFileDirectories=" + str(trace), "--module-path", modulepath,
+                            *case.get("nativeArgs", []), "-H:ConfigurationFileDirectories=" + str(trace), "--module-path", modulepath,
                             "-m", entry, "-o", binary], cwd=work, check=True)
         result = subprocess.run(command, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
         (work / (mode + ".log")).write_text(result.stdout)
