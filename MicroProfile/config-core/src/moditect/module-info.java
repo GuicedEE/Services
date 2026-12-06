@@ -7,8 +7,11 @@ module io.smallrye.config.core {
     requires io.smallrye.common.classloader;
     requires com.guicedee.client;
     requires jakarta.annotation;
+    requires jakarta.cdi;
     requires org.jboss.logging;
     requires io.smallrye.common.constraint;
+    requires io.smallrye.common.expression;
+    requires org.objectweb.asm;
 
     exports org.eclipse.microprofile.context;
     exports org.eclipse.microprofile.context.spi;
@@ -31,6 +34,7 @@ module io.smallrye.config.core {
     uses io.smallrye.config.SecretKeysHandler;
     uses io.smallrye.config.SecretKeysHandlerFactory;
     uses io.smallrye.config.ConfigValidator;
+    uses io.smallrye.config.ConfigMappingHandler;
 
     provides io.smallrye.config.ConfigSourceFactory with
             io.smallrye.config.PropertiesLocationConfigSourceFactory;
