@@ -48,6 +48,10 @@ public final class UpdatingUserAgentStringParserImpl extends UserAgentStringPars
      * Current update task of {@link UpdatingUserAgentStringParserImpl#scheduler}
      */
     private ScheduledFuture<?> currentUpdateTask;
+    /**
+     * Set once {@link #shutdown()} has been requested; a stopped parser no longer receives updates
+     */
+    private volatile boolean shutdown;
 
     /**
      * Constructs an instance of {@code OnlineUserAgentStringParser}. During construction new UAS data will be queried
@@ -103,8 +107,18 @@ public final class UpdatingUserAgentStringParserImpl extends UserAgentStringPars
         setUpUpdateService();
     }
 
+    /**
+     * Whether {@link #shutdown()} has been called on this parser.
+     *
+     * @return {@code true} once the update service of this parser has been stopped
+     */
+    public boolean isShutdown() {
+        return shutdown;
+    }
+
     @Override
     public void shutdown() {
+        shutdown = true;
         currentUpdateTask.cancel(false);
         ExecutorServices.shutdown(scheduler);
         getDataStore().getUpdateOperation().shutdown();

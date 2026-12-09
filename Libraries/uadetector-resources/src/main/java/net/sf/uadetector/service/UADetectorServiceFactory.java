@@ -250,15 +250,25 @@ public final class UADetectorServiceFactory {
      */
     private static final class CachingAndUpdatingParserHolder {
         private static UserAgentStringParser parser = null;
+        private static String parserLocations = null;
 
         private CachingAndUpdatingParserHolder() {
             // Nothing needed
         }
 
-        public static UserAgentStringParser getParser(URL dataUrl, URL verionUrl, DataStore fallback) {
-            if (parser == null) {
+        /**
+         * The parser is shared only while it serves the same data locations and has not been shut down. A caller
+         * that stops it, or a later configuration that selects other locations, receives a new parser instead of
+         * the stale one. The previous parser stays owned by whoever received it.
+         */
+        public static synchronized UserAgentStringParser getParser(URL dataUrl, URL verionUrl, DataStore fallback) {
+            String locations = dataUrl + " " + verionUrl;
+            if (parser == null
+                    || !locations.equals(parserLocations)
+                    || (parser instanceof UpdatingUserAgentStringParserImpl updating && updating.isShutdown())) {
                 parser = new UpdatingUserAgentStringParserImpl(
                         CachingXmlDataStore.createCachingXmlDataStore(dataUrl, verionUrl, fallback));
+                parserLocations = locations;
             }
             return parser;
         }
