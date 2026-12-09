@@ -3,7 +3,6 @@ package com.guicedee.modules.services.hibernate.scan;
 import org.hibernate.boot.scan.internal.ResultCollector;
 import jakarta.persistence.spi.Discoverable;
 import org.hibernate.boot.archive.spi.ArchiveException;
-import org.hibernate.boot.archive.internal.NestedJarDescriptor;
 
 import java.io.*;
 import java.net.*;
@@ -11,6 +10,8 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.jar.JarEntry;
+import java.util.jar.JarInputStream;
 
 /** Reads explicitly registered model metadata and named mapping resources without enumerating archives. */
 public final class ExplicitPersistenceScanner {
@@ -116,10 +117,7 @@ public final class ExplicitPersistenceScanner {
         try {
             String base = location.toExternalForm();
             if (base.endsWith(".jar") || base.endsWith(".zip")) {
-                if ("jar".equals(location.getProtocol())) {
-                    var entry = new NestedJarDescriptor(location).findEntry(path);
-                    return entry == null ? null : entry.getUri();
-                }
+                if ("jar".equals(location.getProtocol())) return nestedEntry(location, path);
                 base = "jar:" + base + "!/";
             }
             else if (!base.endsWith("/")) base += "/";
@@ -133,6 +131,22 @@ public final class ExplicitPersistenceScanner {
         } catch (IOException | URISyntaxException failure) {
             throw new ArchiveException("Cannot read persistence resource " + path + " in " + location, failure);
         }
+    }
+
+    /**
+     * Finds an entry of a jar nested in another archive. The connection bypasses the JVM-wide jar cache: a
+     * cached enclosing archive stays open (and locked on Windows) after the application is destroyed, and a
+     * replaced archive would keep serving the previous generation's entries.
+     */
+    private static URI nestedEntry(URL nestedJar, String path) throws IOException, URISyntaxException {
+        URLConnection connection = nestedJar.openConnection();
+        connection.setUseCaches(false);
+        try (var jar = new JarInputStream(new BufferedInputStream(connection.getInputStream()))) {
+            for (JarEntry entry; (entry = jar.getNextJarEntry()) != null; ) {
+                if (path.equals(entry.getName())) return new URI(nestedJar + "!/" + entry.getName());
+            }
+        }
+        return null;
     }
 
     private static InputStream open(URL url) throws IOException {

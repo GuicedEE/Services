@@ -139,6 +139,31 @@ class ExplicitPersistenceScannerTest {
         verifyNoInteractions(context);
     }
 
+    @Test
+    void nestedJarLookupReleasesTheEnclosingArchiveForTheNextGeneration() throws Exception {
+        Path enclosing = directory.resolve("generation.jar");
+        writeEnclosing(enclosing, "META-INF/orm.xml");
+        URL nested = java.net.URI.create("jar:" + enclosing.toUri() + "!/lib/models.jar").toURL();
+        assertNotNull(ExplicitPersistenceScanner.resourceAt(nested, "META-INF/orm.xml"));
+        // A JVM-wide cached JarFile would keep the file locked on Windows and keep serving generation A.
+        writeEnclosing(enclosing, "META-INF/other.xml");
+        assertNull(ExplicitPersistenceScanner.resourceAt(nested, "META-INF/orm.xml"));
+        assertNotNull(ExplicitPersistenceScanner.resourceAt(nested, "META-INF/other.xml"));
+        Files.delete(enclosing);
+    }
+
+    private static void writeEnclosing(Path enclosing, String nestedEntry) throws java.io.IOException {
+        var nested = new java.io.ByteArrayOutputStream();
+        try (var jar = new java.util.jar.JarOutputStream(nested)) {
+            jar.putNextEntry(new java.util.jar.JarEntry(nestedEntry));
+            jar.write("<entity-mappings/>".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+        try (var jar = new java.util.jar.JarOutputStream(Files.newOutputStream(enclosing))) {
+            jar.putNextEntry(new java.util.jar.JarEntry("lib/models.jar"));
+            jar.write(nested.toByteArray());
+        }
+    }
+
     private static ClassGraphScanner spiScanner() {
         return new ClassGraphScanner((IGuiceContext) Proxy.newProxyInstance(
                 ExplicitPersistenceScannerTest.class.getClassLoader(), new Class<?>[]{IGuiceContext.class},

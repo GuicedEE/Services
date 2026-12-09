@@ -17,12 +17,16 @@
 package javax.cache;
 
 import javax.cache.spi.CachingProvider;
+import java.lang.ref.WeakReference;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.ServiceLoader;
 import java.util.WeakHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * The {@link Caching} class provides a convenient means for an application to
@@ -291,7 +295,32 @@ public final class Caching {
          * The {@link CachingProvider}s by Class Name organized by the
          * {@link ClassLoader} was used to load them.
          */
-        private WeakHashMap<ClassLoader, LinkedHashMap<String, CachingProvider>> cachingProviders;
+        private WeakHashMap<ClassLoader, LinkedHashMap<String, WeakReference<CachingProvider>>> cachingProviders;
+
+        /**
+         * Keeps each registered {@link CachingProvider} alive for exactly as long as its own class (and so its
+         * defining {@link ClassLoader}). The registry above only holds weak references: a strongly referenced
+         * provider whose class was loaded by the lookup {@link ClassLoader} would otherwise keep that loader (the
+         * weak key) reachable from its own entry, so a retired application loader could never be reclaimed.
+         */
+        private static final ClassValue<List<CachingProvider>> ANCHORS = new ClassValue<List<CachingProvider>>() {
+            @Override
+            protected List<CachingProvider> computeValue(Class<?> type) {
+                return new CopyOnWriteArrayList<CachingProvider>();
+            }
+        };
+
+        private static void register(
+                LinkedHashMap<String, WeakReference<CachingProvider>> providers,
+                String className,
+                CachingProvider provider) {
+            ANCHORS.get(provider.getClass()).add(provider);
+            providers.put(className, new WeakReference<CachingProvider>(provider));
+        }
+
+        private static CachingProvider provider(WeakReference<CachingProvider> reference) {
+            return reference == null ? null : reference.get();
+        }
 
         /**
          * The default {@link ClassLoader}.  When <code>null</code> the
@@ -303,7 +332,8 @@ public final class Caching {
          * Constructs a CachingProviderManager.
          */
         public CachingProviderRegistry() {
-            this.cachingProviders = new WeakHashMap<ClassLoader, LinkedHashMap<String, CachingProvider>>();
+            this.cachingProviders =
+                    new WeakHashMap<ClassLoader, LinkedHashMap<String, WeakReference<CachingProvider>>>();
             this.classLoader = null;
         }
 
@@ -420,27 +450,28 @@ public final class Caching {
         public synchronized Iterable<CachingProvider> getCachingProviders(ClassLoader classLoader) {
 
             final ClassLoader serviceClassLoader = classLoader == null ? getDefaultClassLoader() : classLoader;
-            LinkedHashMap<String, CachingProvider> providers = cachingProviders.get(serviceClassLoader);
+            LinkedHashMap<String, WeakReference<CachingProvider>> providers =
+                    cachingProviders.get(serviceClassLoader);
 
             if (providers == null) {
 
                 String className = System.getProperty(JAVAX_CACHE_CACHING_PROVIDER);
                 if (className != null) {
-                    providers = new LinkedHashMap<String, CachingProvider>();
-                    providers.put(className, loadCachingProvider(className, serviceClassLoader));
+                    providers = new LinkedHashMap<String, WeakReference<CachingProvider>>();
+                    register(providers, className, loadCachingProvider(className, serviceClassLoader));
 
                 } else {
                     providers = AccessController.doPrivileged(
-                            new PrivilegedAction<LinkedHashMap<String, CachingProvider>>() {
+                            new PrivilegedAction<LinkedHashMap<String, WeakReference<CachingProvider>>>() {
                                 @Override
-                                public LinkedHashMap<String, CachingProvider> run() {
-                                    LinkedHashMap<String, CachingProvider> result =
-                                            new LinkedHashMap<String, CachingProvider>();
+                                public LinkedHashMap<String, WeakReference<CachingProvider>> run() {
+                                    LinkedHashMap<String, WeakReference<CachingProvider>> result =
+                                            new LinkedHashMap<String, WeakReference<CachingProvider>>();
 
                                     ServiceLoader<CachingProvider> serviceLoader =
                                             ServiceLoader.load(CachingProvider.class, serviceClassLoader);
                                     for (CachingProvider provider : serviceLoader) {
-                                        result.put(provider.getClass().getName(), provider);
+                                        register(result, provider.getClass().getName(), provider);
                                     }
                                     return result;
                                 }
@@ -453,7 +484,14 @@ public final class Caching {
                     && providers.containsKey("com.hazelcast.cache.HazelcastCachingProvider")) {
                 providers.remove("org.ehcache.jsr107.EhcacheCachingProvider");
             }
-            return providers.values();
+            List<CachingProvider> loaded = new ArrayList<CachingProvider>(providers.size());
+            for (WeakReference<CachingProvider> reference : providers.values()) {
+                CachingProvider provider = provider(reference);
+                if (provider != null) {
+                    loaded.add(provider);
+                }
+            }
+            return loaded;
         }
 
         /**
@@ -520,7 +558,7 @@ public final class Caching {
                 String fullyQualifiedClassName, ClassLoader classLoader) {
             ClassLoader serviceClassLoader = classLoader == null ? getDefaultClassLoader() : classLoader;
 
-            LinkedHashMap<String, CachingProvider> providers = cachingProviders.get(serviceClassLoader);
+            LinkedHashMap<String, WeakReference<CachingProvider>> providers = cachingProviders.get(serviceClassLoader);
 
             if (providers == null) {
                 // first load the CachingProviders for the {@link ClassLoader}
@@ -529,11 +567,11 @@ public final class Caching {
                 providers = cachingProviders.get(serviceClassLoader);
             }
 
-            CachingProvider provider = providers.get(fullyQualifiedClassName);
+            CachingProvider provider = provider(providers.get(fullyQualifiedClassName));
 
             if (provider == null) {
                 provider = loadCachingProvider(fullyQualifiedClassName, serviceClassLoader);
-                providers.put(fullyQualifiedClassName, provider);
+                register(providers, fullyQualifiedClassName, provider);
             }
 
             return provider;
