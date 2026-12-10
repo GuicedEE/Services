@@ -233,6 +233,8 @@ jobs:
               - 'Libraries/reactive-streams/**'
             Libraries/reactor-core:
               - 'Libraries/reactor-core/**'
+            Libraries/resteasy-core:
+              - 'Libraries/resteasy-core/**'
             Libraries/zstd-jni:
               - 'Libraries/zstd-jni/**'
             Maven/flatten-maven-plugin:

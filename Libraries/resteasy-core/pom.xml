@@ -135,6 +135,26 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>javadoc</id>
+                        <configuration>
+                            <!-- RESTEasy's sources reference its optional tracing API and compile-time logging annotations. -->
+                            <additionalDependencies combine.children="append">
+                                <additionalDependency>
+                                    <groupId>org.jboss.resteasy</groupId>
+                                    <artifactId>resteasy-tracing-api</artifactId>
+                                    <version>2.0.2.Final</version>
+                                </additionalDependency>
+                                <additionalDependency>
+                                    <groupId>org.jboss.logging</groupId>
+                                    <artifactId>jboss-logging-annotations</artifactId>
+                                    <version>3.0.4.Final</version>
+                                </additionalDependency>
+                            </additionalDependencies>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
