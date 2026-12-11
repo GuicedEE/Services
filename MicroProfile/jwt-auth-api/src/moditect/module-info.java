@@ -1,6 +1,8 @@
 module microprofile.jwt.auth.api {
     requires transitive jakarta.json;
     requires transitive jakarta.inject;
+    // ClaimLiteral extends the CDI API's AnnotationLiteral.
+    requires transitive jakarta.cdi;
 
     exports org.eclipse.microprofile.auth;
     exports org.eclipse.microprofile.jwt;
