@@ -7,7 +7,8 @@ module io.smallrye.config.core {
     requires io.smallrye.common.classloader;
     requires com.guicedee.client;
     requires jakarta.annotation;
-    requires jakarta.cdi;
+    requires jakarta.inject;
+    requires static jakarta.cdi;
     requires org.jboss.logging;
     requires io.smallrye.common.constraint;
     requires io.smallrye.common.expression;

@@ -8,7 +8,7 @@ module io.vertx.mutiny {
     exports io.smallrye.context.impl.cdi;
     exports io.smallrye.context.impl.wrappers;
 
-    requires jakarta.cdi;
+    requires static jakarta.cdi;
     requires static io.vertx.web;
     requires static io.vertx.codegen.api;
     // requires io.smallrye.mutiny.vertx.core;
