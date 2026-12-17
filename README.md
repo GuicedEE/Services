@@ -10,9 +10,9 @@ A collection of popular third-party libraries repackaged with full **JPMS `modul
 
 Each service module provides proper `exports`, `requires`, `opens`, and `provides` directives, allowing libraries that ship as automatic or unnamed modules to work seamlessly on the module path alongside the rest of the Guiced ecosystem.
 
-## Service wrappers in 2.7.0-SNAPSHOT
+## Service wrappers in 2.7.0
 
-These wrappers use `guiced.net.services` and versions managed by `guiced.net:bom:2.7.0-SNAPSHOT`.
+These wrappers use `com.guicedee.services` and versions managed by `com.guicedee:bom:2.7.0`.
 
 | Artifact | JPMS module | Documentation |
 |---|---|---|
@@ -44,7 +44,7 @@ Add the specific service module you need as a dependency — each one is publish
 
 ```xml
 <dependency>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId>hibernate-core</artifactId>
 </dependency>
 ```

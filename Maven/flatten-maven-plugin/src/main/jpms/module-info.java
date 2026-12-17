@@ -1,4 +1,4 @@
-open module guiced.net.maven.flatten {
+open module com.guicedee.maven.flatten {
     requires java.xml;
     requires javax.inject;
     requires maven.artifact;

@@ -333,7 +333,7 @@ To use Guiced Inject Client in your project, add the following dependency to you
 
 ```xml
 <dependency>
-    <groupId>guiced.net</groupId>
+    <groupId>com.guicedee</groupId>
     <artifactId>client</artifactId>
     <version>${guiced.version}</version>
 </dependency>
@@ -345,7 +345,7 @@ For dependency management, you can import the Guiced BOM:
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>guiced.net</groupId>
+            <groupId>com.guicedee</groupId>
             <artifactId>bom</artifactId>
             <version>${guiced.version}</version>
             <scope>import</scope>

@@ -2,7 +2,7 @@
 
 Prepared for the upcoming **2.6.0** release. See the [release notes](../../../RELEASE-2.6.0.md) for validation and publication status.
 
-`guiced.net.services:firebase-admin` exposes the named module
+`com.guicedee.services:firebase-admin` exposes the named module
 `firebase.admin`. Upstream Firebase Admin is managed in StandaloneBOM through
 Versioner's `firebase.version`; consumers use the Guiced BOM.
 

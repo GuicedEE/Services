@@ -10,7 +10,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-VERSION = "2.7.0-SNAPSHOT"
+VERSION = "2.7.0"
 
 
 def checksum(path):
@@ -23,13 +23,13 @@ def run_case(name, output):
     work = Path(tempfile.mkdtemp(prefix=name + "-", dir=output))
     libs = work / "lib"
     model = ET.Element("project", xmlns="http://maven.apache.org/POM/4.0.0")
-    for tag, value in [("modelVersion", "4.0.0"), ("groupId", "guiced.net.verification"),
+    for tag, value in [("modelVersion", "4.0.0"), ("groupId", "com.guicedee.verification"),
                        ("artifactId", name), ("version", "1")]:
         ET.SubElement(model, tag).text = value
     deps = ET.SubElement(model, "dependencies")
     for coord in case["artifacts"]:
         parts = coord.split(":")
-        group, artifact, version = parts if len(parts) == 3 else ("guiced.net.services", coord, VERSION)
+        group, artifact, version = parts if len(parts) == 3 else ("com.guicedee.services", coord, VERSION)
         dep = ET.SubElement(deps, "dependency")
         for tag, value in [("groupId", group), ("artifactId", artifact), ("version", version)]:
             ET.SubElement(dep, tag).text = value

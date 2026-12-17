@@ -4,16 +4,16 @@
 
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>guiced.net</groupId>
+        <groupId>com.guicedee</groupId>
         <artifactId>parent</artifactId>
-        <version>2.7.0-SNAPSHOT</version>
+        <version>2.7.0</version>
     </parent>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId>guice-assistedinject</artifactId>
 
     <name>Guice Assisted Inject</name>
     <!--<version>${guice.version}</version>-->
-    <version>2.7.0-SNAPSHOT</version>
+    <version>2.7.0</version>
 
     <scm>
         <url>https://github.com/GuicedEE/Services</url>
@@ -28,7 +28,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>guiced.net.services</groupId>
+            <groupId>com.guicedee.services</groupId>
             <artifactId>guice</artifactId>
         </dependency>
         <dependency>
@@ -84,7 +84,7 @@
             </plugin>
 
             <plugin>
-                <groupId>guiced.net.maven</groupId>
+                <groupId>com.guicedee.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
             </plugin>
 
@@ -105,7 +105,7 @@
 
         <dependencies>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>google-bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>

@@ -2,11 +2,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>guiced.net</groupId>
+        <groupId>com.guicedee</groupId>
         <artifactId>parent</artifactId>
-        <version>2.7.0-SNAPSHOT</version>
+        <version>2.7.0</version>
     </parent>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId>vertx-rabbitmq</artifactId>
     <name>Vert.x RabbitMQ</name>
     <packaging>jar</packaging>
@@ -20,7 +20,7 @@
     <properties>
         <project.scm.nameUrl>/GuicedEE/Services/Vert.x/vertx-rabbitmq</project.scm.nameUrl>
     </properties>
-    <version>2.7.0-SNAPSHOT</version>
+    <version>2.7.0</version>
     <build>
         <plugins>
             <plugin>
@@ -54,7 +54,7 @@
                 <artifactId>moditect-maven-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>guiced.net.maven</groupId>
+                <groupId>com.guicedee.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
             </plugin>
             <plugin>
@@ -81,7 +81,7 @@
         </dependency>
         <dependency>
             <artifactId>amqp-client</artifactId>
-            <groupId>guiced.net.services</groupId>
+            <groupId>com.guicedee.services</groupId>
         </dependency>
         <dependency>
             <groupId>tools.jackson.core</groupId>
@@ -91,35 +91,35 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>fasterxml-bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>vertx-bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>versioner</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>google-bom</artifactId>
                 <version>${guiced.version}</version>
                 <scope>import</scope>

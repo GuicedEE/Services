@@ -1,12 +1,12 @@
 # Nimbus OAuth2/OIDC JPMS service
 
-`guiced.net.services:oauth2-oidc-sdk:2.7.0-SNAPSHOT` supplies the explicit
-`oauth2.oidc.sdk` module for jlink. Import `guiced.net:bom:2.7.0-SNAPSHOT`
+`com.guicedee.services:oauth2-oidc-sdk:2.7.0` supplies the explicit
+`oauth2.oidc.sdk` module for jlink. Import `com.guicedee:bom:2.7.0`
 in Maven dependency management, then use:
 
 ```xml
 <dependency>
-    <groupId>guiced.net.services</groupId>
+    <groupId>com.guicedee.services</groupId>
     <artifactId>oauth2-oidc-sdk</artifactId>
 </dependency>
 ```

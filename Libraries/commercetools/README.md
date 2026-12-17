@@ -2,7 +2,7 @@
 
 Prepared for the upcoming **2.6.0** release. See the [release notes](../../../RELEASE-2.6.0.md) for validation and publication status.
 
-Coordinates: `guiced.net.services:commercetools`.
+Coordinates: `com.guicedee.services:commercetools`.
 Module: `commercetools.sdk.java.api` (the upstream API module name).
 
 Bundles the Java API, GraphQL request/response models, RMF base and HTTP client.
@@ -11,7 +11,7 @@ the Guiced BOM. This is the SDK GraphQL client, not a GraphQL server engine.
 
 Supporting libraries are relocated to avoid application split packages.
 Javassist is excluded from the bundle and supplied by the existing modular
-`guiced.net.services:javassist` dependency (`requires javassist`).
+`com.guicedee.services:javassist` dependency (`requires javassist`).
 The async HTTP client retains its package name because its configuration
 resources use that namespace. ServiceLoader declarations are explicit.
 
