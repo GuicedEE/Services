@@ -51,8 +51,9 @@ public class ReactiveCollectionLoaderSingleKey implements ReactiveCollectionLoad
 
 	public ReactiveCollectionLoaderSingleKey(PluralAttributeMapping attributeMapping, LoadQueryInfluencers influencers, SessionFactoryImplementor sessionFactory) {
 		final PluralAttributeMapping reactivePluralAttributeMapping = new ReactivePluralAttributeMapping( (PluralAttributeMappingImpl) attributeMapping ) {
-			// CR3 wraps the foreign key on each access. The select builder must see the
+			// Reactive 5.1.0.CR4 still wraps the foreign key on each access. The select builder must see the
 			// same descriptor whose association key createDomainResult() initialized.
+			// Recheck with TestActivityMasterStatelessEnterprise on each Hibernate upgrade.
 			private final ForeignKeyDescriptor keyDescriptor = super.getKeyDescriptor();
 
 			@Override

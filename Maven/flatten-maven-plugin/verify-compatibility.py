@@ -7,7 +7,7 @@ parser.add_argument('--maven', default='mvn.cmd')
 parser.add_argument('--out', type=Path, default=Path(__file__).resolve().parent / 'target' / 'compatibility')
 args = parser.parse_args()
 out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
-CUSTOM = 'com.guicedee.maven:flatten-maven-plugin:2.7.0'
+CUSTOM = 'com.guicedee.maven:flatten-maven-plugin:2.8.0-SNAPSHOT'
 UPSTREAM = 'org.codehaus.mojo:flatten-maven-plugin:1.8.0'
 
 def pom(version, body):

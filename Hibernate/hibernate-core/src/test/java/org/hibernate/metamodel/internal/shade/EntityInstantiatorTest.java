@@ -11,6 +11,7 @@ import org.hibernate.bytecode.enhance.spi.interceptor.LazyAttributesMetadata;
 import org.hibernate.bytecode.spi.BytecodeEnhancementMetadata;
 import org.hibernate.engine.spi.PersistentAttributeInterceptable;
 import org.hibernate.engine.spi.PersistentAttributeInterceptor;
+import org.hibernate.engine.spi.SharedSessionContractImplementor;
 import org.hibernate.mapping.RootClass;
 import org.hibernate.metamodel.spi.EntityInstantiator;
 import org.hibernate.persister.entity.EntityPersister;
@@ -18,6 +19,7 @@ import org.hibernate.type.descriptor.java.JavaType;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Proxy;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -73,10 +75,13 @@ class EntityInstantiatorTest {
                     if (method.getName().equals("getJavaTypeClass")) return type;
                     throw new AssertionError(method.getName());
                 });
+        var state = new LazyAttributeLoadingInterceptor.EntityRelatedState(type.getName(), Set.of());
         BytecodeEnhancementMetadata enhancement = (BytecodeEnhancementMetadata) Proxy.newProxyInstance(
                 type.getClassLoader(), new Class<?>[] {BytecodeEnhancementMetadata.class}, (proxy, method, args) -> {
                     if (method.getName().equals("getLazyAttributesMetadata"))
                         return LazyAttributesMetadata.nonEnhanced(type.getName());
+                    if (method.getName().equals("createLazyAttributeLoadingInterceptor"))
+                        return new LazyAttributeLoadingInterceptor(state, args[0], (SharedSessionContractImplementor) args[1]);
                     throw new AssertionError(method.getName());
                 });
         EntityPersister persister = (EntityPersister) Proxy.newProxyInstance(

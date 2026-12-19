@@ -333,7 +333,6 @@ module org.hibernate.orm.core {
     // exports org.hibernate.resource.transaction.backend.jdbc.internal;
     // exports org.hibernate.resource.transaction.backend.jta.internal.synchronization;
     //	exports org.hibernate.resource.transaction.backend.jta.internal;
-    // exports org.hibernate.resource.jdbc.internal;
     //	exports org.hibernate.resource.jdbc.spi;
     exports org.hibernate.resource.jdbc;
 
@@ -426,6 +425,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.action.queue.spi.decompose to org.hibernate.reactive;
     exports org.hibernate.action.queue.spi.decompose.collection to org.hibernate.reactive;
     exports org.hibernate.action.queue.spi.plan to org.hibernate.reactive;
+    exports org.hibernate.audit to org.hibernate.reactive;
     exports org.hibernate.boot.registry.internal to org.hibernate.reactive;
     exports org.hibernate.cascade.spi to org.hibernate.reactive;
     exports org.hibernate.context.internal to org.hibernate.reactive;
@@ -468,6 +468,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.query.sqm.tree.spi.select to org.hibernate.reactive;
     exports org.hibernate.query.sqm.tree.spi.update to org.hibernate.reactive;
     exports org.hibernate.resource.beans.internal to org.hibernate.reactive;
+    exports org.hibernate.resource.jdbc.internal to org.hibernate.reactive;
     exports org.hibernate.sql.ast.internal.model.builder to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.creation to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.model to org.hibernate.reactive;
@@ -476,6 +477,7 @@ module org.hibernate.orm.core {
     exports org.hibernate.sql.ast.spi.query.cte to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.query.expression to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.query.from to org.hibernate.reactive;
+    exports org.hibernate.sql.ast.spi.query.insert to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.query.predicate to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.query.select to org.hibernate.reactive;
     exports org.hibernate.sql.ast.spi.translation to org.hibernate.reactive;

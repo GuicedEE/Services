@@ -37,6 +37,7 @@ module com.guicedee.modules.services.opentelemetry {
     exports io.opentelemetry.api.baggage;
     exports io.opentelemetry.api.baggage.propagation;
     exports io.opentelemetry.api.common;
+    exports io.opentelemetry.api.config;
     exports io.opentelemetry.api.incubator.config;
     exports io.opentelemetry.api.incubator.logs;
     exports io.opentelemetry.api.incubator.metrics;
