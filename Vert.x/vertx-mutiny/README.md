@@ -1,10 +1,34 @@
-# Vert.x Mutiny — Guiced Modular Repackage
+[Guiced Services](../../README.md)  /  [Vert.x](../../README.md#vertx)
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
+# Vert.x Mutiny bindings
 
-![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
-![Vert.x 5](https://img.shields.io/badge/Vert.x-5%2B-green)
-![Modular](https://img.shields.io/badge/Modular-Level3-green)
+Compose Vert.x operations using SmallRye Mutiny’s `Uni` and `Multi` types.
+
+[Maven POM](pom.xml) · [Java descriptor](src/moditect/module-info.java)
+
+> [!TIP]
+> Use `Uni` for a single asynchronous result and `Multi` for streams. Keep blocking work off event-loop threads.
+
+## Maven
+
+With the [Guiced BOM](../../README.md#maven-setup) imported, add this to `<dependencies>`.
+
+```xml
+<dependency>
+    <groupId>com.guicedee.services</groupId>
+    <artifactId>vertx-mutiny</artifactId>
+</dependency>
+```
+
+## Java modules
+
+Add this directive inside your `module-info.java` for direct access.
+
+```java
+requires io.vertx.mutiny;
+```
+
+## Packaging notes
 
 A **modular repackage** of the [SmallRye Mutiny Vert.x bindings](https://github.com/smallrye/smallrye-mutiny-vertx-bindings) with a proper **JPMS `module-info.java`** descriptor (`module io.vertx.mutiny`), Vert.x 5 compatibility fixes, and SmallRye Context Propagation shaded in so the entire reactive Vert.x stack works cleanly on the module path.
 
@@ -178,3 +202,6 @@ Issues and pull requests are welcome — especially for upstream version bumps, 
 
 [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
+---
+
+**Related guides**  ·  [Vert.x Cassandra client](../vertx-cassandra/README.md) · [Vert.x Hazelcast cluster manager](../vertx-hazelcast/README.md) · [Vert.x Kafka client](../vertx-kafka/README.md) · [Vert.x RabbitMQ client](../vertx-rabbitmq/README.md)

@@ -1,4 +1,34 @@
-# Hazelcast and Jackson 3
+[Guiced Services](../../README.md)  /  [JCache](../../README.md#jcache)
+
+# Hazelcast
+
+Share distributed maps and caches between members of a Hazelcast cluster.
+
+[Maven POM](pom.xml) · [Java descriptor](src/moditect/module-info.java)
+
+> [!TIP]
+> Choose whether the application joins as a member or connects as a client. Match the cluster name across participants.
+
+## Maven
+
+With the [Guiced BOM](../../README.md#maven-setup) imported, add this to `<dependencies>`.
+
+```xml
+<dependency>
+    <groupId>com.guicedee.services</groupId>
+    <artifactId>hazelcast-all</artifactId>
+</dependency>
+```
+
+## Java modules
+
+Add this directive inside your `module-info.java` for direct access.
+
+```java
+requires com.hazelcast.all;
+```
+
+## Packaging notes
 
 `hazelcast-all` keeps Hazelcast 5.7's public API and JPMS module name, `com.hazelcast.all`.
 Its JSON paths use the application's BOM-managed Jackson 3 core/databind (currently 3.2.3).
@@ -47,3 +77,7 @@ Those adapters require API-compatible migrations and their own runtime tests. Th
 been made Jackson 3 compatible by exclusions. Therefore this change does not certify every
 optional DevSuite service or the test tooling as Jackson 2 free. See the reproducible reactor
 inventory in `logs/jackson2-runtime-dependencies.log` in the DevSuite workspace.
+
+---
+
+**Related guides**  ·  [JCache annotation support](../cache-annotations-ri-common/README.md) · [JCache annotations for Guice](../cache-annotations-ri-guice/README.md) · [JCache API](../cache-api/README.md) · [Ehcache](../ehcache/README.md) · [Hazelcast for Hibernate](../hazelcast-hibernate/README.md)

@@ -1,6 +1,34 @@
-# Firebase Admin grouped module
+[Guiced Services](../../README.md)  /  [Full library](../../README.md#full-library)
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](../../../RELEASE-2.6.0.md) for validation and publication status.
+# Firebase Admin
+
+Manage users, send messages and access Firestore from a trusted Java backend.
+
+[Maven POM](pom.xml) · [Java descriptor](src/moditect/module-info.java)
+
+> [!TIP]
+> Initialize one `FirebaseApp` per project and reuse it across requests. The grouped module already includes Firestore and its supporting Google APIs.
+
+## Maven
+
+With the [Guiced BOM](../../README.md#maven-setup) imported, add this to `<dependencies>`.
+
+```xml
+<dependency>
+    <groupId>com.guicedee.services</groupId>
+    <artifactId>firebase-admin</artifactId>
+</dependency>
+```
+
+## Java modules
+
+Add this directive inside your `module-info.java` for direct access.
+
+```java
+requires firebase.admin;
+```
+
+## Packaging notes
 
 `com.guicedee.services:firebase-admin` exposes the named module
 `firebase.admin`. Upstream Firebase Admin is managed in StandaloneBOM through
@@ -32,3 +60,7 @@ to prevent stale relocations or pages from surviving incremental builds.
 Javadoc failures remain fatal; no skip flag is required.
 
 The bundled Woodstox supports StAX parsing and DTD validation. Relax NG and XML Schema validation providers are omitted because their embedded ISO RELAX artifact does not declare its license.
+
+---
+
+**Related guides**  ·  [commercetools Java SDK](../commercetools/README.md)

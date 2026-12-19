@@ -1,66 +1,175 @@
-# 🧰 Guiced Services
+# Guiced Services
 
+Use third-party Java libraries on the module path. Each guide pairs the Maven artifact with the Java module name and links to the packaging source.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
+[Browse services](#service-directory) · [Maven setup](#maven-setup) · [Contribute](#contributing) · [Security policy](SECURITY.md)
 
-![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
-![Modular](https://img.shields.io/badge/Modular-Level3-green)
+## Maven setup
 
-A collection of popular third-party libraries repackaged with full **JPMS `module-info.java`** descriptors so they can participate in [Guiced](https://github.com/GuicedEE) Level 3 modularization.
-
-Each service module provides proper `exports`, `requires`, `opens`, and `provides` directives, allowing libraries that ship as automatic or unnamed modules to work seamlessly on the module path alongside the rest of the Guiced ecosystem.
-
-## Service wrappers in 2.7.0
-
-These wrappers use `com.guicedee.services` and versions managed by `com.guicedee:bom:2.7.0`.
-
-| Artifact | JPMS module | Documentation |
-|---|---|---|
-| `firebase-admin` | `firebase.admin` | [Firebase Admin and grouped Google SDKs](Libraries/firebase-admin/README.md) |
-| `commercetools` | `commercetools.sdk.java.api` | [Commerce API and GraphQL client](Libraries/commercetools/README.md) |
-| `zstd-jni` | `com.github.luben.zstd_jni` | [Descriptor correction with native resources preserved](Libraries/zstd-jni/README.md) |
-| `okio` | `okio` | [Explicit Okio module](Libraries/okio/README.md) |
-
-Commercetools now shares modular Netty, Bouncy Castle, Javassist, Zstd, logging, Jackson 3 and other supporting libraries. Remaining automatic dependencies stay grouped. Firebase and Commercetools can be used independently. See the [2.6.0 release notes](../RELEASE-2.6.0.md) for scope and validation.
-
-## 📁 Module Layout
-
-| Category | Modules | Description |
-|---|---|---|
-| **Apache** | `Commons`, `CXF`, `POI` | Apache foundation libraries |
-| **Database** | `msal4j`, `mssql-jdbc`, `postgresql` | JDBC drivers and database clients |
-| **Google** | `guice-core`, `guice-assistedinject`, `guice-grapher`, `guice-jmx`, `guice-jndi`, `aop` | Google Guice and AOP |
-| **Hibernate** | `hibernate-core`, `hibernate-jcache`, `hibernate-reactive`, `hibernate-validator` | Hibernate ORM and extensions |
-| **Jakarta** | `jakarta-security-jacc` | Jakarta EE specifications |
-| **JCache** | `cache-api`, `ehcache`, `hazelcast`, `hazelcast-hibernate`, `cache-annotations-ri-common`, `cache-annotations-ri-guice` | JSR 107 / JCache providers |
-| **JNI** | `jna-platform`, `nrjavaserial` | Native interface libraries |
-| **Libraries** | `bcrypt`, `BitronixTransactionManager`, `cloudevents`, `ibm-mq`, `jandex`, `javassist`, `json`, `junit-jupiter`, `kafka-client`, `mapstruct`, `openpdf`, `rabbitmq-client`, `scram`, `swagger`, `testcontainers`, `uadetector-core`, `uadetector-resources` | General-purpose libraries |
-| **MicroProfile** | `config-core`, `health-core`, `metrics-core`, `telemetry-core` | Eclipse MicroProfile APIs |
-| **Vert.x** | `vertx-mutiny`, `vertx-rabbitmq` | Vert.x ecosystem modules |
-
-## 📦 Usage
-
-Add the specific service module you need as a dependency — each one is published independently:
+Import the Guiced BOM once in your application POM. This example uses the release shown in the website catalog. If your project already imports the BOM, keep its version aligned with the rest of your application.
 
 ```xml
-<dependency>
-    <groupId>com.guicedee.services</groupId>
-    <artifactId>hibernate-core</artifactId>
-</dependency>
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>com.guicedee</groupId>
+            <artifactId>bom</artifactId>
+            <version>2.7.0</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
 ```
 
-Then `requires` it in your `module-info.java`:
+Choose a guide below. Add its dependency under your project's `<dependencies>` and the matching `requires` directive inside your Java module. Follow any scope or relocation instructions in the guide.
 
-```java
-module my.app {
-    requires org.hibernate.orm.core;
-}
-```
+> [!TIP]
+> If Java reports a split package, run `mvn dependency:tree` and check for both the upstream JAR and the wrapper. Keep one provider of each package on the module path.
 
-## 🤝 Contributing
+## Service directory
 
-PRs welcome — especially for adding `module-info.java` descriptors to libraries that don't yet have them.
+[Apache CXF](#apache-cxf) · [Apache Commons](#apache-commons) · [Apache POI](#apache-poi) · [Database and identity](#database-and-identity) · [Google Guice](#google-guice) · [Hibernate](#hibernate) · [JCache](#jcache) · [Native access](#native-access) · [Jakarta](#jakarta) · [Full library](#full-library) · [Configuration and observability](#configuration-and-observability) · [Vert.x](#vertx)
+
+### Apache CXF
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Apache CXF runtime](Apache/CXF/apache-cxf/README.md) | `org.apache.cxf` | `org.apache.cxf` |
+| [Apache CXF · HTTP transport](Apache/CXF/apache-cxf-rt-transports-http/README.md) | `apache-cxf-rt-transports-http` | `org.apache.cxf.rt.transports.http` |
+| [Apache CXF · JAX-RS](Apache/CXF/apache-cxf-rest/README.md) | `cxf-rt-frontend-jaxrs` | `org.apache.cxf.rest` |
+| [Apache CXF · OpenAPI 3](Apache/CXF/apache-cxf-rest-openapi/README.md) | `cxf-rt-rs-service-description-openapi-v3` | `org.apache.cxf.rest.openapi` |
+| [Apache CXF · Runtime security](Apache/CXF/apache-cxf-rt-security/README.md) | `apache-cxf-rt-security` | `org.apache.cxf.rt.security` |
+
+### Apache Commons
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Apache Commons BeanUtils](Apache/Commons/commons-beanutils/README.md) | `commons-beanutils` | `org.apache.commons.beanutils` |
+| [Apache Commons CSV](Apache/Commons/commons-csv/README.md) | `commons-csv` | `org.apache.commons.csv` |
+| [Apache Commons Collections](Apache/Commons/commons-collections/README.md) | `commons-collections4` | `org.apache.commons.collections4` |
+| [Apache Commons FileUpload](Apache/Commons/commons-fileupload/README.md) | `commons-fileupload` | `org.apache.commons.fileupload` |
+| [Apache Commons Math](Apache/Commons/commons-math/README.md) | `commons-math3` | `org.apache.commons.math3` |
+
+### Apache POI
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Apache POI · Core](Apache/POI/apache-poi/README.md) | `apache-poi` | `org.apache.poi.poi` |
+| [Apache POI · Office Open XML](Apache/POI/apache-poi-ooxml/README.md) | `apache-poi-ooxml` | `org.apache.poi.ooxml` |
+
+### Database and identity
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Azure Identity](Database/msal4j/README.md) | `azure-identity` | `com.azure.identity` |
+| [Microsoft JDBC Driver for SQL Server](Database/mssql-jdbc/README.md) | `mssql-jdbc` | `com.microsoft.sqlserver.jdbc` |
+| [PostgreSQL JDBC](Database/postgresql/README.md) | `postgresql` | `org.postgresql.jdbc` |
+
+### Google Guice
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [AOP Alliance](Google/aop/README.md) | `aopalliance-core` | `aopalliance` |
+| [Google Guice](https://github.com/GuicedEE/guice-core) | `guice` | `com.google.guice` |
+| [Guice AssistedInject](Google/guice-assistedinject/README.md) | `guice-assistedinject` | `com.google.guice.extensions.assistedinject` |
+| [Guice Grapher](Google/guice-grapher/README.md) | `guice-grapher` | `com.google.guice.extensions.grapher` |
+| [Guice JMX](Google/guice-jmx/README.md) | `guice-jmx` | `com.google.guice.extensions.jmx` |
+| [Guice JNDI](Google/guice-jndi/README.md) | `guice-jndi` | `com.google.guice.extensions.jndi` |
+
+### Hibernate
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Hibernate ORM](Hibernate/hibernate-core/README.md) | `hibernate-core` | `org.hibernate.orm.core` |
+| [Hibernate ORM · JCache](Hibernate/hibernate-jcache/README.md) | `hibernate-jcache` | `org.hibernate.orm.jcache` |
+| [Hibernate Reactive](Hibernate/hibernate-reactive/README.md) | `hibernate-reactive` | `org.hibernate.reactive` |
+| [Hibernate Validator](Hibernate/hibernate-validator/README.md) | `hibernate-validator` | `org.hibernate.validator` |
+
+### JCache
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Ehcache](JCache/ehcache/README.md) | `ehcache` | `com.ehcache` |
+| [Hazelcast](JCache/hazelcast/README.md) | `hazelcast-all` | `com.hazelcast.all` |
+| [Hazelcast for Hibernate](JCache/hazelcast-hibernate/README.md) | `hazelcast-hibernate` | `com.hazelcast.hibernate` |
+| [JCache API](JCache/cache-api/README.md) | `cache-api` | `cache.api` |
+| [JCache annotation support](JCache/cache-annotations-ri-common/README.md) | `cache-annotations-ri-common` | `cache.annotations.ri.common` |
+| [JCache annotations for Guice](JCache/cache-annotations-ri-guice/README.md) | `cache-annotations-ri-guice` | `cache.annotations.ri.guice` |
+
+### Native access
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [JNA platform bridge](JNI/jna-platform-bridge/README.md) | `jna-platform-bridge` | `com.sun.jna.platform` |
+| [Java Native Access](JNI/jna-platform/README.md) | `jna-platform` | `com.sun.jna` |
+| [NRJavaSerial](JNI/nrjavaserial/README.md) | `nrjavaserial` | `com.neuronrobotics.nrjavaserial` |
+
+### Jakarta
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Java Authorization Contract for Containers](Jakarta/jakarta-security-jacc/README.md) | `javax.security.jacc` | `jakarta.security.jacc.api` |
+
+### Full library
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Apache Kafka client](Libraries/kafka-client/README.md) | `kafka-client` | `org.apache.kafka.client` |
+| [BSON record codec](Libraries/bson-record-codec/README.md) | `bson-record-codec` | `org.mongodb.bson.record.codec` |
+| [CloudEvents for Java](Libraries/cloudevents/README.md) | `cloudevents` | `io.cloudevents` |
+| [Firebase Admin](Libraries/firebase-admin/README.md) | `firebase-admin` | `firebase.admin` |
+| [GraphQL Java](Libraries/graphql-java/README.md) | `graphql-java` | `com.graphqljava` |
+| [IBM MQ · Jakarta Messaging](Libraries/ibm-mq/README.md) | `com.ibm.mq.jakarta.client` | Relocation to IBM |
+| [JSON-java](Libraries/json/README.md) | `json` | `org.json` |
+| [Jandex](Libraries/jandex/README.md) | `jandex` | `jandex` |
+| [Java DataLoader](Libraries/java-dataloader/README.md) | `java-dataloader` | `org.dataloader` |
+| [Javassist](Libraries/javassist/README.md) | `javassist` | `javassist` |
+| [Keycloak provider API](Libraries/keycloak/README.md) | `keycloak-api` | `org.keycloak.api` |
+| [MapStruct](Libraries/mapstruct/README.md) | `mapstruct` | `org.mapstruct` |
+| [MongoDB BSON](Libraries/bson/README.md) | `bson` | `org.mongodb.bson` |
+| [MongoDB Reactive Streams driver](Libraries/mongodb-driver-reactivestreams/README.md) | `mongodb-driver-reactivestreams` | `org.mongodb.driver.reactivestreams` |
+| [MongoDB driver core](Libraries/mongodb-driver-core/README.md) | `mongodb-driver-core` | `org.mongodb.driver.core` |
+| [Nimbus OAuth 2.0 and OpenID Connect](Libraries/oauth2-oidc-sdk/README.md) | `oauth2-oidc-sdk` | `oauth2.oidc.sdk` |
+| [Okio](Libraries/okio/README.md) | `okio` | `okio` |
+| [OpenPDF](Libraries/openpdf/README.md) | `openpdf` | `com.github.librepdf.openpdf` |
+| [Project Reactor](Libraries/reactor-core/README.md) | `reactor-core` | `reactor.core` |
+| [RabbitMQ Java client](Libraries/rabbitmq-client/README.md) | `amqp-client` | `com.rabbitmq.client` |
+| [Reactive Streams](Libraries/reactive-streams/README.md) | `reactive-streams` | `org.reactivestreams` |
+| [Swagger Core · OpenAPI](Libraries/swagger/README.md) | `swagger` | `com.guicedee.modules.services.openapi` |
+| [Testcontainers for Java](Libraries/testcontainers/README.md) | `testcontainers` | `org.testcontainers` |
+| [UADetector · Parser](Libraries/uadetector-core/README.md) | `uadetector-core` | `net.sf.uadetector.core` |
+| [UADetector · Resources](Libraries/uadetector-resources/README.md) | `uadetector-resources` | `net.sf.uadetector.resources` |
+| [Zstandard for Java](Libraries/zstd-jni/README.md) | `zstd-jni` | `com.github.luben.zstd_jni` |
+| [commercetools Java SDK](Libraries/commercetools/README.md) | `commercetools` | `commercetools.sdk.java.api` |
+
+### Configuration and observability
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Dropwizard Metrics](MicroProfile/metrics-core/README.md) | `metrics-core` | `com.codahale.metrics` |
+| [MicroProfile Fault Tolerance API](MicroProfile/fault-tolerance-core/README.md) | `fault-tolerance-core` | `com.guicedee.modules.services.faulttolerance` |
+| [MicroProfile Health API](MicroProfile/health-core/README.md) | `health-core` | `com.guicedee.modules.services.health` |
+| [MicroProfile JWT API](MicroProfile/jwt-auth-api/README.md) | `microprofile-jwt-auth-api` | `microprofile.jwt.auth.api` |
+| [OpenTelemetry](MicroProfile/telemetry-core/README.md) | `telemetry-core` | `com.guicedee.modules.services.opentelemetry` |
+| [SmallRye Config](MicroProfile/config-core/README.md) | `config-core` | `io.smallrye.config.core` |
+
+### Vert.x
+
+| Guide | Maven artifact | Java module |
+| :--- | :--- | :--- |
+| [Vert.x Cassandra client](Vert.x/vertx-cassandra/README.md) | `vertx-cassandra` | `io.vertx.cassandra.client` |
+| [Vert.x Hazelcast cluster manager](Vert.x/vertx-hazelcast/README.md) | `vertx-hazelcast` | `io.vertx.clustermanager.hazelcast` |
+| [Vert.x Kafka client](Vert.x/vertx-kafka/README.md) | `vertx-kafka` | `io.vertx.client.kafka` |
+| [Vert.x Mutiny bindings](Vert.x/vertx-mutiny/README.md) | `vertx-mutiny` | `io.vertx.mutiny` |
+| [Vert.x RabbitMQ client](Vert.x/vertx-rabbitmq/README.md) | `vertx-rabbitmq` | `io.vertx.rabbitmq` |
+
+## Contributing
+
+For packaging changes, compare the upstream packages with the exports, service providers and dependencies in the linked descriptor. Run `mvn verify` in the affected module with the matching Guiced parent and BOM available. Include the JDK version and a small consumer that exercises the changed API in your report.
 
 ## License
+
+
 
 Guiced wrapper code is available under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), except where a module or source file specifies other terms. Bundled libraries, native binaries, and data retain their upstream terms. Consult each artifact's POM and the license and notice files in its JAR, including files under `META-INF/guicedee/`.

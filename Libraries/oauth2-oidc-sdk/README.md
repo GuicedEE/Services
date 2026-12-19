@@ -1,8 +1,17 @@
-# Nimbus OAuth2/OIDC JPMS service
+[Guiced Services](../../README.md)  /  [Full library](../../README.md#full-library)
 
-`com.guicedee.services:oauth2-oidc-sdk:2.7.0` supplies the explicit
-`oauth2.oidc.sdk` module for jlink. Import `com.guicedee:bom:2.7.0`
-in Maven dependency management, then use:
+# Nimbus OAuth 2.0 and OpenID Connect
+
+Construct authorization requests and parse protocol responses with Nimbus.
+
+[Maven POM](pom.xml) · [Java descriptor](src/moditect/module-info.java)
+
+> [!TIP]
+> Keep Nimbus JOSE + JWT as a separate module. The SDK bundle already supplies JSON Smart and its accessors.
+
+## Maven
+
+With the [Guiced BOM](../../README.md#maven-setup) imported, add this to `<dependencies>`.
 
 ```xml
 <dependency>
@@ -11,12 +20,15 @@ in Maven dependency management, then use:
 </dependency>
 ```
 
+## Java modules
+
+Add this directive inside your `module-info.java` for direct access.
+
 ```java
-module my.app {
-    requires oauth2.oidc.sdk;
-    requires com.nimbusds.jose.jwt;
-}
+requires oauth2.oidc.sdk;
 ```
+
+## Packaging notes
 
 The JOSE dependency is transitive, so its explicit `requires` is optional. It is
 shown for applications that directly use the JOSE/JWT API.

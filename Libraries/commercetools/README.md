@@ -1,6 +1,34 @@
-# Commercetools grouped JPMS module
+[Guiced Services](../../README.md)  /  [Full library](../../README.md#full-library)
 
-Prepared for the upcoming **2.6.0** release. See the [release notes](../../../RELEASE-2.6.0.md) for validation and publication status.
+# commercetools Java SDK
+
+Build commerce API requests and work with GraphQL models from a Java client.
+
+[Maven POM](pom.xml) · [Java descriptor](src/moditect/module-info.java)
+
+> [!TIP]
+> Start with the generated API root for your project. Share the HTTP client across calls and close it during application shutdown.
+
+## Maven
+
+With the [Guiced BOM](../../README.md#maven-setup) imported, add this to `<dependencies>`.
+
+```xml
+<dependency>
+    <groupId>com.guicedee.services</groupId>
+    <artifactId>commercetools</artifactId>
+</dependency>
+```
+
+## Java modules
+
+Add this directive inside your `module-info.java` for direct access.
+
+```java
+requires commercetools.sdk.java.api;
+```
+
+## Packaging notes
 
 Coordinates: `com.guicedee.services:commercetools`.
 Module: `commercetools.sdk.java.api` (the upstream API module name).
@@ -64,3 +92,7 @@ The packaged-JAR checks cover named modules and application extensions. The
 upstream Reflections scanner reports zero URLs in the benchmark's jlink image;
 its passing business-workload checks do not prove complete SDK mixin/subtype
 discovery in a linked image. Scoped reuse does not fix that separate limitation.
+
+---
+
+**Related guides**  ·  [Firebase Admin](../firebase-admin/README.md)
