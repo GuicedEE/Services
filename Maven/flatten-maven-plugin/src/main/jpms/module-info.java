@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 open module com.guicedee.maven.flatten {
     requires java.xml;
     requires javax.inject;

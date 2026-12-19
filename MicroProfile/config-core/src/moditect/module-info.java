@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module io.smallrye.config.core {
     exports io.smallrye.config;
     exports org.eclipse.microprofile.config;

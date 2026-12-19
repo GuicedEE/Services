@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.rabbitmq.client {
     requires static com.codahale.metrics;
     requires static java.sql;

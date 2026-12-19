@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.commons.fileupload {
     exports org.apache.commons.fileupload;
     exports org.apache.commons.fileupload.disk;

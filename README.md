@@ -1,5 +1,7 @@
 # Guiced Services
 
+The [Apache License 2.0](LICENSE) covers GuicedEE contributions. Each packaged library retains its upstream licenses, copyright notices and exceptions. See the individual module directories and POMs for details.
+
 Use third-party Java libraries on the module path. Each guide pairs the Maven artifact with the Java module name and links to the packaging source.
 
 [Browse services](#service-directory) · [Maven setup](#maven-setup) · [Contribute](#contributing) · [Security policy](SECURITY.md)

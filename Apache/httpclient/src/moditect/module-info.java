@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.httpcomponents.httpclient {
     requires java.naming;
     requires org.apache.commons.codec;

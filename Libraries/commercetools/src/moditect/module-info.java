@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 open module commercetools.sdk.java.api {
     uses tools.jackson.databind.module.SimpleModule;
 

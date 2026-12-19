@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.sun.jna {
     exports com.sun.jna;
     exports com.sun.jna.platform;

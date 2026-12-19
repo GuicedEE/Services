@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.cxf {
     requires transitive java.logging;
     requires static jakarta.servlet;

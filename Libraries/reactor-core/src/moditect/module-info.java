@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module reactor.core {
     // Publisher/Subscriber appear all over Flux/Mono's exported API.
     requires transitive org.reactivestreams;

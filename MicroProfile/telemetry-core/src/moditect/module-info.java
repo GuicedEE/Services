@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.guicedee.modules.services.opentelemetry {
     requires org.slf4j;
     requires org.apache.logging.log4j;

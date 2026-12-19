@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 open module com.hazelcast.all {
     exports com.hazelcast.cache;
 

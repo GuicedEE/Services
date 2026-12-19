@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 open module org.testcontainers {
     requires java.instrument;
     requires java.management;

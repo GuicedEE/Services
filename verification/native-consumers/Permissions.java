@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package verification;
 
 import javax.security.jacc.WebResourcePermission;

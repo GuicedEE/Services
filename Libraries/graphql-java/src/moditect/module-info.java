@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.graphqljava {
     requires transitive org.dataloader;
     requires transitive org.reactivestreams;

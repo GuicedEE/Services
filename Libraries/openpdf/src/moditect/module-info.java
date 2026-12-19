@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.github.librepdf.openpdf {
     requires static java.desktop;
     requires java.logging;

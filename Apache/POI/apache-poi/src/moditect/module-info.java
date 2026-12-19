@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.poi.poi {
     requires org.apache.commons.collections4;
     requires org.apache.commons.codec;

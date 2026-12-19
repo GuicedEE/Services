@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 open module firebase.admin {
     // Native-image adapters use these shaded Netty types in their signatures.
     exports com.google.firebase.internal.shaded.io.grpc.netty.shaded.io.netty.buffer;

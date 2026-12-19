@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.mapstruct {
     exports org.mapstruct;
     exports org.mapstruct.util;

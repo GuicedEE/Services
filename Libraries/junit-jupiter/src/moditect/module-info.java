@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.junit.jupiter.api {
     requires static transitive org.apiguardian.api;
     requires transitive org.junit.platform.commons;

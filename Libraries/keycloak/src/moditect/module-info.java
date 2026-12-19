@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Compile-only boundary. Never deploy this API bundle into Keycloak. */
 module org.keycloak.api {
     requires static transitive jakarta.ws.rs;

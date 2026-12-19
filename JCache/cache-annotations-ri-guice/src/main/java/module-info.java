@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module cache.annotations.ri.guice {
     requires java.logging;
     requires transitive cache.annotations.ri.common;

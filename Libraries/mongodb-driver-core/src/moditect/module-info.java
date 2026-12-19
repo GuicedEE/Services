@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.mongodb.driver.core {
     // bson types (Document, BsonValue, Codec...) appear throughout the exported API.
     requires transitive org.mongodb.bson;

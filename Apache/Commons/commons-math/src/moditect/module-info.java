@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.commons.math3 {
     requires java.desktop;
     // exports org.apache.commons.math3;

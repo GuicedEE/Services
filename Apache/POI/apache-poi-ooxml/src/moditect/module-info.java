@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 open module org.apache.poi.ooxml {
     requires org.apache.poi.poi;
     requires org.apache.xmlbeans;

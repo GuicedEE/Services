@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package verification;
 
 import io.swagger.v3.oas.models.Components;

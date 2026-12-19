@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.mongodb.driver.reactivestreams {
     // Driver-core and bson types dominate the exported API (MongoClientSettings, Document,
     // codecs), and Publisher is the return type of virtually every method here.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.google.guice.extensions.assistedinject {
     requires com.google.guice;
     requires jakarta.inject;

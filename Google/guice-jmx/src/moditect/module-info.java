@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.google.guice.extensions.jmx {
     exports com.google.inject.tools.jmx;
 

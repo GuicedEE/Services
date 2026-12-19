@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package verification;
 
 import org.keycloak.models.KeycloakSession;

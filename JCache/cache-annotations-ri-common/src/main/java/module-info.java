@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module cache.annotations.ri.common {
     requires transitive cache.api;
     requires transitive io.smallrye.mutiny;

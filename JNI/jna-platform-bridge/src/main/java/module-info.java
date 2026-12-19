@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /**
  * Azure Identity requires this JPMS name as well as com.sun.jna. Guiced's
  * shaded JNA artifact contains both sets of packages in com.sun.jna; this

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.codahale.metrics {
     requires org.slf4j;
     requires tools.jackson.databind;

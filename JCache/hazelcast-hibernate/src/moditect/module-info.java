@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.hazelcast.hibernate {
     requires transitive java.logging;
     requires com.hazelcast.all;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module microprofile.jwt.auth.api {
     requires transitive jakarta.json;
     requires transitive jakarta.inject;

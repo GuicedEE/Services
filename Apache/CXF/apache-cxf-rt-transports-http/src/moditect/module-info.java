@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.cxf.rt.transports.http {
     requires org.apache.cxf;
     requires java.desktop;

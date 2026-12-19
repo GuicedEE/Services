@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.ehcache {
     requires transitive cache.api;
     requires transitive org.slf4j;

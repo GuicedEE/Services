@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.google.guice.extensions.grapher {
     requires com.google.guice;
 

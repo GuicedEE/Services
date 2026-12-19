@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module net.sf.uadetector.core {
     exports net.sf.uadetector;
     exports net.sf.uadetector.datastore to

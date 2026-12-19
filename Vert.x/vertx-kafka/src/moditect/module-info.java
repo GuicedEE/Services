@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module io.vertx.client.kafka {
     requires transitive io.vertx.core;
     requires io.vertx.core.logging;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.httpcomponents.httpcore {
     exports org.apache.http;
     exports org.apache.http.annotation;

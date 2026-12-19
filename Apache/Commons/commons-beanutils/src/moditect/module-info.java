@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.commons.beanutils {
     exports org.apache.commons.beanutils;
 

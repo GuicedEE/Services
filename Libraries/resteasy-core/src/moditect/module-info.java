@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Mirrors the RESTEasy Core descriptor with Guiced supplying the RuntimeDelegate service.
 module org.jboss.resteasy.core {
     exports org.jboss.resteasy.core;

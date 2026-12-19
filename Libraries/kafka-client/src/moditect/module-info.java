@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.kafka.client {
     exports org.apache.kafka.clients;
     exports org.apache.kafka.clients.admin;

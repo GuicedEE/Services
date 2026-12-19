@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.apache.commons.collections4 {
     exports org.apache.commons.collections4;
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module io.vertx.clustermanager.hazelcast {
     requires transitive io.vertx.core;
     requires transitive com.hazelcast.all;

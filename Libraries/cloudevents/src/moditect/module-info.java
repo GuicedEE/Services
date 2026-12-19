@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module io.cloudevents {
     exports io.cloudevents;
     // exports io.cloudevents.core;

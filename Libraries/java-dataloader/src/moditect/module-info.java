@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.dataloader {
     requires transitive org.reactivestreams;
     requires static org.jspecify;

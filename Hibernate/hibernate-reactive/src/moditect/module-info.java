@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.hibernate.reactive {
     requires transitive org.hibernate.orm.core;
     requires transitive io.vertx.core;

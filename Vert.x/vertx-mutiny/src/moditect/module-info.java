@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module io.vertx.mutiny {
     requires transitive io.vertx.core;
     requires io.smallrye.common.ref;

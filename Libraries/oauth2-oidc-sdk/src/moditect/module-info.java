@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /** Nimbus OAuth2/OIDC and its non-modular runtime dependencies. */
 module oauth2.oidc.sdk {
     requires transitive com.nimbusds.jose.jwt;

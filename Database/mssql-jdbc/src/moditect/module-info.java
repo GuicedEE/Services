@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module com.microsoft.sqlserver.jdbc {
     exports com.microsoft.sqlserver.jdbc;
     exports microsoft.sql;

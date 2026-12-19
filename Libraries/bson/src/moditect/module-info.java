@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 module org.mongodb.bson {
     // Optional upstream: org.bson.diagnostics.Loggers probes for SLF4J reflectively and
     // falls back to java.util.logging, so this must not become a hard runtime edge.
