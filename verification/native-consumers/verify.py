@@ -10,7 +10,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-VERSION = "2.8.0-SNAPSHOT"
+VERSION = "2.8.0"
 
 
 def checksum(path):
