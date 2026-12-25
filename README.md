@@ -155,6 +155,9 @@ Choose a guide below. Add its dependency under your project's `<dependencies>` a
 | [MicroProfile JWT API](MicroProfile/jwt-auth-api/README.md) | `microprofile-jwt-auth-api` | `microprofile.jwt.auth.api` |
 | [OpenTelemetry](MicroProfile/telemetry-core/README.md) | `telemetry-core` | `com.guicedee.modules.services.opentelemetry` |
 | [SmallRye Config](MicroProfile/config-core/README.md) | `config-core` | `io.smallrye.config.core` |
+| [SmallRye OpenAPI core](MicroProfile/smallrye-openapi-core/README.md) | `smallrye-openapi-core` | `io.smallrye.openapi.core` |
+| [SmallRye OpenAPI JAX-RS scanner](MicroProfile/smallrye-openapi-jaxrs/README.md) | `smallrye-openapi-jaxrs` | `io.smallrye.openapi.jaxrs` |
+| [SmallRye OpenAPI model](MicroProfile/smallrye-openapi-model/README.md) | `smallrye-openapi-model` | `io.smallrye.openapi.model` |
 
 ### Vert.x
 
