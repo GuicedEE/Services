@@ -14,7 +14,7 @@ module com.guicedee.modules.services.openapi {
     requires static jakarta.validation;
     requires org.apache.commons.lang3;
     requires static tools.jackson.jakarta.rs.json;
-    // requires tools.jackson.dataformat.yaml;
+    requires tools.jackson.dataformat.yaml;
     requires static tools.jackson.module.jakarta.xmlbind;
     requires tools.jackson.jakarta.rs.base;
 

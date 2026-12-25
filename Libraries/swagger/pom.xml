@@ -51,14 +51,18 @@
             <artifactId>swagger-rest</artifactId>
             <optional>true</optional>
         </dependency>
-        <!-- SnakeYAML Engine backs Jackson 3's jackson-dataformat-yaml (org.snakeyaml.engine.v2).
-             It is shaded in below alongside the YAML dataformat: without it swagger's
-             ObjectMapperFactory.createYaml() fails with
+        <!-- Jackson 3's YAML dataformat and the SnakeYAML Engine behind it (org.snakeyaml.engine.v2) are separate named
+             modules, not shaded in here: com.guicedee.microprofile.openapi reads and writes YAML through the same modules
+             (smallrye-openapi-core), and shading the packages here as well split them across two modules. Without
+             them swagger's ObjectMapperFactory.createYaml() fails with
              NoClassDefFoundError: org/snakeyaml/engine/v2/schema/Schema. -->
+        <dependency>
+            <groupId>tools.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.snakeyaml</groupId>
             <artifactId>snakeyaml-engine</artifactId>
-            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>com.guicedee.services</groupId>
@@ -97,9 +101,7 @@
                             <artifactSet>
                                 <includes>
                                     <include>io.swagger.core.v3:*:*</include>
-                                    <include>org.snakeyaml:snakeyaml-engine:*</include>
                                     <include>tools.jackson.jakarta.rs:jackson-jakarta-rs-yaml-provider</include>
-                                    <include>tools.jackson.dataformat:jackson-dataformat-yaml</include>
                                 </includes>
                             </artifactSet>
                         </configuration>
