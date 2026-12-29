@@ -153,6 +153,7 @@ Choose a guide below. Add its dependency under your project's `<dependencies>` a
 | [MicroProfile Fault Tolerance API](MicroProfile/fault-tolerance-core/README.md) | `fault-tolerance-core` | `com.guicedee.modules.services.faulttolerance` |
 | [MicroProfile Health API](MicroProfile/health-core/README.md) | `health-core` | `com.guicedee.modules.services.health` |
 | [MicroProfile JWT API](MicroProfile/jwt-auth-api/README.md) | `microprofile-jwt-auth-api` | `microprofile.jwt.auth.api` |
+| [MicroProfile REST Client API](MicroProfile/rest-client-api/README.md) | `microprofile-rest-client-api` | `microprofile.rest.client.api` |
 | [OpenTelemetry](MicroProfile/telemetry-core/README.md) | `telemetry-core` | `com.guicedee.modules.services.opentelemetry` |
 | [SmallRye Config](MicroProfile/config-core/README.md) | `config-core` | `io.smallrye.config.core` |
 | [SmallRye OpenAPI core](MicroProfile/smallrye-openapi-core/README.md) | `smallrye-openapi-core` | `io.smallrye.openapi.core` |
